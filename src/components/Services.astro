@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import { ui, services, projects, projectTitle, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].services;
+const pillars = ['build', 'create', 'teach', 'more'] as const;
+const pName = (id: string) => { const p = projects.find((x) => x.id === id); return p ? projectTitle(p, lang) : id; };
+---
+<section class="sec" id="services" aria-labelledby="h-services">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="kicker">{t.kicker}</span>
+      <h2 class="h2" id="h-services">{t.title}</h2>
+      <p class="lead">{t.text}</p>
+    </div>
+    <div class="pillars">
+      {pillars.map((pk, i) => {
+        const items = services.filter((s) => s.pillar === pk);
+        return (
+          <article class={`card pillar p-${pk}`} data-reveal data-spot style={`--d:${i * 0.08}s`}>
+            <header class="p-head">
+              <span class="p-ic"><Icon name={pk} /></span>
+              <span class="p-num latin">0{i + 1}</span>
+            </header>
+            <h3>{t.pillars[pk].t}</h3>
+            <p class="p-desc">{t.pillars[pk].d}</p>
+            <ul class="svc-list">
+              {items.map((s) => (
+                <li>
+                  <details class="svc">
+                    <summary><Icon name={s.icon} class="s-ic" /><span>{s.title[lang]}</span><i class="plus" aria-hidden="true"></i></summary>
+                    <div class="svc-body">
+                      <p>{s.desc[lang]}</p>
+                      <div class="svc-tags">{s.tags.map((g) => <span class="chip">{g}</span>)}</div>
+                      {s.projects.length > 0 && (
+                        <p class="svc-rel"><b>{t.related}:</b> {s.projects.map((id, k) => <><a href={`/${lang}/projects/${id}/`}>{pName(id)}</a>{k < s.projects.length - 1 ? (lang === 'ar' ? '، ' : ', ') : ''}</>)}</p>
+                      )}
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pillar { padding: clamp(24px, 3vw, 38px); }
+  .p-build { background: radial-gradient(110% 90% at 0% 0%, var(--glow), transparent 55%), var(--card-grad); }
+  .p-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .p-ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: #1a1406; background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%, var(--gold-deep)); box-shadow: 0 14px 30px -14px var(--glow); }
+  .p-ic :global(svg) { width: 26px; height: 26px; }
+  .p-num { font-size: 46px; font-weight: 700; color: transparent; -webkit-text-stroke: 1px var(--line-2); line-height: 1; }
+  h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; }
+  .p-desc { color: var(--muted); margin-top: 6px; margin-bottom: 20px; }
+  .svc-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .svc { border-bottom: 1px solid var(--line); }
+  .svc summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 4px; cursor: pointer; font-weight: 600; font-size: 15.5px; color: var(--soft); transition: color .25s; }
+  .svc summary::-webkit-details-marker { display: none; }
+  .svc summary:hover, .svc[open] summary { color: var(--text); }
+  .s-ic { width: 20px; height: 20px; color: var(--accent); flex: none; }
+  .svc summary span { flex: 1; }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ""; position: absolute; inset: 6px 0; background: var(--muted); border-radius: 2px; transition: transform .3s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .svc[open] .plus::after { transform: rotate(0); }
+  .svc-body { padding: 0 36px 18px 4px; animation: open .4s var(--ease); }
+  [dir="rtl"] .svc-body { padding: 0 4px 18px 36px; }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+  .svc-body p { color: var(--muted); font-size: 14.5px; }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .svc-rel { margin-top: 10px; }
+  .svc-rel b { color: var(--soft); font-weight: 600; }
+  .svc-rel a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { ui, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].journey;
+---
+<section class="sec" id="journey" aria-labelledby="h-journey">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">{t.kicker}</span>
+      <h2 class="h2" id="h-journey">{t.title}</h2>
+    </div>
+    <div class="cols">
+      <ol class="timeline" data-timeline>
+        <span class="line" aria-hidden="true"><span data-line-fill></span></span>
+        {t.jobs.map((j, i) => (
+          <li class="tl" data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="dot" aria-hidden="true"></span>
+            <div class="card tl-card" data-spot>
+              {'when' in j && j.when && <span class="when">{j.when}</span>}
+              <h3 class:list={[{ nodate: !('when' in j && j.when) }]}>{j.t}</h3>
+              <p class="at">{j.at}</p>
+              {i === 0 && <p class="sup">{t.supporting}</p>}
+            </div>
+          </li>
+        ))}
+        <li class="tl" data-reveal style="--d:.2s">
+          <span class="dot edu" aria-hidden="true"></span>
+          <div class="card tl-card" data-spot>
+            <span class="when">{t.degree.when}</span>
+            <h3>{t.degree.t}</h3>
+            <p class="at">{t.degree.at}</p>
+          </div>
+        </li>
+      </ol>
+      <div class="side">
+        <div class="card side-card" data-reveal data-spot>
+          <h3>{t.courses}</h3>
+          <ul class="courses">
+            {t.courseList.map((c) => (
+              <li><span class="c-ic"><Icon name={c.i} /></span><span class="c-txt"><b>{c.t}</b><small>{c.d}</small></span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="card side-card" data-reveal data-spot style="--d:.08s">
+          <h3>{t.langs}</h3>
+          {t.languages.map((l) => <p class="row"><b>{l.t}</b><span>{l.d}</span></p>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
+  .timeline { position: relative; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; padding-inline-start: 38px; }
+  .line { position: absolute; inset-inline-start: 11px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .line span { position: absolute; inset: 0; background: linear-gradient(var(--gold-2), var(--gold-deep)); transform-origin: top; transform: scaleY(var(--fill, 0)); }
+  .tl { position: relative; }
+  .dot { position: absolute; inset-inline-start: -33px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 5px var(--glow); }
+  .dot.edu { border-color: #4cc2ff; box-shadow: 0 0 0 5px rgba(76,194,255,.15); }
+  .tl-card { padding: 24px 26px; }
+  .when { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 10px; border-radius: 8px; background: var(--surface-2); }
+  .tl-card h3 { font-size: 20px; margin-top: 12px; }
+  .at { color: var(--muted); }
+  .sup { margin-top: 12px; font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+  .tl-card h3.nodate { margin-top: 0; }
+  .courses { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .courses li { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); transition: border-color .3s, transform .4s var(--ease); }
+  .courses li:hover { border-color: var(--accent); transform: translateX(-4px); }
+  [dir="ltr"] .courses li:hover { transform: translateX(4px); }
+  .c-ic { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--accent-ink); background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%, var(--gold-deep)); }
+  .c-ic :global(svg) { width: 20px; height: 20px; }
+  .c-txt { display: flex; flex-direction: column; line-height: 1.4; min-width: 0; }
+  .c-txt b { font-size: 15px; }
+  .c-txt small { font-size: 12.5px; color: var(--muted); }
+  .side { display: flex; flex-direction: column; gap: 18px; }
+  .side-card { padding: 24px; }
+  .side-card h3 { font-size: 15px; color: var(--accent); margin-bottom: 12px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .row span { color: var(--muted); font-size: 14px; text-align: end; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+</style>

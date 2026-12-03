@@ -1,0 +1,40 @@
+---
+// Project cover inside a device frame: a desktop window or a phone.
+import StudioArt from './StudioArt.astro';
+import { type Project, projectThumb, projectCover } from '../data/site';
+interface Props { p: Project; large?: boolean; eager?: boolean }
+const { p, large = false, eager = false } = Astro.props;
+const src = large ? projectCover(p) : projectThumb(p);
+const phone = p.platform === 'Android';
+---
+<div class:list={['media', { phone, large }]} style={`view-transition-name: shot-${p.id}`}>
+  {p.id === 'studio' || !src ? (
+    <div class="frame win"><div class="bar"><i></i><i></i><i></i></div><div class="screen art"><StudioArt /></div></div>
+  ) : phone ? (
+    <div class="frame ph"><span class="notch"></span><img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+  ) : (
+    <div class="frame win"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div></div>
+  )}
+</div>
+
+<style>
+  .media { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 22px 22px 0; overflow: hidden; background: radial-gradient(90% 80% at 50% 0%, var(--blue-glow), transparent 70%); }
+  .media.large { aspect-ratio: auto; padding: 0; background: none; overflow: visible; }
+  .frame { width: 100%; box-shadow: 0 30px 60px -24px rgba(0,0,0,.75); transition: transform .6s var(--ease); }
+  .win { align-self: end; border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid var(--line-2); border-bottom: 0; background: #0c1726; }
+  .large .win { border-radius: 16px; border-bottom: 1px solid var(--line-2); }
+  .bar { display: flex; gap: 6px; padding: 9px 12px; background: rgba(255,255,255,.05); border-bottom: 1px solid var(--line); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+  .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+  .screen { aspect-ratio: 16 / 9.4; overflow: hidden; }
+  .large .screen { aspect-ratio: auto; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .large .screen img { height: auto; }
+  .screen.art { aspect-ratio: 480 / 400; }
+  .media:not(.large) .screen.art { aspect-ratio: 16 / 9.4; }
+  .media:not(.large) .screen.art :global(svg) { height: 100%; width: 100%; object-fit: cover; }
+  .ph { position: relative; width: auto; height: 108%; align-self: start; margin-top: 4px; aspect-ratio: 9 / 19; border-radius: 26px; padding: 7px; background: #0b0f16; border: 1px solid var(--line-2); }
+  .large .ph { height: auto; width: min(300px, 70%); margin: 0 auto; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 20px; }
+  .notch { position: absolute; top: 12px; left: 50%; translate: -50% 0; width: 34%; height: 14px; border-radius: 10px; background: #0b0f16; z-index: 1; }
+</style>

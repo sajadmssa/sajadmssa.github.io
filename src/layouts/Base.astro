@@ -1,0 +1,238 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { ui, contact, projects, projectTitle, SITE, type Lang } from '../data/site';
+
+interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string }
+const { lang, title, description, path, altPath, home = false, image } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const pageTitle = title ?? t.title;
+const desc = description ?? t.description;
+const og = image ?? `${SITE}/assets/og-${lang}.png`;
+const base = home ? '' : `/${lang}/`;
+const navItems = Object.entries(t.nav) as [string, string][];
+const year = new Date().getFullYear();
+
+const palette = [
+  ...navItems.map(([id, label]) => ({ g: 'sections', label, href: `${base}#${id}`, icon: '#' })),
+  ...projects.map((p) => ({ g: 'projects', label: `${projectTitle(p, lang)} — ${lang === 'ar' ? p.name : p.nameAr}`, href: `/${lang}/projects/${p.id}/`, icon: '◆' })),
+  { g: 'actions', label: t.actions.theme, action: 'theme', icon: '◐' },
+  { g: 'actions', label: t.actions.lang, href: altPath, icon: '⇄' },
+  { g: 'actions', label: t.actions.whatsapp, href: contact.whatsapp, icon: '✆', ext: true },
+  { g: 'actions', label: t.actions.email, href: `mailto:${contact.email}`, icon: '@' },
+  { g: 'actions', label: t.actions.cv, href: t.cvHref, icon: '¶' },
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: t.name, alternateName: t.altName,
+  url: `${SITE}/${lang}/`, image: `${SITE}/assets/img/portrait.webp`, jobTitle: lang === 'ar' ? 'مطوّر برمجيات' : 'Software Developer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Baghdad', addressCountry: 'IQ' },
+  sameAs: [contact.linkedin, contact.github, contact.facebook, contact.instagram, contact.tiktok],
+};
+---
+<!doctype html>
+<html lang={lang} dir={t.dir} data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={`${SITE}${path}`} />
+  <link rel="alternate" hreflang={lang} href={`${SITE}${path}`} />
+  <link rel="alternate" hreflang={other} href={`${SITE}${altPath}`} />
+  <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+  <meta name="theme-color" content="#060b14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={`${SITE}${path}`} />
+  <meta property="og:image" content={og} />
+  <meta property="og:locale" content={lang === 'ar' ? 'ar_IQ' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="preload" href={lang === 'ar' ? '/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2' : '/assets/fonts/inter-latin-700-normal.woff2'} as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    // Apply the saved theme before first paint (dark is the default).
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') d.dataset.theme = s; } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class="ambient" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="brand" href={`/${lang}/`} aria-label={t.name}>
+        <span class="logo" aria-hidden="true"><Icon name="code" /><i></i></span>
+        <span class="brand-txt"><b>{t.name}</b><small>{t.brandSub}</small></span>
+      </a>
+      <nav class="links" aria-label={t.menu}>
+        <ul>
+          {navItems.map(([id, label]) => <li><a href={`${base}#${id}`} data-link={id}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn k-btn" type="button" data-palette-open aria-label={t.palette}>
+          <Icon name="search" /><kbd class="latin">Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label={t.themeLabel}>
+          <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
+        </button>
+        <a class="icon-btn lang-btn" href={altPath} hreflang={other} lang={other}>{t.switchLabel}</a>
+        <a class="btn btn-sm btn-primary cv-btn" href={t.cvHref}><Icon name="doc" />{t.cv}</a>
+        <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label={t.menu} data-burger><span></span></button>
+      </div>
+    </div>
+    <div class="mnav" id="mnav" hidden>
+      <ul>
+        {navItems.map(([id, label], i) => <li style={`--i:${i}`}><a href={`${base}#${id}`}>{label}</a></li>)}
+        <li style={`--i:${navItems.length}`}><a href={t.cvHref}>{t.cv}</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <b>{t.name}</b>
+        <span>© {year} · {t.footer.rights}</span>
+      </div>
+      <div class="foot-social">
+        <a href={contact.github} aria-label="GitHub" rel="noopener" target="_blank"><Icon name="github" /></a>
+        <a href={contact.linkedin} aria-label="LinkedIn" rel="noopener" target="_blank"><Icon name="linkedin" /></a>
+        <a href={contact.facebook} aria-label="Facebook" rel="noopener" target="_blank"><Icon name="facebook" /></a>
+        <a href={contact.instagram} aria-label="Instagram" rel="noopener" target="_blank"><Icon name="instagram" /></a>
+        <a href={contact.tiktok} aria-label="TikTok" rel="noopener" target="_blank"><Icon name="tiktok" /></a>
+      </div>
+      <div class="foot-links">
+        <a href="/privacy_policy.html">{t.footer.privacy}</a>
+        <a href="#top" data-top>{t.footer.top} ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-fab" href={contact.whatsapp} target="_blank" rel="noopener" aria-label={t.actions.whatsapp}>
+    <Icon name="whatsapp" /><span class="wa-tip">{t.actions.whatsapp}</span>
+  </a>
+
+  <dialog class="palette" data-palette aria-label={t.palette}>
+    <div class="pal-box">
+      <label class="pal-search"><Icon name="search" /><input type="search" placeholder={t.palettePlaceholder} autocomplete="off" data-pal-input /><kbd class="latin">Esc</kbd></label>
+      <ul class="pal-list" data-pal-list role="listbox">
+        {(['sections', 'projects', 'actions'] as const).map((g) => (
+          <li class="pal-group" data-group={g}>
+            <span class="pal-gt">{t.paletteGroups[g]}</span>
+            <ul>
+              {palette.filter((p) => p.g === g).map((p) => (
+                <li>
+                  {p.href
+                    ? <a class="pal-item" href={p.href} target={p.ext ? '_blank' : undefined} rel={p.ext ? 'noopener' : undefined} data-pal-item><span class="pal-ic">{p.icon}</span>{p.label}</a>
+                    : <button class="pal-item" type="button" data-pal-item data-action={p.action}><span class="pal-ic">{p.icon}</span>{p.label}</button>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <p class="pal-empty" data-pal-empty hidden>{t.paletteEmpty}</p>
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/main';
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 210; pointer-events: none; }
+  .progress span { display: block; height: 100%; width: 100%; transform: scaleX(var(--p, 0)); transform-origin: var(--origin, left); background: linear-gradient(90deg, var(--gold-deep), var(--gold-2)); box-shadow: 0 0 12px var(--glow); }
+  [dir="rtl"] .progress span { --origin: right; }
+
+  .nav { position: fixed; inset: 0 0 auto; z-index: 200; transition: transform .45s var(--ease); }
+  .nav-in { display: flex; align-items: center; gap: 18px; height: var(--nav-h); margin-top: 10px; border-radius: 20px; transition: background .35s, border-color .35s, box-shadow .35s; border: 1px solid transparent; }
+  .nav.scrolled .nav-in { background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border-color: var(--line); box-shadow: 0 18px 40px -26px rgba(0,0,0,.6); width: min(var(--wrap) - 24px, calc(100% - 24px)); padding-inline: 16px; }
+  .nav.hide { transform: translateY(-120%); }
+  .brand { display: flex; align-items: center; gap: 12px; margin-inline-end: auto; }
+  .logo { position: relative; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; font-weight: 700; font-size: 20px; color: #1a1406; background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%, var(--gold-deep)); box-shadow: 0 8px 22px -10px var(--glow); }
+  .logo :global(svg) { width: 22px; height: 22px; stroke-width: 2.2; }
+  .logo i { position: absolute; inset: -4px; border-radius: 16px; border: 1px solid var(--accent); opacity: .35; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.25; }
+  .brand-txt b { font-size: 15.5px; }
+  .brand-txt small { font-size: 12px; color: var(--muted); }
+  .links ul { display: flex; gap: 2px; }
+  .links a { position: relative; display: block; padding: 8px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--muted); transition: color .25s, background .25s; }
+  .links a:hover { color: var(--text); background: var(--surface-2); }
+  .links a.active { color: var(--text); }
+  .links a.active::after { content: ""; position: absolute; inset-inline: 40%; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent); }
+  .tools { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { height: 42px; min-width: 42px; padding-inline: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--soft); font-size: 13.5px; font-weight: 600; transition: border-color .25s, color .25s, background .25s; }
+  .icon-btn:hover { border-color: var(--line-2); color: var(--text); background: var(--surface-2); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn kbd { font-size: 11px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--muted); }
+  .lang-btn { font-family: var(--font-en); }
+  :root[lang="en"] .lang-btn { font-family: var(--font-ar); }
+  [data-theme="dark"] .i-sun, [data-theme="light"] .i-moon { display: none; }
+  .burger { display: none; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; position: relative; transition: transform .3s var(--ease), background .3s; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .burger[aria-expanded="true"] span { background: transparent; }
+  .burger[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+  .mnav { position: fixed; inset: calc(var(--nav-h) + 18px) 12px auto; padding: 14px; border-radius: 22px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .mnav a { display: block; padding: 14px 16px; border-radius: 14px; font-size: 18px; font-weight: 600; }
+  .mnav a:hover { background: var(--surface-2); }
+  .mnav:not([hidden]) li { animation: mIn .5s var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
+  @keyframes mIn { from { opacity: 0; transform: translateY(10px); } }
+  @media (max-width: 1100px) { .links { display: none; } .burger { display: inline-flex; } .k-btn kbd { display: none; } }
+  @media (max-width: 560px) { .cv-btn, .brand-txt small, .k-btn { display: none; } .nav-in { gap: 10px; } }
+
+  .foot { border-top: 1px solid var(--line); padding-block: 40px 110px; }
+  .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+  .foot-brand { display: flex; flex-direction: column; gap: 2px; }
+  .foot-brand span, .foot-links a { color: var(--muted); font-size: 14px; }
+  .foot-links { display: flex; gap: 22px; }
+  .foot-links a:hover { color: var(--text); }
+  .foot-social { display: flex; gap: 8px; }
+  .foot-social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); transition: color .25s, border-color .25s, transform .25s; }
+  .foot-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+  .foot-social svg { width: 18px; height: 18px; }
+
+  .wa-fab { position: fixed; inset-inline-end: 22px; bottom: 22px; z-index: 150; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #1fae5b; color: #fff; box-shadow: 0 16px 34px -10px rgba(31,174,91,.75); transition: transform .35s var(--ease); }
+  .wa-fab::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #1fae5b; animation: ring 2.4s ease-out infinite; }
+  .wa-fab svg { width: 30px; height: 30px; }
+  .wa-fab:hover { transform: scale(1.08); }
+  .wa-tip { position: absolute; inset-inline-end: 72px; white-space: nowrap; padding: 8px 14px; border-radius: 12px; background: var(--bg-2); color: var(--text); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+  [dir="rtl"] .wa-tip { transform: translateX(-8px); }
+  .wa-fab:hover .wa-tip { opacity: 1; transform: none; }
+  @keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
+
+  .palette { margin: 12vh auto auto; width: min(640px, calc(100% - 24px)); padding: 0; border: 1px solid var(--line-2); border-radius: 22px; background: color-mix(in srgb, var(--bg-2) 94%, transparent); color: var(--text); box-shadow: 0 40px 90px -30px rgba(0,0,0,.8); overflow: hidden; }
+  .palette::backdrop { background: rgba(3, 7, 14, .55); backdrop-filter: blur(6px); }
+  .palette[open] { animation: palIn .3s var(--ease); }
+  @keyframes palIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+  .pal-search { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .pal-search svg { width: 20px; height: 20px; color: var(--muted); }
+  .pal-search input { flex: 1; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 16.5px; }
+  .pal-search kbd { font-size: 11px; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--muted); }
+  .pal-list { max-height: min(56vh, 460px); overflow: auto; padding: 8px; }
+  .pal-gt { display: block; padding: 10px 12px 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .pal-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; text-align: start; font-size: 15px; color: var(--soft); }
+  .pal-item:hover, .pal-item.sel { background: var(--surface-2); color: var(--text); }
+  .pal-item.sel { box-shadow: inset 3px 0 0 var(--accent); }
+  [dir="rtl"] .pal-item.sel { box-shadow: inset -3px 0 0 var(--accent); }
+  .pal-ic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--surface-2); color: var(--accent); font-size: 13px; }
+  .pal-empty { padding: 28px; text-align: center; color: var(--muted); }
+</style>

@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { ui, contact, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const socials = [
+  { n: 'linkedin', l: 'LinkedIn', h: contact.linkedin },
+  { n: 'github', l: 'GitHub', h: contact.github },
+  { n: 'facebook', l: 'Facebook', h: contact.facebook },
+  { n: 'instagram', l: 'Instagram', h: contact.instagram },
+  { n: 'tiktok', l: 'TikTok', h: contact.tiktok },
+];
+---
+<section class="sec contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="cta card" data-reveal data-spot>
+      <div class="cta-glow" aria-hidden="true"></div>
+      <span class="kicker">{t.kicker}</span>
+      <h2 class="h2 big" id="h-contact">{t.title}</h2>
+      <p class="lead">{t.text}</p>
+      <div class="cta-btns">
+        <a class="btn btn-wa big-btn" href={contact.whatsapp} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" />{t.whatsapp}</a>
+      </div>
+      <div class="ways">
+        <div class="way">
+          <span class="w-ic"><Icon name="mail" /></span>
+          <span class="w-txt"><small>{t.email}</small><a class="latin" href={`mailto:${contact.email}`}>{contact.email}</a></span>
+          <button type="button" class="copy" data-copy={contact.email} data-copied={t.copied} aria-label={`${t.copy} ${contact.email}`}><Icon name="copy" /></button>
+        </div>
+        <div class="way">
+          <span class="w-ic"><Icon name="phone" /></span>
+          <span class="w-txt"><small>{t.phone}</small><a class="latin" dir="ltr" href={`tel:${contact.phoneIntl}`}>{contact.phone}</a></span>
+          <button type="button" class="copy" data-copy={contact.phone} data-copied={t.copied} aria-label={`${t.copy} ${contact.phone}`}><Icon name="copy" /></button>
+        </div>
+      </div>
+      <div class="follow">
+        <span>{t.follow}</span>
+        {socials.map((s) => <a href={s.h} target="_blank" rel="noopener" aria-label={s.l}><Icon name={s.n} /></a>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { padding-bottom: clamp(60px, 8vw, 110px); }
+  .cta { padding: clamp(32px, 6vw, 80px); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cta-glow { position: absolute; inset: -40% -10% auto; height: 120%; z-index: -1; background: radial-gradient(50% 50% at 50% 50%, var(--glow), transparent 70%); animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.15); opacity: .7; } }
+  .big { font-size: clamp(36px, 6vw, 76px); max-width: 22ch; }
+  .cta .lead { margin-inline: auto; }
+  .cta-btns { margin-top: 30px; }
+  .big-btn { height: 62px; padding-inline: 34px; font-size: 17px; }
+  .big-btn :global(svg) { width: 24px; height: 24px; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(760px, 100%); margin-top: 36px; }
+  .way { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); text-align: start; }
+  .w-ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: var(--surface-2); color: var(--accent); flex: none; }
+  .w-ic :global(svg) { width: 20px; height: 20px; }
+  .w-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+  .w-txt small { font-size: 12.5px; color: var(--muted); }
+  .w-txt a { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  [dir="rtl"] .w-txt a[dir="ltr"] { text-align: right; }
+  .copy { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); transition: color .25s, border-color .25s; position: relative; }
+  .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .copy :global(svg) { width: 18px; height: 18px; }
+  .copy.done::after { content: attr(data-copied); position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; white-space: nowrap; padding: 5px 10px; border-radius: 8px; font-size: 12px; background: var(--accent); color: var(--accent-ink); }
+  .follow { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; color: var(--muted); font-size: 14px; }
+  .follow a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; border: 1px solid var(--line); color: var(--soft); transition: color .25s, border-color .25s, transform .3s var(--ease); }
+  .follow a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-4px); }
+  .follow :global(svg) { width: 19px; height: 19px; }
+  @media (max-width: 640px) { .ways { grid-template-columns: 1fr; } .big-btn { width: 100%; } .cta-btns { width: 100%; } }
+</style>

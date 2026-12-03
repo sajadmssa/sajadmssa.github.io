@@ -1,0 +1,125 @@
+---
+import Icon from './Icon.astro';
+import { ui, contact, marquee, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const words = t.name.split(' ');
+const orbit = ['Electron', 'Flutter', 'Python', 'SQLite', 'React', 'MSIX'];
+---
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <canvas class="hero-3d" data-hero3d aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="hero-role" data-hero-item><i></i>{t.hero.role}</p>
+      <h1 id="hero-name" class="hero-name">
+        {words.map((w, i) => <span class="w"><span class={i === words.length - 1 ? 'grad-text' : ''} data-hero-word>{w}</span></span>)}
+      </h1>
+      <p class="hero-alt latin" data-hero-item lang={lang === 'ar' ? 'en' : 'ar'}>{t.altName}</p>
+      <p class="hero-lead" data-hero-item>{t.hero.lead}</p>
+      <div class="hero-cta" data-hero-item>
+        <a class="btn btn-primary" href="#projects" data-magnetic>{t.hero.ctaProjects}<Icon name="arrow" class="flip" /></a>
+        <a class="btn btn-wa" href={contact.whatsapp} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" />{t.hero.ctaWhatsapp}</a>
+      </div>
+      <ul class="hero-meta" data-hero-item>
+        <li><span class="live"></span>{t.hero.available}</li>
+        <li><Icon name="pin" />{t.hero.location}</li>
+        <li class="soc">
+          <a href={contact.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a>
+          <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <a href={`mailto:${contact.email}`} aria-label={contact.email}><Icon name="mail" /></a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" data-hero-visual>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="ring r2" aria-hidden="true"></div>
+      <div class="portrait" data-tilt>
+        <img src="/assets/img/portrait.webp" alt={lang === 'ar' ? 'صورة سجاد ناظم' : 'Portrait of Sajjad Nadhim'} width="820" height="1025" fetchpriority="high" />
+      </div>
+      <ul class="orbit" aria-hidden="true">
+        {orbit.map((o, i) => <li class="latin" style={`--a:${(360 / orbit.length) * i}deg`}><span>{o}</span></li>)}
+      </ul>
+      <a class="store-pill" href="#store">
+        <Icon name="ms" /><span><b>Microsoft Store</b><small>{lang === 'ar' ? 'برامج منشورة رسمياً' : 'Published apps'}</small></span>
+      </a>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#store" aria-label={t.hero.scroll}><span></span></a>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track latin">
+      {[...marquee, ...marquee].map((m) => <span>{m}<i>✦</i></span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav-h) + 40px); overflow: hidden; isolation: isolate; }
+  .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.6s var(--ease); }
+  .hero-3d.ready { opacity: 1; }
+  .hero-in { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(30px, 5vw, 80px); padding-block: 20px 60px; }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .hero-role { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); backdrop-filter: blur(8px); font-size: 14.5px; font-weight: 600; color: var(--soft); }
+  .hero-role i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--glow), 0 0 18px var(--accent); }
+  .hero-name { font-size: clamp(54px, 9vw, 128px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; display: flex; flex-wrap: wrap; gap: 0 .25em; }
+  :root[lang="ar"] .hero-name { letter-spacing: 0; line-height: 1.15; }
+  .hero-name .w { display: inline-block; overflow: hidden; padding-bottom: .08em; }
+  .hero-name .w > span { display: inline-block; }
+  .hero-alt { font-size: 15px; color: var(--muted); letter-spacing: .12em; margin-top: -10px; }
+  :root[lang="en"] .hero-alt { font-family: var(--font-ar); letter-spacing: 0; }
+  .hero-lead { font-size: clamp(16.5px, 1.5vw, 19.5px); color: var(--soft); max-width: 56ch; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .flip { transition: transform .3s var(--ease); }
+  [dir="rtl"] .flip { transform: scaleX(-1); }
+  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 8px; color: var(--muted); font-size: 14.5px; }
+  .hero-meta li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .hero-meta :global(svg) { width: 17px; height: 17px; }
+  .live { width: 9px; height: 9px; border-radius: 50%; background: #2fd477; box-shadow: 0 0 0 0 rgba(47,212,119,.6); animation: live 2s infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 9px rgba(47,212,119,0); } 100% { box-shadow: 0 0 0 0 rgba(47,212,119,0); } }
+  .soc { gap: 6px !important; }
+  .soc a { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); transition: color .25s, border-color .25s; }
+  .soc a:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-visual { position: relative; aspect-ratio: 1; width: min(100%, 520px); justify-self: center; display: grid; place-items: center; }
+  .ring { position: absolute; inset: 4%; border-radius: 50%; background: conic-gradient(from var(--r, 0deg), transparent 0 55%, var(--gold) 72%, var(--gold-2) 78%, transparent 92%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); animation: spin 9s linear infinite; }
+  .ring.r2 { inset: -3%; opacity: .45; animation-duration: 16s; animation-direction: reverse; border: 1px dashed var(--line-2); background: none; -webkit-mask: none; mask: none; }
+  @property --r { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes spin { to { --r: 360deg; transform: rotate(360deg); } }
+  .ring:not(.r2) { animation-name: spin2; }
+  @keyframes spin2 { to { --r: 360deg; } }
+  .portrait { position: relative; width: 78%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 35%, #1b3a5a, #0a1626 70%); box-shadow: 0 0 0 8px var(--surface), 0 40px 80px -30px rgba(0,0,0,.9), 0 0 80px -10px var(--glow); transform-style: preserve-3d; transition: transform .2s ease-out; }
+  :root[data-theme="light"] .portrait { background: radial-gradient(circle at 50% 35%, #fff, #f0e4c8 70%); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.04); }
+  .orbit { position: absolute; inset: 0; animation: orbit 40s linear infinite; pointer-events: none; }
+  .orbit li { position: absolute; top: 50%; left: 50%; transform: rotate(var(--a)) translateY(calc(min(260px, 46vw) * -1)) rotate(calc(var(--a) * -1)); }
+  .orbit span { display: block; translate: -50% -50%; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--bg-2) 80%, transparent); border: 1px solid var(--line-2); color: var(--soft); backdrop-filter: blur(6px); animation: orbit 40s linear infinite reverse; }
+  @keyframes orbit { to { rotate: 360deg; } }
+  .store-pill { position: absolute; bottom: 6%; inset-inline-start: -4%; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--bg-2) 85%, transparent); border: 1px solid var(--line-2); backdrop-filter: blur(12px); box-shadow: var(--shadow); animation: float 6s ease-in-out infinite; }
+  .store-pill :global(svg) { width: 26px; height: 26px; }
+  .store-pill span { display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; }
+  .store-pill b { font-family: var(--font-en); font-size: 14px; }
+  .store-pill small { font-size: 12px; color: var(--muted); }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  .scroll-cue { position: absolute; bottom: 92px; left: 50%; translate: -50% 0; width: 26px; height: 42px; border-radius: 14px; border: 1.5px solid var(--line-2); display: grid; justify-items: center; padding-top: 7px; }
+  .scroll-cue span { width: 3px; height: 8px; border-radius: 3px; background: var(--accent); animation: cue 1.8s var(--ease) infinite; }
+  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+
+  .marquee { position: relative; border-block: 1px solid var(--line); padding-block: 18px; overflow: hidden; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(4px); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .track { display: flex; width: max-content; gap: 0; animation: marq 38s linear infinite; direction: ltr; }
+  .track span { display: inline-flex; align-items: center; gap: 28px; padding-inline-end: 28px; font-size: clamp(18px, 2vw, 24px); font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .track i { font-style: normal; color: var(--accent); font-size: .7em; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+  .marquee:hover .track { animation-play-state: paused; }
+
+  @media (max-width: 900px) {
+    .hero-in { grid-template-columns: 1fr; text-align: start; }
+    .hero-visual { order: -1; width: min(78vw, 380px); margin-top: 10px; }
+    .orbit li { transform: rotate(var(--a)) translateY(calc(min(200px, 40vw) * -1)) rotate(calc(var(--a) * -1)); }
+    .scroll-cue { display: none; }
+  }
+  @media (max-width: 520px) { .orbit { display: none; } .store-pill { inset-inline-start: 0; bottom: 0; } }
+</style>

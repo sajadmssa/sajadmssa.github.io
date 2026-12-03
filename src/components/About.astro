@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { ui, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].about;
+const pIcons = ['offline', 'lang', 'shield'];
+---
+<section class="sec" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">{t.kicker}</span>
+      <h2 class="h2" id="h-about">{t.title}</h2>
+    </div>
+    <div class="bento">
+      <article class="card b-bio" data-reveal data-spot>
+        <p class="bio">{t.bio}</p>
+      </article>
+      <article class="card b-obj" data-reveal data-spot style="--d:.08s">
+        <h3>{t.objectiveTitle}</h3>
+        <p>{t.objective}</p>
+        <h3 class="mt">{t.interestsTitle}</h3>
+        <ul class="tags">{t.interests.map((x) => <li>{x}</li>)}</ul>
+      </article>
+      {t.principles.map((p, i) => (
+        <article class="card b-pr" data-reveal data-spot style={`--d:${0.12 + i * 0.07}s`}>
+          <span class="pr-ic"><Icon name={pIcons[i]} /></span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .bento .card { padding: clamp(22px, 3vw, 36px); }
+  .b-bio { grid-column: span 4; display: flex; align-items: center; }
+  .bio { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.85; color: var(--soft); }
+  .b-obj { grid-column: span 2; }
+  .b-pr { grid-column: span 2; }
+  h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .mt { margin-top: 22px; }
+  .b-obj p, .b-pr p { color: var(--muted); font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { padding: 6px 12px; border-radius: 999px; font-size: 13.5px; background: var(--surface-2); border: 1px solid var(--line); color: var(--soft); }
+  .pr-ic { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; margin-bottom: 18px; color: var(--accent); background: radial-gradient(circle at 30% 20%, var(--glow), transparent 70%), var(--surface-2); border: 1px solid var(--line); }
+  .pr-ic :global(svg) { width: 24px; height: 24px; }
+  @media (max-width: 1000px) { .b-bio, .b-obj { grid-column: span 6; } .b-pr { grid-column: span 3; } .b-pr:last-child { grid-column: span 6; } }
+  @media (max-width: 640px) { .b-pr, .b-pr:last-child { grid-column: span 6; } }
+</style>

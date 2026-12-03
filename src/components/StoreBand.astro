@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { ui, contact, projects, projectTitle, projectSub, projectIcon, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const apps = projects.filter((p) => p.status === 'store');
+---
+<section class="sec store" id="store" aria-labelledby="h-store">
+  <div class="wrap">
+    <div class="store-box card" data-reveal data-spot>
+      <div class="store-head">
+        <div>
+          <span class="kicker">{t.store.kicker}</span>
+          <h2 class="h2" id="h-store"><Icon name="ms" class="ms-logo" />{t.store.title}</h2>
+          <p class="lead">{t.store.text}</p>
+        </div>
+        <a class="btn" href={contact.storePublisher} target="_blank" rel="noopener">{t.store.all}<Icon name="external" /></a>
+      </div>
+      <ul class="apps">
+        {apps.map((p, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <div class="app" data-tilt>
+              <span class="app-ic">{projectIcon(p) ? <img src={projectIcon(p)!} alt="" width="64" height="64" loading="lazy" /> : <Icon name="desk" />}</span>
+              <a class="app-txt" href={`/${lang}/projects/${p.id}/`}><b>{projectTitle(p, lang)}</b><small class={lang === 'ar' ? 'latin' : ''}>{projectSub(p, lang)}</small></a>
+              <a class="app-get" href={p.store!} target="_blank" rel="noopener" aria-label={`${t.store.get}: ${projectTitle(p, lang)}`}><Icon name="ms" />{t.store.getShort}<Icon name="external" /></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .store { padding-block: clamp(60px, 8vw, 110px); }
+  .store-box { padding: clamp(26px, 4vw, 52px); background: radial-gradient(120% 140% at 100% 0%, rgba(76,194,255,.10), transparent 55%), var(--card-grad); }
+  .store-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+  .store-head .h2 { display: flex; align-items: center; gap: 16px; font-size: clamp(28px, 3.8vw, 46px); }
+  .ms-logo { width: clamp(30px, 3.4vw, 42px); height: auto; flex: none; }
+  .apps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .app { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); transition: border-color .3s, transform .3s var(--ease), background .3s; transform-style: preserve-3d; }
+  .app:hover { border-color: rgba(76,194,255,.5); background: var(--surface-2); }
+  .app-ic { width: 58px; height: 58px; border-radius: 15px; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); box-shadow: 0 12px 24px -12px rgba(0,0,0,.6); transform: translateZ(30px); }
+  .app-ic img { width: 100%; height: 100%; object-fit: cover; }
+  .app-txt { display: flex; flex-direction: column; line-height: 1.35; flex: 1; }
+  .app-txt b { font-size: 17px; }
+  .app-txt small { color: var(--muted); font-size: 13px; }
+  .app-txt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .app-get { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #4cc2ff; }
+  :root[data-theme="light"] .app-get { color: #0067b8; }
+  .app-get :global(svg) { width: 16px; height: 16px; }
+  @media (max-width: 1100px) { .apps { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .apps { grid-template-columns: 1fr 1fr; } .app { padding: 16px; } }
+</style>

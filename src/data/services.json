@@ -1,0 +1,438 @@
+[
+  {
+    "id": "s1",
+    "pillar": "build",
+    "icon": "sys",
+    "tags": [
+      "Electron",
+      "Node.js",
+      "SQLite",
+      "NestJS"
+    ],
+    "projects": [
+      "leave",
+      "incidents",
+      "loadlog",
+      "inventory"
+    ],
+    "title": {
+      "ar": "أنظمة الحاسوب",
+      "en": "Computer Systems"
+    },
+    "desc": {
+      "ar": "تحليل وتصميم وتطوير أنظمة متكاملة لإدارة بيانات العمل: سجلات وحسابات تلقائية وصلاحيات وتقارير جاهزة للطباعة، تعمل دون إنترنت أو عبر المتصفح.",
+      "en": "Analysis, design and development of complete systems for managing business data: records, automatic calculations, permissions and print-ready reports, working offline or in the browser."
+    }
+  },
+  {
+    "id": "s2",
+    "pillar": "build",
+    "icon": "desk",
+    "tags": [
+      "Electron",
+      "Flutter",
+      "Fluent UI",
+      "NSIS / Inno Setup"
+    ],
+    "projects": [
+      "leave",
+      "energyflow",
+      "incidents",
+      "loadlog",
+      "archive"
+    ],
+    "title": {
+      "ar": "تطبيقات سطح المكتب",
+      "en": "Desktop Applications"
+    },
+    "desc": {
+      "ar": "تطبيقات Windows بواجهة عربية تعمل دون إنترنت، بقواعد بيانات محلية ونسخ احتياطي وتشفير وتقارير Excel وPDF، مع مثبّتات جاهزة للتوزيع.",
+      "en": "Windows applications with Arabic interfaces that work offline, with local databases, backup, encryption, Excel and PDF reports, and ready-to-ship installers."
+    }
+  },
+  {
+    "id": "s3",
+    "pillar": "build",
+    "icon": "mob",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "PWA"
+    ],
+    "projects": [
+      "innerfire",
+      "monabbih",
+      "inventory"
+    ],
+    "title": {
+      "ar": "تطبيقات الهواتف الذكية",
+      "en": "Mobile Applications"
+    },
+    "desc": {
+      "ar": "تطبيقات أندرويد بواجهة عربية باستخدام Flutter، وتطبيقات ويب تقدّمية (PWA) تعمل على الهاتف دون تثبيت.",
+      "en": "Android apps with Arabic interfaces built with Flutter, plus progressive web apps (PWA) that run on the phone without installing."
+    }
+  },
+  {
+    "id": "s4",
+    "pillar": "create",
+    "icon": "ui",
+    "tags": [
+      "RTL",
+      "Design System",
+      "Responsive"
+    ],
+    "projects": [
+      "monabbih",
+      "energyflow"
+    ],
+    "title": {
+      "ar": "تصميم واجهات المستخدم",
+      "en": "User Interface Design"
+    },
+    "desc": {
+      "ar": "واجهات واضحة وسريعة الفهم بنظام تصميم موحّد ودعم كامل للعربية من اليمين إلى اليسار، تعمل على الحاسوب والهاتف والتابلت.",
+      "en": "Clear, instantly readable interfaces with a consistent design system and full right-to-left Arabic support, working on desktop, phone and tablet."
+    }
+  },
+  {
+    "id": "s5",
+    "pillar": "build",
+    "icon": "ai",
+    "tags": [
+      "Claude",
+      "Google AI Studio",
+      "Antigravity"
+    ],
+    "projects": [
+      "monabbih",
+      "menu"
+    ],
+    "title": {
+      "ar": "تصميم المنتجات بالذكاء الاصطناعي",
+      "en": "AI-Assisted Product Design"
+    },
+    "desc": {
+      "ar": "توظيف أدوات الذكاء الاصطناعي لتحويل الفكرة إلى منتج: من التخطيط والتوثيق وتصميم المعمارية إلى التنفيذ والاختبار بسرعة وجودة أعلى.",
+      "en": "Using AI tools to turn an idea into a product: from planning, documentation and architecture to implementation and testing, faster and at higher quality."
+    }
+  },
+  {
+    "id": "s6",
+    "pillar": "build",
+    "icon": "eff",
+    "tags": [
+      "Excel",
+      "PDF",
+      "التقارير",
+      "الأرشفة"
+    ],
+    "projects": [
+      "leave",
+      "loadlog",
+      "archive",
+      "incidents"
+    ],
+    "title": {
+      "ar": "الحلول الرقمية وتحسين كفاءة العمل",
+      "en": "Digital Solutions & Efficiency"
+    },
+    "desc": {
+      "ar": "تحويل العمليات اليدوية والملفات المتفرقة إلى أنظمة رقمية تختصر الوقت وتقلل الأخطاء، مع أرشفة وتقارير وتتبّع لكل عملية.",
+      "en": "Turning manual processes and scattered files into digital systems that save time and reduce errors, with archiving, reports and tracking for every operation."
+    }
+  },
+  {
+    "id": "s7",
+    "pillar": "create",
+    "icon": "brand",
+    "tags": [
+      "Illustrator",
+      "Photoshop",
+      "InDesign",
+      "Canva",
+      "Lightroom"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "التصميم الإبداعي والهوية البصرية",
+      "en": "Creative Design & Visual Identity"
+    },
+    "desc": {
+      "ar": "تصميم هويات بصرية وشعارات ومحتوى مرئي متّسق لمشروعك أو صفحتك، مع إدارة صفحات عمل حقيقية مثل Trendnium وبحثك.",
+      "en": "Visual identities, logos and consistent visual content for your project or page, plus management of real business pages such as Trendnium and Bahthak."
+    }
+  },
+  {
+    "id": "s8",
+    "pillar": "create",
+    "icon": "mkt",
+    "tags": [
+      "إدارة الصفحات",
+      "الحملات الإعلانية",
+      "المحتوى"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "التسويق الرقمي وإدارة الحملات",
+      "en": "Digital Marketing & Campaigns"
+    },
+    "desc": {
+      "ar": "إدارة صفحات الأعمال على وسائل التواصل، وتخطيط الحملات الإعلانية وإدارتها، وبناء حضور رقمي واضح للمشاريع والخدمات.",
+      "en": "Managing business pages on social media, planning and running ad campaigns, and building a clear digital presence for projects and services."
+    }
+  },
+  {
+    "id": "s9",
+    "pillar": "create",
+    "icon": "vid",
+    "tags": [
+      "Premiere Pro",
+      "Lightroom",
+      "Reels"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "إنتاج المحتوى المرئي والمونتاج",
+      "en": "Visual Content & Video Editing"
+    },
+    "desc": {
+      "ar": "إنتاج ومونتاج مقاطع قصيرة (ريلز) وفيديوهات تعريفية للمشاريع والخدمات بإيقاع سريع وهوية بصرية موحّدة.",
+      "en": "Producing and editing short reels and intro videos for projects and services, with a fast rhythm and a consistent visual identity."
+    }
+  },
+  {
+    "id": "s10",
+    "pillar": "teach",
+    "icon": "s10",
+    "tags": [
+      "Illustrator",
+      "Photoshop",
+      "Canva"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "دورات تصميم الهوية البصرية",
+      "en": "Visual Identity Design Courses"
+    },
+    "desc": {
+      "ar": "دورات تأخذك من أساسيات التصميم إلى بناء هوية بصرية متكاملة: الشعار والألوان والخطوط ودليل الاستخدام، بتطبيق عملي على مشروع حقيقي.",
+      "en": "Courses that take you from design fundamentals to a complete visual identity: logo, colors, typography and usage guidelines, applied hands-on to a real project."
+    }
+  },
+  {
+    "id": "s11",
+    "pillar": "teach",
+    "icon": "s11",
+    "tags": [
+      "الجمهور المستهدف",
+      "كتابة الإعلان",
+      "الحملات",
+      "قياس النتائج"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "دورات الإعلانات",
+      "en": "Advertising Courses"
+    },
+    "desc": {
+      "ar": "دورات في أساسيات الإعلان الرقمي: تحديد الجمهور المستهدف، وكتابة الإعلان، وتصميم المحتوى، وإعداد الحملات وقياس نتائجها.",
+      "en": "Courses in digital advertising essentials: defining the target audience, writing the ad, designing the content, setting up campaigns and measuring results."
+    }
+  },
+  {
+    "id": "s12",
+    "pillar": "teach",
+    "icon": "s12",
+    "tags": [
+      "JavaScript",
+      "Dart",
+      "Flutter",
+      "Node.js"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "دورات تعلّم البرمجة",
+      "en": "Programming Courses"
+    },
+    "desc": {
+      "ar": "دورات لتعلّم البرمجة من الصفر بأسلوب عملي: أساسيات المنطق والخوارزميات، ثم بناء تطبيقات صغيرة تتدرج حتى مشروع كامل.",
+      "en": "Learn programming from scratch, hands-on: logic and algorithm basics, then small apps that build up to a complete project."
+    }
+  },
+  {
+    "id": "s13",
+    "pillar": "teach",
+    "icon": "s13",
+    "tags": [
+      "التحليل والتصميم",
+      "البرمجة",
+      "التوثيق",
+      "العرض"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "مشاريع طلابية تقنية",
+      "en": "Student Tech Projects"
+    },
+    "desc": {
+      "ar": "إرشاد ودعم في تنفيذ المشاريع التقنية ومشاريع التخرج الجامعية: من اختيار الفكرة والتحليل والتصميم إلى البرمجة والتوثيق والعرض.",
+      "en": "Guidance and support for university tech and graduation projects: from choosing the idea, analysis and design to coding, documentation and presenting."
+    }
+  },
+  {
+    "id": "s14",
+    "pillar": "more",
+    "icon": "s14",
+    "tags": [
+      "خرائط المواقع",
+      "المسارات",
+      "خرائط توضيحية"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "خدمات الخرائط",
+      "en": "Map Services"
+    },
+    "desc": {
+      "ar": "إعداد الخرائط وتصميمها حسب الحاجة: خرائط المواقع والفروع والمسارات، وخرائط توضيحية للمشاريع والتقارير والعروض.",
+      "en": "Preparing and designing maps as needed: location, branch and route maps, and illustrative maps for projects, reports and presentations."
+    }
+  },
+  {
+    "id": "s15",
+    "pillar": "more",
+    "icon": "s15",
+    "tags": [
+      "PowerPoint",
+      "Canva",
+      "Animation"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "خدمات العروض التقديمية",
+      "en": "Presentation Services"
+    },
+    "desc": {
+      "ar": "تصميم عروض تقديمية انسيابية وأنيقة بإيقاع واضح وانتقالات سلسة، للشركات والطلبة والمؤتمرات، وجاهزة للعرض.",
+      "en": "Smooth, elegant presentations with a clear rhythm and fluid transitions, for companies, students and conferences, ready to present."
+    }
+  },
+  {
+    "id": "s16",
+    "pillar": "more",
+    "icon": "s16",
+    "tags": [
+      "عربي / English",
+      "A4",
+      "PDF",
+      "Word"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "صناعة السيرة الذاتية",
+      "en": "CV Writing & Design"
+    },
+    "desc": {
+      "ar": "كتابة السيرة الذاتية وتصميمها بشكل احترافي بالعربية والإنجليزية، بتنسيق مرتب وجاهزة للإرسال والطباعة.",
+      "en": "Writing and designing professional CVs in Arabic and English, neatly formatted and ready to send and print."
+    }
+  },
+  {
+    "id": "s17",
+    "pillar": "more",
+    "icon": "s17",
+    "tags": [
+      "Windows",
+      "استشارات",
+      "دعم تقني"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "المساعدة وحلول تقنية",
+      "en": "Tech Help & Solutions"
+    },
+    "desc": {
+      "ar": "مساعدة في حل المشكلات التقنية اليومية: إعداد الأجهزة والبرامج، وتنظيم الملفات والأنظمة، واستشارات لاختيار الأداة أو الحل الأنسب.",
+      "en": "Help with everyday technical problems: setting up devices and software, organizing files and systems, and advice on choosing the right tool or solution."
+    }
+  },
+  {
+    "id": "s18",
+    "pillar": "more",
+    "icon": "s18",
+    "tags": [
+      "قوالب",
+      "ملفات جاهزة",
+      "Canva",
+      "Excel"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "بيع المنتجات الرقمية",
+      "en": "Digital Products"
+    },
+    "desc": {
+      "ar": "منتجات رقمية جاهزة للتحميل: قوالب تصميم وعروض وملفات عمل وأدوات تساعدك على إنجاز عملك بوقت أقصر.",
+      "en": "Ready-to-download digital products: design templates, presentations, work files and tools that help you get things done faster."
+    }
+  },
+  {
+    "id": "s19",
+    "pillar": "more",
+    "icon": "s19",
+    "tags": [
+      "CMYK",
+      "A4 / A3",
+      "بطاقات",
+      "بوسترات"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "خدمات الطباعة",
+      "en": "Printing Services"
+    },
+    "desc": {
+      "ar": "تجهيز الملفات للطباعة وتنفيذها: بطاقات وبوسترات وفلايرات وملصقات وأوراق رسمية، بمقاسات وألوان مضبوطة.",
+      "en": "Preparing files for print and getting them printed: cards, posters, flyers, stickers and official stationery, with accurate sizes and colors."
+    }
+  },
+  {
+    "id": "s20",
+    "pillar": "more",
+    "icon": "s20",
+    "tags": [
+      "InDesign",
+      "Illustrator",
+      "تقويم",
+      "طباعة"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "تصميم المفكرات السنوية",
+      "en": "Annual Planner Design"
+    },
+    "desc": {
+      "ar": "تصميم مفكرات وأجندات سنوية بهوية خاصة بالشركة أو الجهة: تخطيط الصفحات والأقسام والتقاويم، وتجهيزها للطباعة.",
+      "en": "Designing yearly planners and diaries with your organization’s own identity: page layouts, sections and calendars, prepared for print."
+    }
+  },
+  {
+    "id": "s21",
+    "pillar": "more",
+    "icon": "s21",
+    "tags": [
+      "حسب الطلب"
+    ],
+    "projects": [],
+    "title": {
+      "ar": "خدمات أخرى",
+      "en": "Other Services"
+    },
+    "desc": {
+      "ar": "لديك فكرة أو حاجة لا تجدها ضمن القائمة؟ أخبرني بها وسأدرسها وأقترح عليك الحل الأنسب.",
+      "en": "Have an idea or need that isn’t on the list? Tell me and I’ll look into it and suggest the most suitable solution."
+    }
+  }
+]
