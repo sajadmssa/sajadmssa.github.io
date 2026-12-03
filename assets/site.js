@@ -2,6 +2,15 @@
   'use strict';
   const root = document.documentElement;
   root.classList.add('js');
+  const themeBtn = $('[data-theme-toggle]');
+  const syncThemeBtn = () => { if (themeBtn) themeBtn.setAttribute('aria-pressed', String(root.dataset.theme === 'aurora')); };
+  if (!root.dataset.theme) root.dataset.theme = 'classic';
+  syncThemeBtn();
+  themeBtn?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'aurora' ? 'classic' : 'aurora';
+    try { localStorage.setItem('site-theme', root.dataset.theme); } catch (e) {}
+    syncThemeBtn();
+  });
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const el = (tag, attrs = {}, ...kids) => {
