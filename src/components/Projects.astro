@@ -48,6 +48,12 @@ const featured = new Set(['leave', 'studio']);
               </div>
               <p class="pc-sum">{p.summary[lang]}</p>
               <div class="pc-foot">
+                {(p.download || p.repo) && (
+                  <div class="pc-dl">
+                    {p.repo && <a class="gh" href={p.repo} target="_blank" rel="noopener" aria-label={ui[lang].project.github}><Icon name="github" /></a>}
+                    {p.download && <a class="btn btn-primary btn-sm dl" href={p.download} download><Icon name="download" />{lang === 'ar' ? 'تنزيل' : 'Download'}</a>}
+                  </div>
+                )}
                 <div class="pc-tech">{p.tech.slice(0, 4).map((x) => <span class="chip">{x}</span>)}</div>
                 <span class="go" aria-hidden="true"><Icon name="arrow" class="flip" /></span>
               </div>
@@ -93,6 +99,16 @@ const featured = new Set(['leave', 'studio']);
   .feat .pc-sum { -webkit-line-clamp: 2; }
   .pc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .pc-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pc-dl { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; flex: none; order: 2; }
+  .pc-dl .gh { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-2); color: var(--text); transition: color .25s, border-color .25s, transform .3s var(--ease); }
+  .pc-dl .gh:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+  .pc-dl .gh :global(svg) { width: 19px; height: 19px; }
+  .pc-dl .dl { height: 40px; }
+  .pc-foot:has(.pc-dl) { flex-wrap: wrap; }
+  .pc-foot:has(.pc-dl) .pc-tech { flex-basis: 100%; order: 1; }
+  .pc-foot .pc-dl { width: 100%; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .pc-dl .dl { flex: 1; justify-content: center; }
+  .pc-foot:has(.pc-dl) .go { display: none; }
   .go { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); color: var(--accent); transition: background .3s, color .3s, transform .4s var(--ease); }
   .go :global(svg) { width: 18px; height: 18px; }
   .pcard:hover .go { background: var(--accent); color: var(--accent-ink); transform: rotate(-45deg); }

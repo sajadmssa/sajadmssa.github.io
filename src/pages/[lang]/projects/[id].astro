@@ -46,7 +46,8 @@ const phone = p.platform === 'Android';
                 <Icon name="ms" /><span><small>{lang === 'ar' ? 'تنزيل من' : 'Get it from'}</small><b>Microsoft Store</b></span>
               </a>
             )}
-            {p.repo && <a class="btn" href={p.repo} target="_blank" rel="noopener"><Icon name="download" />{T.download}</a>}
+            {p.download && <a class="btn btn-primary" href={p.download} download><Icon name="download" />{T.download}</a>}
+            {p.repo && <a class="btn" href={p.repo} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>}
             <a class="btn btn-wa" href={contact.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.hero.ctaWhatsapp}</a>
           </div>
         </div>

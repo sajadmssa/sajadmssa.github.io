@@ -446,7 +446,8 @@
     "status": "limited",
     "platform": "Android",
     "store": null,
-    "repo": "https://github.com/sajadmssa/InnerFire-App/releases",
+    "repo": "https://github.com/sajadmssa/InnerFire-App",
+    "download": "https://github.com/sajadmssa/InnerFire-App/releases/download/InnerFire-v1.0.0/InnerFire-v1.0.0.apk",
     "icon": "innerfire",
     "screens": [
       "innerfire-01",

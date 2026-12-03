@@ -17,6 +17,7 @@ export interface Project {
   platform: string;
   store: string | null;
   repo: string | null;
+  download?: string | null;
   icon: string | null;
   screens: string[];
   tech: string[];
@@ -137,7 +138,8 @@ export const ui = {
       features: 'أهم المميزات',
       screens: 'لقطات الشاشة',
       noScreens: 'اللقطات قريباً، المشروع قيد التطوير.',
-      download: 'تنزيل الإصدار من GitHub',
+      download: 'تنزيل مباشر (APK)',
+      github: 'صفحة المشروع على GitHub',
       prev: 'السابق',
       next: 'التالي',
       close: 'إغلاق',
@@ -159,11 +161,15 @@ export const ui = {
       supporting: 'مهارات مساندة: إدارة الصفحات، التسويق الرقمي وإدارة الحملات الإعلانية، إنتاج المحتوى المرئي والمونتاج.',
       jobs: [
         { when: '2021 — الآن', t: 'مطوّر برمجيات مستقل', at: 'عمل حر' },
-        { when: 'أكتوبر 2019 — 2021', t: 'مسؤول نظام العقود', at: 'جهة حكومية' },
+        { t: 'رئيس المؤسسة', at: 'مؤسسة الرواد للتطوير الذاتي للمطبوعات' },
       ],
       degree: { when: '2020/2021', t: 'بكالوريوس هندسة تقنيات الحاسوب', at: 'جامعة الإمام جعفر الصادق (ع)' },
       courses: 'دورات',
-      course: { t: 'Autodesk', when: '2019' },
+      courseList: [
+        { i: 'code', t: 'دورات البرمجة', d: 'تطوير تطبيقات سطح المكتب والويب والموبايل' },
+        { i: 'brand', t: 'الهوية البصرية', d: 'تصميم الشعارات وبناء هويات العلامات التجارية' },
+        { i: 'ai', t: 'صناعة المحتوى بالذكاء الاصطناعي', d: 'إنتاج الصور والفيديو والنصوص بأدوات الذكاء الاصطناعي' },
+      ],
       langs: 'اللغات',
       languages: [
         { t: 'العربية', d: 'لغة أم' },
@@ -278,7 +284,8 @@ export const ui = {
       features: 'Key features',
       screens: 'Screenshots',
       noScreens: 'Screenshots coming soon. This project is in development.',
-      download: 'Download release from GitHub',
+      download: 'Direct download (APK)',
+      github: 'Project page on GitHub',
       prev: 'Previous',
       next: 'Next',
       close: 'Close',
@@ -300,11 +307,15 @@ export const ui = {
       supporting: 'Supporting skills: page management, digital marketing and ad campaign management, visual content production and video editing.',
       jobs: [
         { when: '2021 — Present', t: 'Freelance Software Developer', at: 'Self-employed' },
-        { when: 'Oct 2019 — 2021', t: 'Contracts System Officer', at: 'Government entity' },
+        { t: 'President', at: 'Al-Ruwad Foundation for Self-Development Publications' },
       ],
       degree: { when: '2020/2021', t: "Bachelor's in Computer Techniques Engineering", at: "Imam Ja'afar Al-Sadiq University" },
       courses: 'Courses',
-      course: { t: 'Autodesk', when: '2019' },
+      courseList: [
+        { i: 'code', t: 'Programming', d: 'Desktop, web and mobile app development' },
+        { i: 'brand', t: 'Visual Identity', d: 'Logo design and brand identity systems' },
+        { i: 'ai', t: 'AI Content Creation', d: 'Producing images, video and copy with AI tools' },
+      ],
       langs: 'Languages',
       languages: [
         { t: 'Arabic', d: 'Native' },
