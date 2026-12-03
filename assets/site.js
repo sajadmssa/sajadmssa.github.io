@@ -140,6 +140,8 @@
     const info = el('div', { class: 'minfo' },
       el('div', { class: 'dtitle' }, cur.icon ? el('img', { src: imgUrl(cur.icon), alt: '' }) : null, el('h3', { id: 'mtitle', text: cur.name })), el('div', { class: 'sub', text: cur.nameAr }), meta,
       el('p', { text: cur.summary }),
+      cur.caseProblem ? [el('h4', { text: UI.caseProblem }), el('p', { text: cur.caseProblem })] : null,
+      cur.caseSolution ? [el('h4', { text: UI.caseSolution }), el('p', { text: cur.caseSolution })] : null,
       cur.role ? [el('h4', { text: UI.role }), el('p', { text: cur.role })] : null,
       cur.features.length ? [el('h4', { text: UI.features }), el('ul', { class: 'flist' }, cur.features.map(f => el('li', { text: f })))] : null,
       cur.tech.length ? [el('h4', { text: UI.tech }), el('ul', { class: 'chips latin' }, cur.tech.map(t => el('li', { class: 'latin', text: t })))] : null,
