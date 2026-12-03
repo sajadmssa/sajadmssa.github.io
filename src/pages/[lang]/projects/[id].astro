@@ -1,0 +1,169 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import ProjectMedia from '../../../components/ProjectMedia.astro';
+import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, type Lang, type Project } from '../../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, id: p.id }, props: { lang, p } })));
+}
+interface Props { lang: Lang; p: Project }
+const { lang, p } = Astro.props;
+const t = ui[lang];
+const T = t.project;
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const idx = projects.findIndex((x) => x.id === p.id);
+const prev = projects[(idx - 1 + projects.length) % projects.length];
+const next = projects[(idx + 1) % projects.length];
+const cover = projectCover(p);
+const shots = p.screens.slice(p.id === 'innerfire' ? 0 : 1);
+const phone = p.platform === 'Android';
+---
+<Base
+  lang={lang}
+  path={`/${lang}/projects/${p.id}/`}
+  altPath={`/${other}/projects/${p.id}/`}
+  title={`${projectTitle(p, lang)} — ${t.name}`}
+  description={p.summary[lang]}
+  image={cover ? `${SITE}${cover}` : undefined}
+>
+  <article class="pp">
+    <div class="wrap">
+      <a class="back" href={`/${lang}/#projects`}><Icon name="arrow" class="back-ic" />{T.back}</a>
+
+      <header class="pp-head">
+        <div class="pp-copy" data-reveal>
+          <div class="pp-id">
+            {projectIcon(p) && <img src={projectIcon(p)!} alt="" width="72" height="72" />}
+            <span class={`badge ${p.status}`}><i></i>{t.projects.status[p.status]}</span>
+          </div>
+          <h1>{projectTitle(p, lang)}</h1>
+          <p class="pp-sub">{projectSub(p, lang)}</p>
+          <p class="pp-sum">{p.summary[lang]}</p>
+          <div class="pp-actions">
+            {p.store && (
+              <a class="ms-btn" href={p.store} target="_blank" rel="noopener">
+                <Icon name="ms" /><span><small>{lang === 'ar' ? 'تنزيل من' : 'Get it from'}</small><b>Microsoft Store</b></span>
+              </a>
+            )}
+            {p.repo && <a class="btn" href={p.repo} target="_blank" rel="noopener"><Icon name="download" />{T.download}</a>}
+            <a class="btn btn-wa" href={contact.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.hero.ctaWhatsapp}</a>
+          </div>
+        </div>
+        <dl class="pp-facts card" data-reveal style="--d:.1s">
+          <div><dt>{T.status}</dt><dd>{t.projects.status[p.status]}</dd></div>
+          <div><dt>{T.platform}</dt><dd class="latin">{p.platform}</dd></div>
+          <div><dt>{T.role}</dt><dd>{p.role[lang]}</dd></div>
+          {p.tech.length > 0 && <div class="full"><dt>{T.tech}</dt><dd class="techs">{p.tech.map((x) => <span class="chip">{x}</span>)}</dd></div>}
+        </dl>
+      </header>
+
+      <div class="pp-cover" data-reveal>
+        <ProjectMedia p={p} large eager />
+      </div>
+
+      <section class="pp-sec" aria-labelledby="h-feat">
+        <h2 id="h-feat" data-reveal>{T.features}</h2>
+        <ul class="feats">
+          {p.features[lang].map((f, i) => (
+            <li class="card" data-reveal data-spot style={`--d:${(i % 3) * 0.06}s`}><span class="fnum latin">{String(i + 1).padStart(2, '0')}</span>{f}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="pp-sec" aria-labelledby="h-shots">
+        <h2 id="h-shots" data-reveal>{T.screens}</h2>
+        {shots.length > 0 ? (
+          <ul class:list={['shots', { phone }]}>
+            {shots.map((s, i) => (
+              <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+                <button type="button" class="shot" data-lightbox={`/assets/img/${s}.webp`} aria-label={`${T.screens} ${i + 1}`}>
+                  <img src={`/assets/img/${s}-t.webp`} alt="" loading="lazy" decoding="async" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : <p class="none card">{T.noScreens}</p>}
+      </section>
+
+      <aside class="pp-cta card" data-reveal data-spot>
+        <div>
+          <h2>{T.interested}</h2>
+          <p>{T.interestedText}</p>
+        </div>
+        <a class="btn btn-wa" href={contact.whatsapp} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" />{t.contact.whatsapp}</a>
+      </aside>
+
+      <nav class="pp-nav" aria-label={t.projects.title}>
+        <a class="card" href={`/${lang}/projects/${prev.id}/`} data-spot><small>{T.prev}</small><b>{projectTitle(prev, lang)}</b></a>
+        <a class="card next" href={`/${lang}/projects/${next.id}/`} data-spot><small>{T.next}</small><b>{projectTitle(next, lang)}</b></a>
+      </nav>
+    </div>
+  </article>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label={T.screens}>
+    <button type="button" class="lb-close" data-lightbox-close aria-label={T.close}><Icon name="close" /></button>
+    <button type="button" class="lb-nav lb-prev" data-lightbox-prev aria-label={T.prev}><Icon name="arrow" /></button>
+    <img alt="" data-lightbox-img />
+    <button type="button" class="lb-nav lb-next" data-lightbox-next aria-label={T.next}><Icon name="arrow" /></button>
+  </dialog>
+</Base>
+
+<style>
+  .pp { padding-top: calc(var(--nav-h) + 50px); padding-bottom: 40px; }
+  .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; font-size: 14.5px; transition: color .25s; }
+  .back:hover { color: var(--accent); }
+  .back-ic { width: 18px; height: 18px; transform: scaleX(-1); }
+  [dir="rtl"] .back-ic { transform: none; }
+  .pp-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 70px); align-items: end; margin-top: 30px; }
+  .pp-id { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .pp-id img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 18px 36px -16px rgba(0,0,0,.7); }
+  h1 { font-size: clamp(40px, 6.5vw, 84px); line-height: 1.05; letter-spacing: -.03em; }
+  :root[lang="ar"] h1 { letter-spacing: 0; line-height: 1.2; }
+  .pp-sub { color: var(--accent); font-size: 17px; margin-top: 6px; }
+  .pp-sum { color: var(--soft); font-size: clamp(16px, 1.4vw, 18.5px); margin-top: 18px; max-width: 60ch; }
+  .pp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+  .pp-facts { padding: 8px 24px; display: grid; grid-template-columns: 1fr 1fr; }
+  .pp-facts div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pp-facts div:nth-last-child(-n+1) { border-bottom: 0; }
+  .pp-facts .full { grid-column: span 2; }
+  dt { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  dd { margin: 0; font-weight: 600; }
+  .techs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pp-cover { margin-top: clamp(40px, 6vw, 70px); padding: clamp(16px, 4vw, 50px); border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(80% 90% at 50% 0%, var(--blue-glow), transparent 70%), var(--surface); }
+  .pp-sec { margin-top: clamp(60px, 8vw, 100px); }
+  .pp-sec h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 26px; }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .feats li { padding: 22px; display: flex; flex-direction: column; gap: 12px; color: var(--soft); font-size: 15.5px; }
+  .fnum { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .shots.phone { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .shot { display: block; width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); cursor: zoom-in; transition: transform .4s var(--ease), border-color .3s; }
+  .shot:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .phone .shot img { aspect-ratio: 9 / 19; }
+  .none { padding: 26px; color: var(--muted); }
+  .pp-cta { margin-top: clamp(60px, 8vw, 100px); padding: clamp(26px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: radial-gradient(90% 120% at 0% 0%, var(--glow), transparent 60%), var(--card-grad); }
+  .pp-cta h2 { font-size: clamp(24px, 3vw, 34px); }
+  .pp-cta p { color: var(--muted); }
+  .pp-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .pp-nav a { padding: 20px 24px; display: flex; flex-direction: column; }
+  .pp-nav .next { text-align: end; }
+  .pp-nav small { color: var(--muted); }
+  .pp-nav b { font-size: 18px; }
+
+  .lightbox { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; padding: 0; border: 0; background: rgba(3, 7, 14, .92); display: none; place-items: center; }
+  .lightbox[open] { display: grid; animation: palIn .3s var(--ease); }
+  .lightbox img { max-width: min(1200px, 90vw); max-height: 86vh; border-radius: 14px; box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+  .lb-close, .lb-nav { position: fixed; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; }
+  .lb-close { top: 20px; inset-inline-end: 20px; }
+  .lb-nav { top: 50%; translate: 0 -50%; }
+  .lb-prev { inset-inline-start: 20px; }
+  .lb-next { inset-inline-end: 20px; }
+  .lb-prev :global(svg) { transform: scaleX(-1); }
+  [dir="rtl"] .lb-prev :global(svg) { transform: none; }
+  [dir="rtl"] .lb-next :global(svg) { transform: scaleX(-1); }
+  .lb-close :global(svg), .lb-nav :global(svg) { width: 22px; height: 22px; }
+  @media (max-width: 900px) { .pp-head { grid-template-columns: 1fr; } .feats { grid-template-columns: 1fr 1fr; } .shots { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .feats, .shots { grid-template-columns: 1fr; } .shots.phone { grid-template-columns: 1fr 1fr; } .pp-facts { grid-template-columns: 1fr; } .pp-facts .full { grid-column: auto; } }
+</style>

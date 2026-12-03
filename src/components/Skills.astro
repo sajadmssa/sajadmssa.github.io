@@ -1,0 +1,57 @@
+---
+import { ui, skillGroups, tools, creativeTools, softSkills, tx, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].skills;
+---
+<section class="sec" id="skills" aria-labelledby="h-skills">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">{t.kicker}</span>
+      <h2 class="h2" id="h-skills">{t.title}</h2>
+      <p class="lead">{t.text}</p>
+    </div>
+    <div class="groups">
+      {skillGroups.map((g, i) => (
+        <div class="card grp" data-reveal data-spot style={`--d:${(i % 4) * 0.06}s`}>
+          <h3>{g.t[lang]}</h3>
+          <div class="sk">
+            {g.items.map((s) => s.p.length > 0
+              ? <button type="button" class="sk-chip" data-skill={tx(s.name, 'en')} data-label={tx(s.name, lang)}>{tx(s.name, lang)}<span class="latin">{s.p.length}</span></button>
+              : <span class="sk-chip static">{tx(s.name, lang)}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="extra">
+      <div class="card grp" data-reveal data-spot>
+        <h3>{t.tools}</h3>
+        <div class="sk">{tools.map((x) => <span class="sk-chip static latin">{x}</span>)}</div>
+      </div>
+      <div class="card grp" data-reveal data-spot style="--d:.06s">
+        <h3>{t.creative}</h3>
+        <div class="sk">{creativeTools.map((x) => <span class="sk-chip static latin">{x}</span>)}</div>
+      </div>
+      <div class="card grp" data-reveal data-spot style="--d:.12s">
+        <h3>{t.soft}</h3>
+        <ul class="soft">{softSkills[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .extra { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 16px; margin-top: 16px; }
+  .grp { padding: 22px; }
+  h3 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+  .sk { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sk-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 11px; font-size: 13.5px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--line); color: var(--soft); transition: border-color .25s, color .25s, transform .25s var(--ease), background .25s; }
+  button.sk-chip:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+  .sk-chip span { font-size: 11px; min-width: 19px; height: 19px; display: grid; place-items: center; border-radius: 6px; background: var(--glow); color: var(--accent); font-weight: 700; }
+  .soft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .soft li { position: relative; padding-inline-start: 16px; font-size: 14px; color: var(--soft); }
+  .soft li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); rotate: 45deg; }
+  @media (max-width: 1100px) { .groups { grid-template-columns: repeat(2, 1fr); } .extra { grid-template-columns: 1fr 1fr; } .extra > :last-child { grid-column: span 2; } }
+  @media (max-width: 600px) { .groups, .extra { grid-template-columns: 1fr; } .extra > :last-child { grid-column: auto; } .soft { grid-template-columns: 1fr; } }
+</style>

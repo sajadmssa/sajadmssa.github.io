@@ -1,0 +1,503 @@
+[
+  {
+    "id": "leave",
+    "name": "Holidays",
+    "nameAr": "نظام الإجازات",
+    "status": "store",
+    "platform": "Windows",
+    "store": "https://apps.microsoft.com/detail/9NSC346R4VF8",
+    "repo": null,
+    "icon": "leave-system",
+    "screens": [
+      "leave-register",
+      "leave-current",
+      "leave-employees",
+      "leave-add-employee",
+      "leave-manage",
+      "leave-balances",
+      "leave-audit",
+      "leave-settings",
+      "leave-settings-backup"
+    ],
+    "tech": [
+      "Electron",
+      "Node.js",
+      "SQLite",
+      "JavaScript",
+      "ExcelJS",
+      "electron-builder"
+    ],
+    "summary": {
+      "ar": "نظام مكتبي عربي يعمل دون إنترنت لإدارة إجازات الموظفين، يحتسب الأرصدة تلقائيًا ويمنع تداخل الإجازات، مع سجل تدقيق ونسخ احتياطي واستعادة وتقارير Excel جاهزة للطباعة.",
+      "en": "An Arabic offline desktop system for managing employee leave. It calculates balances automatically and prevents overlapping leaves, with a full audit log, backup and restore, and print-ready Excel reports."
+    },
+    "role": {
+      "ar": "تصميم وتطوير كامل بمفردي: قاعدة البيانات، المنطق الخلفي، الواجهة، التقارير، النسخ الاحتياطي.",
+      "en": "Designed and built end to end on my own: database, backend logic, interface, reports, and backup."
+    },
+    "features": {
+      "ar": [
+        "احتساب الأرصدة تلقائيًا ومنع تداخل الإجازات",
+        "سجل تدقيق كامل بلقطات قبل وبعد كل عملية",
+        "نسخ احتياطي يدوي وتلقائي واستعادة آمنة",
+        "تقارير Excel رسمية جاهزة للطباعة",
+        "أرشفة المستندات وبطاقات الدوام",
+        "وضع فاتح وداكن وواجهة عربية RTL"
+      ],
+      "en": [
+        "Automatic balance calculation and overlap prevention",
+        "Full audit log with before-and-after snapshots",
+        "Manual and automatic backup with safe restore",
+        "Official print-ready Excel reports",
+        "Document and attendance-card archiving",
+        "Light and dark modes with an Arabic RTL interface"
+      ]
+    }
+  },
+  {
+    "id": "energyflow",
+    "name": "EnergyFlow",
+    "nameAr": "تدفق الطاقة",
+    "status": "store",
+    "platform": "Windows",
+    "store": "https://apps.microsoft.com/detail/9NX725D4DJ6V",
+    "repo": null,
+    "icon": "energyflow",
+    "screens": [
+      "energyflow-transformers",
+      "energyflow-dashboard",
+      "energyflow-stations",
+      "energyflow-lines",
+      "energyflow-settings"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Fluent UI",
+      "SQLite",
+      "Win32/FFI",
+      "AES-256"
+    ],
+    "summary": {
+      "ar": "تطبيق Windows عربي يعمل دون إنترنت لأرشفة وإدارة بيانات شبكات نقل الطاقة: المحطات والخطوط والمحولات والمغذيات والقراءات الشهرية، مع تقارير Excel وتشفير للبيانات.",
+      "en": "An Arabic offline Windows app for archiving and managing power transmission network data: stations, lines, transformers, feeders, and monthly readings, with Excel reports and data encryption."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "بنية هرمية: فروع ← محطات ← أصول",
+        "قراءات شهرية مع كشف فيضان العداد",
+        "حذف تعاقبي مع عرض الأثر قبل التأكيد",
+        "نسخ احتياطي يدوي وتلقائي وتشفير قاعدة البيانات",
+        "لوحة رئيسية برسوم بيانية وتصدير Excel"
+      ],
+      "en": [
+        "Hierarchical structure: branches → stations → assets",
+        "Monthly readings with meter-rollover detection",
+        "Cascading delete with an impact preview before confirming",
+        "Manual and automatic backup with database encryption",
+        "Main dashboard with charts and Excel export"
+      ]
+    }
+  },
+  {
+    "id": "loadlog",
+    "name": "Loads",
+    "nameAr": "أحمال",
+    "status": "store",
+    "platform": "Windows",
+    "store": "https://apps.microsoft.com/detail/9PHP1ZB829VT",
+    "repo": null,
+    "icon": "loadlog",
+    "screens": [
+      "loadlog-11kv",
+      "loadlog-shutdown",
+      "loadlog-shutdown-dark",
+      "loadlog-transformers",
+      "loadlog-lines",
+      "loadlog-summary-132",
+      "loadlog-feeders-11kv",
+      "loadlog-export-types",
+      "loadlog-settings"
+    ],
+    "tech": [
+      "Electron",
+      "Node.js",
+      "SQLite",
+      "Chart.js",
+      "ExcelJS",
+      "electron-builder"
+    ],
+    "summary": {
+      "ar": "تطبيق Windows لتسجيل أحمال المحطات الثانوية وأعطال المحولات والمغذيات ساعةً بساعة، قابل للتخصيص، مع تقارير Excel ونسخ احتياطي واستعادة.",
+      "en": "A Windows app for logging secondary-substation loads and transformer and feeder faults hour by hour, customizable, with Excel reports and backup and restore."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "سجلات يومية مبوّبة: 11KV و33KV والخطوط والبطاريات والمحولات",
+        "استمارة قطع لتسجيل الإطفاء والتشغيل بالمغذي والوقت",
+        "خلاصة أحمال 132kV اليومية مع تصدير CSV",
+        "إدارة المغذيات بالإضافة والتعديل والإخفاء",
+        "تصدير Excel بأنواع متعددة وفلترة بالتاريخ",
+        "نسخ احتياطي واستعادة ومسار نسخ تلقائي (NAS/خارجي)",
+        "بحث شامل في السجلات ووضع فاتح وداكن"
+      ],
+      "en": [
+        "Tabbed daily logs: 11KV, 33KV, lines and batteries, and transformers",
+        "Shutdown form for recording trips and start-ups by feeder and time",
+        "Daily 132kV load summary with CSV export",
+        "Feeder management: add, edit, and hide",
+        "Excel export in several types, filtered by date",
+        "Backup and restore, with an automatic backup path (NAS/external)",
+        "Global record search, with light and dark modes"
+      ]
+    }
+  },
+  {
+    "id": "archive",
+    "name": "FireLog",
+    "nameAr": "سجل الإطفاء",
+    "status": "store",
+    "platform": "Windows",
+    "store": "https://apps.microsoft.com/detail/9NWZL5XW2W87",
+    "repo": null,
+    "icon": "archive",
+    "screens": [
+      "archive-light",
+      "archive-dark"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Isar",
+      "Excel",
+      "PDF"
+    ],
+    "summary": {
+      "ar": "تطبيق Flutter لسطح مكتب Windows يعمل دون إنترنت لتسجيل الإطفاءات والإعادة على خطوط نقل الطاقة، مع تقارير Excel وPDF ونسخ احتياطي واستعادة.",
+      "en": "A Flutter desktop app for Windows that works offline, logging trips and re-energizations on transmission lines, with Excel and PDF reports and backup and restore."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "تقارير مفصلة بصيغتي Excel وPDF",
+        "نسخ احتياطي يدوي وتلقائي مع فحوص سلامة",
+        "سجل أحداث للنظام",
+        "وضع ليلي ومنع تشغيل أكثر من نسخة"
+      ],
+      "en": [
+        "Detailed reports in Excel and PDF",
+        "Manual and automatic backup with integrity checks",
+        "System event log",
+        "Night mode and single-instance protection"
+      ]
+    }
+  },
+  {
+    "id": "incidents",
+    "name": "Incident Log",
+    "nameAr": "سجل الحوادث",
+    "status": "store",
+    "platform": "Windows",
+    "store": "https://apps.microsoft.com/detail/9N23MZ37247S",
+    "repo": null,
+    "icon": "incidents",
+    "screens": [
+      "incidents-dashboard-light",
+      "incidents-dashboard-dark",
+      "incidents-decisions",
+      "incidents-records",
+      "incidents-settings",
+      "incidents-export",
+      "incidents-logs"
+    ],
+    "tech": [
+      "Electron",
+      "Node.js",
+      "SQLite",
+      "ExcelJS",
+      "electron-builder"
+    ],
+    "summary": {
+      "ar": "تطبيق Windows يعمل دون إنترنت لأرشفة حوادث وأعطال شبكة الطاقة (فصل وعودة التيار)، مع مركز تحليلات ومؤشرات، وتصدير Excel وCSV، ونسخ احتياطي واستعادة.",
+      "en": "An offline Windows app for archiving power network incidents and faults (outages and restorations), with an analytics center and indicators, Excel and CSV export, and backup and restore."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "مركز قرار وتحليلات: مؤشر الاستقرار وساعات ذروة الأعطال وتوصيات الصيانة الوقائية",
+        "بحث نصي كامل وفلترة وتصدير دون تجميد الواجهة",
+        "تصدير Excel وCSV مع فلترة حسب الجهد والتاريخ",
+        "أرشفة سنوية تلقائية ونسخ احتياطي عند الإغلاق",
+        "وضع فاتح وداكن، وعزل أمني لعمليات الواجهة"
+      ],
+      "en": [
+        "Decision and analytics center: stability index, peak fault hours, and preventive-maintenance recommendations",
+        "Full-text search, filtering, and exports without freezing the interface",
+        "Excel and CSV export filtered by voltage level and date",
+        "Automatic yearly archiving and backup on close",
+        "Light and dark modes, with renderer isolation"
+      ]
+    }
+  },
+  {
+    "id": "studio",
+    "name": "Sajad AI Development Studio",
+    "nameAr": "فريق الوكلاء الذكيين",
+    "status": "development",
+    "platform": "Windows · Python",
+    "store": null,
+    "repo": null,
+    "icon": null,
+    "screens": [],
+    "tech": [
+      "Python",
+      "SQLite",
+      "uv",
+      "pytest",
+      "Ruff",
+      "PowerShell"
+    ],
+    "summary": {
+      "ar": "استوديو تطوير محلي يعمل بفريق من 33 وكيلاً ذكياً لكل منهم دور محدد، لتنظيم وإدارة المشاريع البرمجية والتصميم وإنتاج الفيديو والتسويق، عبر مسارات عمل وقوالب وأدوات مؤتمتة ضمن بيئة عمل موحدة.",
+      "en": "A local development studio run by a team of 33 AI agents, each with a defined role, that organizes software, design, video production and marketing projects through workflows, templates and automated tools in one unified workspace."
+    },
+    "role": {
+      "ar": "فكرة وتصميم معمارية وتطوير.",
+      "en": "Concept, architecture and development."
+    },
+    "features": {
+      "ar": [
+        "تعريفات أدوار لـ 33 وكيلاً ذكياً موزعين على غرف عمل",
+        "نواة Python بآلة حالات لإدارة المهام ومزوّدي النماذج",
+        "سجل SQLite يوثّق كل مهمة وكل خطوة",
+        "وضع معاينة تجريبي لا يتصل بأي مزوّد خارجي",
+        "لوحة متابعة محلية لعرض سير العمل",
+        "تشغيل حي محكوم بموافقة بشرية وسياسة أمان صارمة"
+      ],
+      "en": [
+        "Role definitions for 33 AI agents organized into work rooms",
+        "Python core with a state machine for tasks and model providers",
+        "SQLite log that records every task and step",
+        "Mock preview mode that never contacts an external provider",
+        "Local dashboard to follow the work as it runs",
+        "Live runs gated by human approval and a strict security policy"
+      ]
+    }
+  },
+  {
+    "id": "inventory",
+    "name": "Cloud Inventory System",
+    "nameAr": "نظام المخازن السحابي",
+    "status": "development",
+    "platform": "Web (PWA)",
+    "store": null,
+    "repo": null,
+    "icon": null,
+    "screens": [
+      "inventory-dashboard",
+      "inventory-reports"
+    ],
+    "tech": [
+      "React",
+      "NestJS",
+      "PostgreSQL",
+      "PWA"
+    ],
+    "summary": {
+      "ar": "نظام لإدارة المخازن والمخزون يعمل من المتصفح على الحاسوب والهاتف، دون تثبيت. يتابع الاستلام والصرف والتحويل والجرد بين عدة فروع ومخازن، مع صلاحيات واضحة لكل موظف وتسجيل لكل عملية.",
+      "en": "An inventory and warehouse management system that runs in the browser on desktop and mobile, with no installation. It tracks receiving, issuing, transfers, and stocktaking across multiple branches and warehouses, with clear permissions per employee and a record of every operation."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "الاستلام والصرف والتحويل والجرد بين عدة فروع ومخازن",
+        "صلاحيات واضحة لكل موظف وتسجيل لكل عملية",
+        "يعمل عند انقطاع الإنترنت وتُرسل العمليات تلقائيًا عند عودته",
+        "يدعم الدولار والدينار",
+        "بيانات كل شركة معزولة ومحمية",
+        "واجهة عربية كاملة"
+      ],
+      "en": [
+        "Receiving, issuing, transfers, and stocktaking across branches and warehouses",
+        "Clear permissions per employee and a log of every operation",
+        "Keeps working when the internet drops and syncs operations automatically when it returns",
+        "Supports US dollars and Iraqi dinars",
+        "Each company's data is isolated and protected",
+        "Fully Arabic interface"
+      ]
+    }
+  },
+  {
+    "id": "monabbih",
+    "name": "Monabbih",
+    "nameAr": "منبّه",
+    "status": "development",
+    "platform": "Web (PWA)",
+    "store": null,
+    "repo": null,
+    "icon": "monabbih",
+    "screens": [
+      "monabbih-queue",
+      "monabbih-qr",
+      "monabbih-customer"
+    ],
+    "tech": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Fastify",
+      "WebSocket",
+      "SQLite",
+      "Service Worker"
+    ],
+    "summary": {
+      "ar": "نظام استدعاء لحظي للمقاهي والمطاعم يستبدل أجهزة الاستدعاء (Pagers) التقليدية بهاتف الزبون: يمسح الزبون رمز QR عند الطلب، وحين يغيّر الموظف حالة الطلب من التابلت إلى «جاهز» يصل التنبيه إلى هاتفه فورًا بالصوت والاهتزاز والحركة البصرية.",
+      "en": "A real-time paging system for cafés and restaurants that replaces traditional pagers with the customer's phone: the customer scans a QR code when ordering, and when staff mark the order \"ready\" on the tablet, the alert reaches their phone instantly with sound, vibration and a visual animation."
+    },
+    "role": {
+      "ar": "التخطيط والتوثيق الكامل (المتطلبات، المعمارية، نظام التصميم، خطة التنفيذ والاختبار) وتصميم الواجهات وتطوير النظام.",
+      "en": "Full planning and documentation (requirements, architecture, design system, implementation and test plan) and interface design and system development."
+    },
+    "features": {
+      "ar": [
+        "يعمل على الشبكة المحلية للمحل دون إنترنت، عبر خادم صغير (Raspberry Pi) يضمن استمرار الخدمة عند انقطاع الاتصال",
+        "تطبيق ويب تقدّمي (PWA) يتكيف مع الهواتف والتابلت بمقاسات مختلفة، بواجهة عربية من اليمين إلى اليسار",
+        "هوية بصرية قابلة للتخصيص: لوحة دائرية متحركة من 15 لونًا (منها 3 متدرجة) تُحفظ تلقائيًا وتنتقل لكل الأجهزة",
+        "نظام اشتراكات للمحلات بتراخيص موقّعة رقميًا، مع تنبيه ثم فترة سماح ثم إيقاف ناعم لا يقطع الطلبات القائمة",
+        "أساس قابل للتوسع: منطق مشترك بين الواجهة والخادم، وتصميم جاهز للانتقال لاحقًا إلى خدمة سحابية ولوحة تحكم للمطوّر"
+      ],
+      "en": [
+        "Runs on the shop's local network without internet, through a small server (Raspberry Pi) that keeps the service running when the connection drops",
+        "Progressive web app (PWA) that adapts to phones and tablets of different sizes, with a right-to-left Arabic interface",
+        "Customizable visual identity: an animated circular palette of 15 colors (3 of them gradients), saved automatically and synced across all devices",
+        "Subscription system for shops with digitally signed licenses, with a warning, then a grace period, then a soft suspension that does not interrupt existing orders",
+        "Scalable foundation: logic shared between the interface and the server, and a design ready to move later to a cloud service and a developer dashboard"
+      ]
+    }
+  },
+  {
+    "id": "menu",
+    "name": "MenuQix",
+    "nameAr": "المنيو الإلكتروني",
+    "status": "development",
+    "platform": "Web (PWA)",
+    "store": null,
+    "repo": null,
+    "icon": "menuqix",
+    "screens": [
+      "menuqix-home",
+      "menuqix-manage",
+      "menuqix-admin"
+    ],
+    "tech": [],
+    "summary": {
+      "ar": "منصة ويب تقدّمية لعرض المنيو التفاعلي للمقاهي والمطاعم في العراق، لكل محل رابطه ورمز QR ولوحة تحكم عربية. المشروع قيد التطوير حاليًا: لوحة المحل ولوحة إدارة المنصة تعملان بنسخة تجريبية.",
+      "en": "A progressive web platform for interactive menus for cafés and restaurants in Iraq, with a link, QR code, and Arabic dashboard for each venue. Currently in development: the venue dashboard and the platform admin panel run as a working preview."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "لوحة تحكم عربية لكل محل: حالة الاشتراك ومشاهدات المنيو والرابط المباشر للزبائن",
+        "إدارة المنيو: أقسام وأصناف بأسماء عربية وإنجليزية وأسعار وخيارات مضافة، مع تحديد توفر الصنف",
+        "نشر المنيو للزبائن أو إلغاء النشر وتحويله لمسودة، مع تسجيل وقت آخر نشر",
+        "هوية المحل والشعار، ورابط ورمز QR خاص بالمحل، وصفحة للاشتراك والتجديد",
+        "لوحة إدارة المنصة: قائمة المحلات وإحصاءاتها، البحث، والتنبيه للاشتراكات القريبة من الانتهاء",
+        "حالات الاشتراك: نشط وفترة مهلة ومعلّق، مع أداة لمحاكاة التاريخ لاختبارها",
+        "معاينة المحل من حساب المطوّر بشريط تنبيه واضح للخروج من وضع النيابة"
+      ],
+      "en": [
+        "Arabic dashboard for each venue: subscription status, menu views, and the direct customer link",
+        "Menu management: sections and items with Arabic and English names, prices, add-on options, and availability toggles",
+        "Publish the menu to customers or unpublish it back to a draft, with the last-publish time recorded",
+        "Venue identity and logo, a dedicated link and QR code, and a subscription and renewal page",
+        "Platform admin panel: venue list with stats, search, and alerts for subscriptions nearing expiry",
+        "Subscription states: active, grace period, and suspended, with a date simulator to test them",
+        "Venue preview from the developer account, with a clear banner to exit impersonation mode"
+      ]
+    }
+  },
+  {
+    "id": "innerfire",
+    "name": "InnerFire",
+    "nameAr": "النار الداخلية",
+    "status": "limited",
+    "platform": "Android",
+    "store": null,
+    "repo": "https://github.com/sajadmssa/InnerFire-App/releases",
+    "icon": "innerfire",
+    "screens": [
+      "innerfire-01",
+      "innerfire-02",
+      "innerfire-03",
+      "innerfire-04",
+      "innerfire-05",
+      "innerfire-06",
+      "innerfire-07",
+      "innerfire-08",
+      "innerfire-09",
+      "innerfire-10",
+      "innerfire-11",
+      "innerfire-12",
+      "innerfire-13",
+      "innerfire-14",
+      "innerfire-15",
+      "innerfire-16",
+      "innerfire-17"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Drift",
+      "SQLite",
+      "GoRouter"
+    ],
+    "summary": {
+      "ar": "تطبيق أندرويد يعمل دون إنترنت للمقولات التحفيزية والتأمل الذاتي، يضم عجلة الحياة لتقييم تسعة مجالات مع تقارير ومقارنات، وودجت للشاشة الرئيسية وتنبيهات يومية ونسخ احتياطي واستعادة.",
+      "en": "An offline Android app for motivational quotes and self-reflection. It includes a Wheel of Life that rates nine areas with reports and comparisons, plus a home-screen widget, daily reminders, and backup and restore."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "عجلة الحياة: تسعة مجالات ومخطط راداري وسجل مقارنات",
+        "استوديو اقتباس بأحجام متعددة للمشاركة",
+        "وضع Zen مع قراءة صوتية",
+        "ودجت للشاشة الرئيسية وتنبيهات يومية",
+        "بلا حساب ولا إعلانات ولا تتبع"
+      ],
+      "en": [
+        "Wheel of Life: nine areas, radar chart, and comparison history",
+        "Quote studio with several sharing formats",
+        "Zen mode with spoken reading",
+        "Home-screen widget and daily reminders",
+        "No account, no ads, no tracking"
+      ]
+    }
+  }
+]

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import StoreBand from './StoreBand.astro';
+import About from './About.astro';
+import Services from './Services.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import Journey from './Journey.astro';
+import Design from './Design.astro';
+import Contact from './Contact.astro';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other = lang === 'ar' ? 'en' : 'ar';
+---
+<Base lang={lang} path={`/${lang}/`} altPath={`/${other}/`} home>
+  <Hero lang={lang} />
+  <StoreBand lang={lang} />
+  <About lang={lang} />
+  <Services lang={lang} />
+  <Projects lang={lang} />
+  <Skills lang={lang} />
+  <Journey lang={lang} />
+  <Design lang={lang} />
+  <Contact lang={lang} />
+</Base>

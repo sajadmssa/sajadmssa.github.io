@@ -1,0 +1,55 @@
+---
+// Generated artwork for the AI agents studio: a core with 33 agent nodes on three rings.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const rings = [
+  { r: 70, n: 7 },
+  { r: 125, n: 11 },
+  { r: 180, n: 15 },
+];
+const cx = 240, cy = 200;
+const nodes = rings.flatMap((ring, ri) =>
+  Array.from({ length: ring.n }, (_, i) => {
+    const a = (i / ring.n) * Math.PI * 2 + ri * 0.4;
+    return { x: cx + Math.cos(a) * ring.r, y: cy + Math.sin(a) * ring.r * 0.78, ri, i };
+  }),
+);
+const f = (v: number) => v.toFixed(1);
+---
+<svg class={`studio-art ${cls ?? ''}`} viewBox="0 0 480 400" role="img" aria-label="AI agents network">
+  <defs>
+    <radialGradient id="sa-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f3d58a" />
+      <stop offset=".55" stop-color="#d9ad4f" />
+      <stop offset="1" stop-color="#a97c22" />
+    </radialGradient>
+    <radialGradient id="sa-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d9ad4f" stop-opacity=".45" />
+      <stop offset="1" stop-color="#d9ad4f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="480" height="400" fill="#07101d" />
+  <g stroke="#4c7aa6" stroke-opacity=".18" fill="none">
+    {rings.map((r) => <ellipse cx={cx} cy={cy} rx={r.r} ry={f(r.r * 0.78)} stroke-dasharray="3 6" />)}
+  </g>
+  <g stroke="#d9ad4f" stroke-width=".8">
+    {nodes.filter((_, k) => k % 2 === 0).map((n, k) => (
+      <line x1={cx} y1={cy} x2={f(n.x)} y2={f(n.y)} stroke-opacity=".16" class="sa-link" style={`--k:${k}`} />
+    ))}
+  </g>
+  <circle cx={cx} cy={cy} r="90" fill="url(#sa-glow)" />
+  {nodes.map((n) => (
+    <circle cx={f(n.x)} cy={f(n.y)} r={n.ri === 0 ? 7 : n.ri === 1 ? 5.5 : 4.5} fill="#0d1d31" stroke={n.i % 4 === 0 ? '#f3d58a' : '#6fa6d8'} stroke-width="1.6" class="sa-node" style={`--k:${n.i + n.ri * 5}`} />
+  ))}
+  <circle cx={cx} cy={cy} r="30" fill="url(#sa-core)" />
+  <text x={cx} y={cy + 6} text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="17" fill="#1a1406">AI</text>
+  <text x="24" y="376" font-family="Inter, sans-serif" font-size="12" fill="#6f8aa6" letter-spacing="2">33 AGENTS · ONE STUDIO</text>
+</svg>
+
+<style>
+  .studio-art { width: 100%; height: 100%; display: block; direction: ltr; }
+  .sa-node { animation: saPulse 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * -.23s); transform-box: fill-box; transform-origin: center; }
+  .sa-link { animation: saLink 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * -.4s); }
+  @keyframes saPulse { 50% { transform: scale(1.45); } }
+  @keyframes saLink { 50% { stroke-opacity: .6; } }
+</style>
