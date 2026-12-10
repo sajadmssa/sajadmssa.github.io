@@ -20,6 +20,9 @@ if (!reduced) {
   gsap.ticker.add((time) => lenis!.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+// dialogs outside this file (video player) pause smooth scrolling
+document.addEventListener('modal:open', () => lenis?.stop());
+document.addEventListener('modal:close', () => lenis?.start());
 const scrollToHash = (hash: string) => {
   const el = hash === '#top' ? document.body : $(hash);
   if (!el) return false;

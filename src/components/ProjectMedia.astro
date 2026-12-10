@@ -1,11 +1,11 @@
 ---
 // Project cover inside a device frame: a desktop window or a phone.
 import StudioArt from './StudioArt.astro';
-import { type Project, projectThumb, projectCover } from '../data/site';
+import { type Project, projectThumb, projectCover, isPhone } from '../data/site';
 interface Props { p: Project; large?: boolean; eager?: boolean }
 const { p, large = false, eager = false } = Astro.props;
 const src = large ? projectCover(p) : projectThumb(p);
-const phone = p.platform === 'Android';
+const phone = isPhone(p);
 ---
 <div class:list={['media', { phone, large }]} style={`view-transition-name: shot-${p.id}`}>
   {p.id === 'studio' || !src ? (
@@ -33,8 +33,14 @@ const phone = p.platform === 'Android';
   .screen.art { aspect-ratio: 480 / 400; }
   .media:not(.large) .screen.art { aspect-ratio: 16 / 9.4; }
   .media:not(.large) .screen.art :global(svg) { height: 100%; width: 100%; object-fit: cover; }
-  .ph { position: relative; width: auto; height: 108%; align-self: start; margin-top: 4px; aspect-ratio: 9 / 19; border-radius: 26px; padding: 7px; background: #0b0f16; border: 1px solid var(--line-2); }
-  .large .ph { height: auto; width: min(300px, 70%); margin: 0 auto; }
-  .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 20px; }
-  .notch { position: absolute; top: 12px; left: 50%; translate: -50% 0; width: 34%; height: 14px; border-radius: 10px; background: #0b0f16; z-index: 1; }
+  /* 3D phone: thick metal-like body, side edge for depth and a side button */
+  .ph { position: relative; width: 38%; align-self: start; margin-top: 4px; aspect-ratio: 9 / 19.2; border-radius: 28px; padding: 7px;
+    background: linear-gradient(150deg, color-mix(in srgb, var(--navy) 80%, #fff 20%), #0b0f16 45%, var(--navy)); border: 1px solid var(--line-2);
+    transform: perspective(900px) rotateY(-14deg) rotateX(4deg);
+    box-shadow: 3px 2px 0 var(--navy), 6px 4px 0 #0b0f16, 22px 34px 50px -20px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.22); }
+  .ph::after { content: ""; position: absolute; right: -10px; top: 22%; width: 4px; height: 12%; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--navy) 70%, #fff 30%); }
+  .large .ph { width: min(300px, 70%); margin: 0 auto; border-radius: 40px; padding: 10px; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 22px; }
+  .large .ph img { border-radius: 30px; }
+  .notch { position: absolute; top: 3.8%; left: 50%; translate: -50% 0; width: 31%; height: 2.8%; border-radius: 99px; background: #05070b; z-index: 1; }
 </style>

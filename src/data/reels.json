@@ -1,0 +1,169 @@
+{
+  "channel": {
+    "url": null
+  },
+  "categories": [
+    {
+      "id": "reels",
+      "ar": "الريلز والـ Shorts",
+      "en": "Reels & Shorts"
+    },
+    {
+      "id": "tutorials",
+      "ar": "الشروحات البرمجية",
+      "en": "Coding tutorials"
+    },
+    {
+      "id": "showcase",
+      "ar": "استعراض المشاريع",
+      "en": "Project walkthroughs"
+    },
+    {
+      "id": "voice",
+      "ar": "التعليق الصوتي",
+      "en": "Voice-over"
+    },
+    {
+      "id": "editing",
+      "ar": "الإنتاج والمونتاج",
+      "en": "Production & editing"
+    },
+    {
+      "id": "design",
+      "ar": "التصاميم الإبداعية",
+      "en": "Creative design"
+    }
+  ],
+  "items": [
+    {
+      "id": "yt-C2xJUsSPOHQ",
+      "title": "نظام الإجازات Holidays",
+      "youtubeUrl": "https://www.youtube.com/watch?v=C2xJUsSPOHQ",
+      "category": "showcase",
+      "project": "leave",
+      "description": "نظام الإجازات Holidays من قائمة «مشاريعي».",
+      "featured": true,
+      "format": "auto"
+    },
+    {
+      "id": "yt-A5_W_eOqB_w",
+      "title": "نظام الإجازات Holidays",
+      "youtubeUrl": "https://www.youtube.com/watch?v=A5_W_eOqB_w",
+      "category": "showcase",
+      "project": "leave",
+      "description": "نظام الإجازات Holidays من قائمة «مشاريعي».",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-L2-bzuE45gE",
+      "title": "دفتر ضماناتي: تسجيل ضمانات الأجهزة والحساب التلقائي",
+      "youtubeUrl": "https://www.youtube.com/watch?v=L2-bzuE45gE",
+      "category": "showcase",
+      "project": "warranty",
+      "description": "تسجيل ضمانات الأجهزة والحساب التلقائي.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-HKkLMKqe2uA",
+      "title": "أحمال Loads: لوكشيد لتسجيل أحمال المحطات",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HKkLMKqe2uA",
+      "category": "showcase",
+      "project": "loadlog",
+      "description": "لتسجيل أحمال المحطات وأعطالها، قابل للتخصيص.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-e7emPFicQjA",
+      "title": "FireLog: سجل الإطفاء",
+      "youtubeUrl": "https://www.youtube.com/watch?v=e7emPFicQjA",
+      "category": "showcase",
+      "project": "archive",
+      "description": "إدارة وأرشفة وتحليل حوادث الإطفاء الكهربائي.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-wu_EpPTLDS8",
+      "title": "EnergyFlow: تدفق الطاقة",
+      "youtubeUrl": "https://www.youtube.com/watch?v=wu_EpPTLDS8",
+      "category": "showcase",
+      "project": "energyflow",
+      "description": "نظام تنظيم وأرشفة بيانات محطات نقل الطاقة الكهربائية.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-sDauVwfwe7Y",
+      "title": "InnerFire: نار الداخلية",
+      "youtubeUrl": "https://www.youtube.com/watch?v=sDauVwfwe7Y",
+      "category": "showcase",
+      "project": "innerfire",
+      "description": "تطبيق أندرويد يضم مقولات تحفيزية وعجلة التوازن الحياتي.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-tFJcRRoONjg",
+      "title": "أحمال Loads: نظام تسجيل الأحمال والأعطال",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tFJcRRoONjg",
+      "category": "showcase",
+      "project": "loadlog",
+      "description": "تسجيل أحمال وأعطال وحوادث المحطات، قابل للتخصيص.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-1iQ2ctZAp6Y",
+      "title": "EnergyFlow: تدفق الطاقة",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1iQ2ctZAp6Y",
+      "category": "showcase",
+      "project": "energyflow",
+      "description": "تنظيم بيانات وإحصائيات وقراءات محطات نقل الطاقة الكهربائية.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-CvYbqKQgunA",
+      "title": "من الفكرة إلى نظام حقيقي وإعلان يشتغل",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CvYbqKQgunA",
+      "category": "editing",
+      "project": null,
+      "description": "أعمال Trendnium في البرمجة والمونتاج، من قائمة «خدماتي».",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-jiLlAS4mOss",
+      "title": "تحتاج نظام برمجي لشغلك لو إعلان يشد العين؟",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jiLlAS4mOss",
+      "category": "editing",
+      "project": null,
+      "description": "أعمال ترندنيوم Trendnium، من قائمة «خدماتي».",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-GNdQflocyHo",
+      "title": "Trendnium Ad: خدمات برمجة ودورات تعليم",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GNdQflocyHo",
+      "category": "editing",
+      "project": null,
+      "description": "خدمات برمجة ودورات تعليمية، من قائمة «خدماتي».",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-2748AAhNDxI",
+      "title": "من الفكرة إلى التطبيق",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2748AAhNDxI",
+      "category": "editing",
+      "project": null,
+      "description": "دورات برمجة وحلول أنظمة مع Trendnium، من قائمة «خدماتي».",
+      "featured": false,
+      "format": "auto"
+    }
+  ]
+}

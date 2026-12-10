@@ -62,7 +62,7 @@ export const ui = {
     description: 'سجاد ناظم، مهندس تقنيات حاسوب ومطوّر برمجيات لتطبيقات سطح المكتب والهواتف الذكية، ببرامج منشورة على Microsoft Store.',
     brandSub: 'مهندس تقنيات حاسوب',
     skip: 'تخطَّ إلى المحتوى',
-    nav: { about: 'نبذة', services: 'الخدمات', projects: 'المشاريع', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
+    nav: { about: 'نبذة', services: 'الخدمات', projects: 'المشاريع', videos: 'الفيديوهات', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
     cv: 'السيرة',
     cvHref: '/ar/cv/',
     switchLabel: 'English',
@@ -128,6 +128,26 @@ export const ui = {
       open: 'تفاصيل المشروع',
       techFilter: 'مشاريع تستخدم',
       clear: 'إلغاء التصفية',
+    },
+    videos: {
+      kicker: 'معرض الفيديوهات',
+      title: 'أعمالي بالفيديو',
+      text: 'ريلزات وشروحات من قناتي على YouTube، تُصفّى حسب نوع المحتوى أو المشروع.',
+      channel: 'قناتي على YouTube',
+      type: 'نوع المحتوى',
+      project: 'المشروع',
+      all: 'الكل',
+      stage: 'معرض الفيديوهات ثلاثي الأبعاد',
+      prev: 'الفيديو السابق',
+      next: 'الفيديو التالي',
+      goto: 'الانتقال إلى',
+      of: 'من',
+      empty: 'لا توجد فيديوهات مطابقة لهذا الاختيار بعد.',
+      close: 'إغلاق المشغّل',
+      youtube: 'شاهد على YouTube',
+      unavailable: 'رابط هذا الفيديو غير متاح حالياً.',
+      playlist: 'قائمة تشغيل',
+      watch: 'مشاهدة الشرح',
     },
     project: {
       back: 'كل المشاريع',
@@ -208,7 +228,7 @@ export const ui = {
     description: 'Sajjad Nadhim, computer techniques engineer and software developer building desktop and mobile apps, with apps published on the Microsoft Store.',
     brandSub: 'Computer Techniques Engineer',
     skip: 'Skip to content',
-    nav: { about: 'About', services: 'Services', projects: 'Projects', skills: 'Skills', journey: 'Journey', contact: 'Contact' },
+    nav: { about: 'About', services: 'Services', projects: 'Projects', videos: 'Videos', skills: 'Skills', journey: 'Journey', contact: 'Contact' },
     cv: 'CV',
     cvHref: '/en/cv/',
     switchLabel: 'العربية',
@@ -274,6 +294,26 @@ export const ui = {
       open: 'Project details',
       techFilter: 'Projects using',
       clear: 'Clear filter',
+    },
+    videos: {
+      kicker: 'Video gallery',
+      title: 'My work on video',
+      text: 'Reels and walkthroughs from my YouTube channel, filtered by content type or project.',
+      channel: 'My YouTube channel',
+      type: 'Content type',
+      project: 'Project',
+      all: 'All',
+      stage: '3D video gallery',
+      prev: 'Previous video',
+      next: 'Next video',
+      goto: 'Go to',
+      of: 'of',
+      empty: 'No videos match this selection yet.',
+      close: 'Close player',
+      youtube: 'Watch on YouTube',
+      unavailable: 'This video link is not available right now.',
+      playlist: 'Playlist',
+      watch: 'Watch the walkthrough',
     },
     project: {
       back: 'All projects',
@@ -404,6 +444,7 @@ export const softSkills: TL = {
 export const marquee = ['Electron', 'Flutter', 'Dart', 'JavaScript', 'TypeScript', 'Python', 'React', 'NestJS', 'SQLite', 'PostgreSQL', 'Riverpod', 'Node.js', 'MSIX', 'PWA', 'Fluent UI', 'Excel', 'Claude'];
 
 export const tx = (v: string | T, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
+export const isPhone = (p: Project) => p.platform === 'Android' || p.platform === 'Mobile';
 export const projectTitle = (p: Project, lang: Lang) => (lang === 'ar' ? p.nameAr : p.name);
 export const projectSub = (p: Project, lang: Lang) => (lang === 'ar' ? p.name : p.nameAr);
 export const projectCover = (p: Project) => (p.screens[0] ? `/assets/img/${p.screens[0]}.webp` : null);
