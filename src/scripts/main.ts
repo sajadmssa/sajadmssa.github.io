@@ -20,9 +20,13 @@ if (!reduced) {
   gsap.ticker.add((time) => lenis!.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+// dialogs can stack (palette over the video player): resume only when none is left open
+const resumeScroll = () => {
+  if (!document.querySelector('dialog[open]')) lenis?.start();
+};
 // dialogs outside this file (video player) pause smooth scrolling
 document.addEventListener('modal:open', () => lenis?.stop());
-document.addEventListener('modal:close', () => lenis?.start());
+document.addEventListener('modal:close', resumeScroll);
 const scrollToHash = (hash: string) => {
   const el = hash === '#top' ? document.body : $(hash);
   if (!el) return false;
@@ -107,7 +111,7 @@ if (pal) {
   };
   const open = () => { if (pal.open) return; input.value = ''; filter(); pal.showModal(); lenis?.stop(); input.focus(); };
   const close = () => { pal.close(); };
-  pal.addEventListener('close', () => lenis?.start());
+  pal.addEventListener('close', resumeScroll);
   $$('[data-palette-open]').forEach((b) => b.addEventListener('click', open));
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? close() : open(); }
@@ -244,7 +248,7 @@ if (lb) {
   let i = 0;
   const show = (k: number) => { i = (k + shots.length) % shots.length; img.src = shots[i].dataset.lightbox!; };
   shots.forEach((s, k) => s.addEventListener('click', () => { show(k); lb.showModal(); lenis?.stop(); }));
-  lb.addEventListener('close', () => lenis?.start());
+  lb.addEventListener('close', resumeScroll);
   $('[data-lightbox-close]', lb)!.addEventListener('click', () => lb.close());
   const rtl = root.dir === 'rtl';
   $('[data-lightbox-prev]', lb)!.addEventListener('click', () => show(i - 1));

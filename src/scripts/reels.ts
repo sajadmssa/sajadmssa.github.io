@@ -63,6 +63,7 @@ function init(root: HTMLElement) {
       const lift = el('div', 'rl-lift');
       const card = el('div', 'rl-card'); card.style.setProperty('--fd', `${(i * 0.8) % 4}s`);
       const img = el('img', 'rl-thumb') as HTMLImageElement; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.draggable = false; // a native image drag would cancel the carousel gesture
       card.append(img); thumb(it, img);
       card.append(el('span', 'rl-tag', it.type === 'playlist' ? t.playlist : it.categoryLabel));
       const play = el('div', 'rl-play', '▶'); play.setAttribute('aria-hidden', 'true');
@@ -244,6 +245,8 @@ function init(root: HTMLElement) {
     frame.append(f);
   }
   function openPlayer(i: number, from: HTMLElement) {
+    // while filters swap, the cards on screen no longer match the list
+    if (stage.classList.contains('swap')) return;
     stopFlip(); pIdx = i; fill();
     const a = from.getBoundingClientRect();
     player.showModal();
