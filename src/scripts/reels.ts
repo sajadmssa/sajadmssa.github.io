@@ -112,6 +112,13 @@ function init(root: HTMLElement) {
     kick();
   }
   const step = (d: number) => { if (n) go(Math.round(target) + d); };
+  // moves focus to where the carousel is heading, so focus and activation stay on the same card
+  function focusTarget() {
+    const next = items[mod(Math.round(target))];
+    next.tabIndex = 0;
+    next.style.visibility = 'visible';
+    next.focus({ preventScroll: true });
+  }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
   function tick() {
     raf = 0;
@@ -143,7 +150,8 @@ function init(root: HTMLElement) {
       const op = opacityAt(a);
       item.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-a * depth).toFixed(1)}px) rotateY(${(-dir * off * rot).toFixed(2)}deg) scale(${Math.max(0.6, 1 - a * 0.15).toFixed(3)})`;
       item.style.opacity = op.toFixed(3);
-      item.style.visibility = op === 0 ? 'hidden' : 'visible';
+      // a hidden element loses focus, so the focused card stays in place while it travels in
+      item.style.visibility = op === 0 && item !== document.activeElement ? 'hidden' : 'visible';
       item.style.zIndex = String(100 - Math.round(a * 10));
       item.style.pointerEvents = a > 1.5 ? 'none' : 'auto';
       item.tabIndex = i === c ? 0 : -1; // only the front card is in the tab order
@@ -176,6 +184,7 @@ function init(root: HTMLElement) {
     drag = null; stage.classList.remove('dragging');
     if (Math.abs(dx) < 6 || (Math.abs(dx) < span() * 0.2 && Math.abs(vel) < 0.05)) target = Math.round(start);
     else target = Math.round(pos + (reduce ? 0 : vel * 6));
+    if (moved && n && stage.contains(document.activeElement)) focusTarget();
     kick(); setTimeout(() => { moved = false; }, 0);
   }
   stage.addEventListener('pointerup', endDrag);
@@ -187,10 +196,7 @@ function init(root: HTMLElement) {
       e.preventDefault();
       const had = stage.contains(document.activeElement);
       step((e.key === 'ArrowRight' ? 1 : -1) * dir);
-      if (had) {
-        const next = items[mod(Math.round(target))];
-        next.tabIndex = 0; next.style.visibility = 'visible'; next.focus({ preventScroll: true });
-      }
+      if (had) focusTarget();
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       // the destination (where focus already is), even if the carousel is still moving
