@@ -3,6 +3,7 @@
 // built from it.
 import projectsData from './projects.json';
 import servicesData from './services.json';
+import videoText from './videos-text.json';
 
 export type Lang = 'ar' | 'en';
 export const LANGS: Lang[] = ['ar', 'en'];
@@ -129,26 +130,7 @@ export const ui = {
       techFilter: 'مشاريع تستخدم',
       clear: 'إلغاء التصفية',
     },
-    videos: {
-      kicker: 'معرض الفيديوهات',
-      title: 'أعمالي بالفيديو',
-      text: 'ريلزات وشروحات من قناتي على YouTube، تُصفّى حسب نوع المحتوى أو المشروع.',
-      channel: 'قناتي على YouTube',
-      type: 'نوع المحتوى',
-      project: 'المشروع',
-      all: 'الكل',
-      stage: 'معرض الفيديوهات ثلاثي الأبعاد',
-      prev: 'الفيديو السابق',
-      next: 'الفيديو التالي',
-      goto: 'الانتقال إلى',
-      of: 'من',
-      empty: 'لا توجد فيديوهات مطابقة لهذا الاختيار بعد.',
-      close: 'إغلاق المشغّل',
-      youtube: 'شاهد على YouTube',
-      unavailable: 'رابط هذا الفيديو غير متاح حالياً.',
-      playlist: 'قائمة تشغيل',
-      watch: 'مشاهدة الشرح',
-    },
+    videos: videoText.ar,
     project: {
       back: 'كل المشاريع',
       role: 'دوري',
@@ -295,26 +277,7 @@ export const ui = {
       techFilter: 'Projects using',
       clear: 'Clear filter',
     },
-    videos: {
-      kicker: 'Video gallery',
-      title: 'My work on video',
-      text: 'Reels and walkthroughs from my YouTube channel, filtered by content type or project.',
-      channel: 'My YouTube channel',
-      type: 'Content type',
-      project: 'Project',
-      all: 'All',
-      stage: '3D video gallery',
-      prev: 'Previous video',
-      next: 'Next video',
-      goto: 'Go to',
-      of: 'of',
-      empty: 'No videos match this selection yet.',
-      close: 'Close player',
-      youtube: 'Watch on YouTube',
-      unavailable: 'This video link is not available right now.',
-      playlist: 'Playlist',
-      watch: 'Watch the walkthrough',
-    },
+    videos: videoText.en,
     project: {
       back: 'All projects',
       role: 'My role',

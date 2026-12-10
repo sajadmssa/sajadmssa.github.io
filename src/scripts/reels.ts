@@ -3,6 +3,31 @@
 const root = document.querySelector<HTMLElement>('[data-reels]');
 if (root) init(root);
 
+function el(tag: string, cls: string, text?: string) {
+  const e = document.createElement(tag);
+  e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+/* ---------- thumbnails: best quality first (a missing one comes back 120px wide) ---------- */
+function thumb(it: any, img: HTMLImageElement) {
+  if (!it.thumbnail) return img.remove();
+  const best = it.thumbnail.replace('/hqdefault.', '/maxresdefault.');
+  const fallback = () => { img.onload = null; img.onerror = () => img.remove(); img.src = it.thumbnail; };
+  if (best !== it.thumbnail) {
+    img.onload = () => { if (img.naturalWidth <= 120) fallback(); };
+    img.onerror = fallback;
+  } else img.onerror = () => img.remove();
+  img.src = best;
+}
+
+// how visible a card is, by its distance from the front
+function opacityAt(a: number) {
+  if (a > 2.1) return 0;
+  return a > 1 ? 0.4 : 1 - a * 0.16;
+}
+
 function init(root: HTMLElement) {
   const q = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as unknown as T;
   const qa = (s: string) => Array.from(root.querySelectorAll<HTMLButtonElement>(s));
@@ -10,11 +35,11 @@ function init(root: HTMLElement) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoverOK = matchMedia('(hover: hover)').matches;
   const dir = document.documentElement.dir === 'rtl' ? -1 : 1; // "next" sits to the left in RTL
-  const el = (tag: string, cls: string, text?: string) => {
-    const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; return e;
-  };
   const small = () => matchMedia('(max-width: 720px)').matches;
-  const span = () => (small() ? 190 : matchMedia('(max-width: 1000px)').matches ? 270 : 340);
+  const span = () => {
+    if (small()) return 190;
+    return matchMedia('(max-width: 1000px)').matches ? 270 : 340;
+  };
 
   const stage = q('[data-rl-stage]'), rig = q('[data-rl-rig]'), dots = q('[data-rl-dots]');
   let list: any[] = [], items: HTMLElement[] = [], n = 0, lastCur = -1;
@@ -25,18 +50,6 @@ function init(root: HTMLElement) {
   const mod = (i: number) => ((i % n) + n) % n;
   const cur = () => (n ? mod(Math.round(pos)) : 0);
   const wrap = (i: number) => { const d = mod(i - pos); return d > n / 2 ? d - n : d; };
-
-  /* ---------- thumbnails: best quality first (a missing one comes back 120px wide) ---------- */
-  function thumb(it: any, img: HTMLImageElement) {
-    if (!it.thumbnail) return img.remove();
-    const best = it.thumbnail.replace('/hqdefault.', '/maxresdefault.');
-    const fallback = () => { img.onload = null; img.onerror = () => img.remove(); img.src = it.thumbnail; };
-    if (best !== it.thumbnail) {
-      img.onload = () => { if (img.naturalWidth <= 120) fallback(); };
-      img.onerror = fallback;
-    } else img.onerror = () => img.remove();
-    img.src = best;
-  }
 
   function build() {
     items.forEach((e) => e.remove());
@@ -77,13 +90,32 @@ function init(root: HTMLElement) {
   }
 
   /* ---------- motion ---------- */
-  function go(i: number) { let to = i; while (to - pos > n / 2) to -= n; while (to - pos < -n / 2) to += n; target = to; kick(); }
+  function go(i: number) {
+    let to = i;
+    while (to - pos > n / 2) {
+      to -= n;
+    }
+    while (to - pos < -n / 2) {
+      to += n;
+    }
+    target = to;
+    kick();
+  }
   const step = (d: number) => { if (n) go(Math.round(target) + d); };
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
   function tick() {
     raf = 0;
-    if (reduce) { if (!drag) pos = target; vel = 0; tx = ty = 0; }
-    else if (!drag) { vel = (vel + (target - pos) * 0.085) * 0.72; pos += vel; }
+    if (reduce) {
+      if (!drag) {
+        pos = target;
+      }
+      vel = 0;
+      tx = 0;
+      ty = 0;
+    } else if (!drag) {
+      vel = (vel + (target - pos) * 0.085) * 0.72;
+      pos += vel;
+    }
     mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
     rig.style.setProperty('--ry', `${(mx * 14).toFixed(2)}deg`);
     rig.style.setProperty('--rx', `${(-my * 9).toFixed(2)}deg`);
@@ -98,7 +130,7 @@ function init(root: HTMLElement) {
     items.forEach((item, i) => {
       const off = wrap(i), a = Math.abs(off);
       const x = dir * off * gap - mx * 26 * (1 - Math.min(a, 2) * 0.35);
-      const op = a > 2.1 ? 0 : a > 1 ? 0.4 : 1 - a * 0.16;
+      const op = opacityAt(a);
       item.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-a * depth).toFixed(1)}px) rotateY(${(-dir * off * rot).toFixed(2)}deg) scale(${Math.max(0.6, 1 - a * 0.15).toFixed(3)})`;
       item.style.opacity = op.toFixed(3);
       item.style.visibility = op === 0 ? 'hidden' : 'visible';
