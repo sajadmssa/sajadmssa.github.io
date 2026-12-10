@@ -193,7 +193,9 @@ function init(root: HTMLElement) {
       }
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      const c = cur(); openPlayer(c, items[c].querySelector<HTMLElement>('.rl-card')!);
+      // the destination (where focus already is), even if the carousel is still moving
+      const c = mod(Math.round(target));
+      openPlayer(c, items[c].querySelector<HTMLElement>('.rl-card')!);
     }
   });
   q('[data-rl-next]').addEventListener('click', () => step(1));
