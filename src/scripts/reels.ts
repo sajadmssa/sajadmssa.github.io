@@ -70,7 +70,16 @@ function init(root: HTMLElement) {
       meta.append(el('h3', '', it.title), el('small', '', [it.project?.label, it.duration].filter(Boolean).join(' · ')));
       card.append(play, meta);
       lift.append(el('div', 'rl-shadow'), card); item.append(lift);
-      item.addEventListener('click', () => { if (moved) return; if (Math.abs(wrap(i)) < 0.5) openPlayer(i, card); else go(i); });
+      item.addEventListener('click', () => {
+        if (moved) {
+          return;
+        }
+        if (Math.abs(wrap(i)) < 0.5) {
+          openPlayer(i, card);
+        } else {
+          go(i);
+        }
+      });
       if (hoverOK && !reduce) {
         card.addEventListener('pointermove', (e) => {
           if (i !== cur() || drag) return;

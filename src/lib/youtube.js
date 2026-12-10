@@ -4,10 +4,10 @@ const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const PLAYLIST_ID = /^[A-Za-z0-9_-]{10,64}$/;
 const CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
 const HANDLE = /^@[A-Za-z0-9._-]{3,30}$/;
-const YT_HOSTS = ['youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com'];
+const YT_HOSTS = new Set(['youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com']);
 
 const err = (code) => ({ ok: false, error: code });
-const hostMatches = (host) => YT_HOSTS.includes(host.replace(/^www\./, ''));
+const hostMatches = (host) => YT_HOSTS.has(host.replace(/^www\./, ''));
 
 function videoResult(id, list, isShort) {
   if (!id || !VIDEO_ID.test(id)) return err('bad-video-id');
