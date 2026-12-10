@@ -2,7 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import ProjectMedia from '../../../components/ProjectMedia.astro';
-import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, type Lang, type Project } from '../../../data/site';
+import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, isPhone, type Lang, type Project } from '../../../data/site';
+
+import reels from '../../../data/reels.json';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, id: p.id }, props: { lang, p } })));
@@ -16,8 +18,9 @@ const idx = projects.findIndex((x) => x.id === p.id);
 const prev = projects[(idx - 1 + projects.length) % projects.length];
 const next = projects[(idx + 1) % projects.length];
 const cover = projectCover(p);
-const shots = p.screens.slice(p.id === 'innerfire' ? 0 : 1);
-const phone = p.platform === 'Android';
+const shots = p.screens.slice(p.id === 'innerfire' || p.screens.length === 1 ? 0 : 1);
+const phone = isPhone(p);
+const hasVideo = reels.items.some((v) => v.project === p.id);
 ---
 <Base
   lang={lang}
@@ -48,6 +51,7 @@ const phone = p.platform === 'Android';
             )}
             {p.download && <a class="btn btn-primary" href={p.download} download><Icon name="download" />{T.download}</a>}
             {p.repo && <a class="btn" href={p.repo} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>}
+            {hasVideo && <a class="btn" href={`/${lang}/?video=${p.id}#videos`}>▶ {t.videos.watch}</a>}
             <a class="btn btn-wa" href={contact.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.hero.ctaWhatsapp}</a>
           </div>
         </div>

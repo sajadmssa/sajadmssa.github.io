@@ -1,0 +1,174 @@
+---
+// 3D video gallery. Videos come from src/data/reels.json (add an item there).
+// Items are normalised here at build time; src/scripts/reels.ts draws the cards.
+import reels from '../data/reels.json';
+import { normalizeItem, sortItems } from '../lib/youtube.js';
+import { ui, projects, projectTitle, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].videos;
+const rtl = lang === 'ar';
+
+const linked = projects.map((p) => ({ id: p.id, label: projectTitle(p, lang) }));
+const catIds = reels.categories.map((c) => c.id);
+const items = sortItems(reels.items.map((raw: any) => normalizeItem(raw, catIds, linked))).map((it: any) => {
+  if (it.warnings.length) console.warn(`reels.json ${it.id}: ${it.warnings.join(' / ')}`);
+  const cat = reels.categories.find((c) => c.id === it.category);
+  const { warnings, featured, placeholder, ...rest } = it;
+  return { ...rest, categoryLabel: cat ? cat[lang] : '', description: rtl ? it.description : '' };
+});
+// only offer filters that have at least one video
+const cats = reels.categories.filter((c) => items.some((i: any) => i.category === c.id));
+const projs = linked.filter((p) => items.some((i: any) => i.project?.id === p.id));
+const data = JSON.stringify({ items, t }).replace(/</g, '\\u003c');
+const channel = reels.channel.url as string | null;
+---
+<section class="sec reels" id="videos" aria-labelledby="h-videos" data-reels>
+  <div class="wrap">
+    <div class="rl-head">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">{t.kicker}</span>
+        <h2 class="h2" id="h-videos">{t.title}</h2>
+        <p class="lead">{t.text}</p>
+      </div>
+      {channel && <a class="btn" href={channel} target="_blank" rel="noopener">{t.channel}</a>}
+    </div>
+
+    <div class="rl-cine" data-rl-cine>
+      <div class="rl-filters">
+        <div class="rl-group" role="group" aria-label={t.type}>
+          <span class="rl-label">{t.type}</span>
+          <button type="button" class="rl-chip" data-rl-cat="" aria-pressed="true">{t.all}</button>
+          {cats.map((c) => <button type="button" class="rl-chip" data-rl-cat={c.id} aria-pressed="false">{c[lang]}</button>)}
+        </div>
+        <div class="rl-group" role="group" aria-label={t.project}>
+          <span class="rl-label">{t.project}</span>
+          <button type="button" class="rl-chip" data-rl-proj="" aria-pressed="true">{t.all}</button>
+          {projs.map((p) => <button type="button" class="rl-chip" data-rl-proj={p.id} aria-pressed="false">{p.label}</button>)}
+        </div>
+      </div>
+
+      <div class="rl-stage" data-rl-stage role="region" aria-roledescription="carousel" aria-label={t.stage}>
+        <div class="rl-rig" data-rl-rig><div class="rl-halo" aria-hidden="true"></div></div>
+      </div>
+      <p class="rl-empty" data-rl-empty hidden>{t.empty}</p>
+
+      <div class="rl-controls">
+        <div class="rl-arrows">
+          <button class="rl-ctl" type="button" data-rl-prev aria-label={t.prev}>{rtl ? '›' : '‹'}</button>
+          <button class="rl-ctl" type="button" data-rl-next aria-label={t.next}>{rtl ? '‹' : '›'}</button>
+        </div>
+        <div class="rl-dots" data-rl-dots></div>
+        <div class="rl-count latin" data-rl-count dir="ltr"></div>
+        <p class="sr" data-rl-live aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="rl-player" data-rl-player data-lenis-prevent aria-labelledby="rl-title">
+    <div class="rl-sheet">
+      <button class="rl-ctl rl-close" type="button" data-rl-close aria-label={t.close}>✕</button>
+      <div class="rl-screen" data-rl-screen>
+        <div class="rl-frame" data-rl-frame></div>
+        <p class="rl-note" data-rl-note hidden>{t.unavailable}</p>
+      </div>
+      <div class="rl-info">
+        <h3 id="rl-title" data-rl-title></h3>
+        <p class="rl-pn" data-rl-pn></p>
+        <p class="rl-desc" data-rl-desc></p>
+        <a class="btn btn-sm" data-rl-link target="_blank" rel="noopener">{t.youtube} ↗</a>
+        <div class="rl-pnav">
+          <button class="rl-ctl" type="button" data-rl-pprev aria-label={t.prev}>{rtl ? '›' : '‹'}</button>
+          <button class="rl-ctl" type="button" data-rl-pnext aria-label={t.next}>{rtl ? '‹' : '›'}</button>
+          <span class="rl-count latin" data-rl-pcount dir="ltr"></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-rl-data set:html={data} />
+</section>
+
+<script>
+  import '../scripts/reels';
+</script>
+
+<!-- global because the cards are created by script; every class is prefixed rl- -->
+<style is:global>
+  .reels { overflow: hidden; --rl-poster: var(--navy); }
+  :root[data-theme="light"] .reels { --rl-poster: color-mix(in srgb, var(--navy) 16%, var(--bg)); }
+  .rl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+  .rl-head .sec-head { margin: 0; }
+  .rl-cine { opacity: calc(.25 + .75 * var(--rp, 1)); transform: translate3d(0, calc((1 - var(--rp, 1)) * 48px), 0); }
+  .rl-filters { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+  .rl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .rl-group + .rl-group { border-top: 1px solid var(--line); padding-top: 10px; }
+  .rl-label { font-size: 12.5px; color: var(--muted); font-weight: 600; min-width: 86px; }
+  .rl-chip { border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 5px 15px; font-weight: 600; font-size: 13.5px; transition: background .4s var(--ease), color .4s, border-color .4s; }
+  .rl-chip:hover { color: var(--text); border-color: var(--accent); }
+  .rl-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  .rl-stage { position: relative; height: 480px; margin-top: 18px; perspective: 1600px; perspective-origin: 50% 40%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transition: opacity .3s var(--ease); }
+  .rl-stage.swap { opacity: 0; }
+  .rl-stage.dragging { cursor: grabbing; }
+  .rl-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .rl-halo { position: absolute; left: 50%; top: 46%; width: 620px; height: 400px; margin: -200px 0 0 -310px; background: radial-gradient(closest-side, var(--glow), transparent 72%); transform: translateZ(-240px); pointer-events: none; }
+  .rl-item { --cw: 330px; position: absolute; left: 50%; top: 50%; width: var(--iw); height: var(--ih); margin: calc(var(--ih) / -2) 0 0 calc(var(--iw) / -2); transform-style: preserve-3d; cursor: pointer; }
+  .rl-lift { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s var(--ease); }
+  .rl-item.active .rl-lift { transform: translateZ(60px); }
+  .rl-shadow { position: absolute; left: 8%; right: 8%; bottom: -26px; height: 34px; background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent 70%); transform: translateZ(-60px); pointer-events: none; }
+  .rl-card { position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .5s var(--ease), border-color .6s; border: 1px solid var(--line-2); background: radial-gradient(80% 45% at 30% 0%, var(--glow), transparent 72%), linear-gradient(170deg, var(--rl-poster), var(--bg-2)); box-shadow: 0 40px 60px -28px rgba(0,0,0,.6); animation: rl-bob 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  @keyframes rl-bob { 50% { translate: 0 -9px; } }
+  .rl-item.active .rl-card { border-color: var(--accent); box-shadow: 0 24px 40px -18px var(--glow), 0 60px 90px -30px var(--glow); }
+  .rl-card::after { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
+  .rl-item:not(.active) .rl-card::after { opacity: .14; }
+  .rl-stage.is-off .rl-card { animation-play-state: paused; }
+  .rl-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rl-tag { position: absolute; top: 12px; inset-inline-start: 12px; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 80%, transparent); border: 1px solid var(--line); }
+  .rl-play { position: absolute; left: 50%; top: 42%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a1406; font-size: 22px; box-shadow: 0 16px 34px -12px var(--glow); transition: transform .5s var(--ease), opacity .4s; }
+  .rl-item:not(.active) .rl-play { transform: scale(.8); opacity: .7; }
+  .rl-meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 12px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 90%, transparent)); }
+  .rl-meta h3 { font-size: 17px; line-height: 1.4; }
+  .rl-meta small { display: block; font-size: 12px; color: var(--accent); margin-top: 2px; }
+
+  .rl-empty { margin-top: 18px; color: var(--muted); text-align: center; padding: 30px 10px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
+  .rl-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 6px; }
+  .rl-arrows { display: flex; gap: 10px; }
+  .rl-ctl { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); font-size: 20px; transition: border-color .3s, color .3s; }
+  .rl-ctl:hover { border-color: var(--accent); color: var(--accent); }
+  .rl-dots { display: flex; flex-wrap: wrap; gap: 7px; }
+  .rl-dot { width: 8px; height: 8px; padding: 0; border-radius: 99px; background: var(--line-2); transition: width .5s var(--ease), background .4s; }
+  .rl-dot[aria-current="true"] { width: 26px; background: var(--accent); }
+  .rl-count { color: var(--muted); font-size: 14px; min-width: 70px; }
+  .rl-count b { color: var(--accent); }
+
+  .rl-player { margin: auto; width: min(960px, calc(100% - 24px)); max-height: 94vh; padding: 0; overflow: auto; border: 1px solid var(--line-2); border-radius: 28px; background: var(--bg-2); color: var(--text); box-shadow: var(--shadow); }
+  .rl-player::backdrop { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+  .rl-sheet { position: relative; display: grid; gap: 22px; padding: 66px 22px 22px; }
+  .rl-sheet.v { grid-template-columns: minmax(0, 320px) 1fr; align-items: center; }
+  .rl-close { position: absolute; top: 12px; inset-inline-end: 12px; font-size: 15px; }
+  .rl-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--accent); background: var(--bg); }
+  .rl-sheet.v .rl-screen { aspect-ratio: 9 / 16; }
+  /* wide videos shrink on short screens so the buttons stay in view */
+  .rl-sheet:not(.v) .rl-screen { width: min(100%, max(300px, calc((94vh - 300px) * 16 / 9))); justify-self: center; }
+  .rl-frame { position: absolute; inset: 0; }
+  .rl-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .rl-note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--soft); }
+  .rl-info h3 { font-size: 22px; line-height: 1.4; }
+  .rl-pn { color: var(--accent); font-size: 13.5px; }
+  .rl-desc { color: var(--soft); margin-block: 8px 14px; font-size: 15px; }
+  .rl-pnav { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+
+  @media (max-width: 1000px) { .rl-stage { height: 420px; } .rl-item { --cw: 270px; } }
+  @media (max-width: 720px) {
+    .rl-stage { height: 340px; perspective: 1000px; }
+    .rl-item { --cw: 210px; }
+    .rl-halo { width: 340px; height: 240px; margin: -120px 0 0 -170px; }
+    .rl-label { width: 100%; }
+    .rl-meta { padding: 24px 12px 8px; }
+    .rl-meta h3 { font-size: 14px; }
+    .rl-play { width: 52px; height: 52px; margin: -26px 0 0 -26px; font-size: 16px; top: 38%; }
+    .rl-sheet.v { grid-template-columns: 1fr; }
+    .rl-sheet.v .rl-screen { width: min(280px, 100%); justify-self: center; }
+  }
+</style>

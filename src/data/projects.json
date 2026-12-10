@@ -500,5 +500,47 @@
         "No account, no ads, no tracking"
       ]
     }
+  },
+  {
+    "id": "warranty",
+    "name": "Warranty Ledger",
+    "nameAr": "دفتر ضماناتي",
+    "status": "development",
+    "platform": "Mobile",
+    "store": null,
+    "repo": null,
+    "icon": null,
+    "screens": [
+      "warranty-list"
+    ],
+    "tech": [],
+    "summary": {
+      "ar": "تطبيق هاتف لحفظ ضمانات الأجهزة وفواتيرها دون أوراق: يحسب تاريخ انتهاء الضمان تلقائيًا ويصنّفه بالألوان، مع شهادة ضمان رقمية ونقل الضمان بين التاجر والمشتري بمسح رمز QR.",
+      "en": "A mobile app that keeps device warranties and invoices without paper: it calculates expiry dates automatically and color-codes them, with a digital warranty certificate and QR transfer between merchant and buyer."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "تصنيف لوني للضمانات: ساري، يقترب من الانتهاء، حرج",
+        "حساب تلقائي لتاريخ انتهاء الضمان",
+        "شهادة ضمان رقمية بصيغة A4 للطباعة",
+        "نقل الضمان بين التاجر والمشتري بمسح QR",
+        "سجل مبيعات لصاحب المتجر",
+        "يعمل دون إنترنت",
+        "عربي وإنجليزي، ووضعان فاتح وداكن"
+      ],
+      "en": [
+        "Color-coded warranties: valid, expiring soon, critical",
+        "Automatic expiry-date calculation",
+        "Printable A4 digital warranty certificate",
+        "Warranty transfer between merchant and buyer by QR",
+        "Sales record for store owners",
+        "Works offline",
+        "Arabic and English, light and dark modes"
+      ]
+    }
   }
 ]

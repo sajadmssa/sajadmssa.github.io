@@ -3,6 +3,7 @@
 // built from it.
 import projectsData from './projects.json';
 import servicesData from './services.json';
+import videoText from './videos-text.json';
 
 export type Lang = 'ar' | 'en';
 export const LANGS: Lang[] = ['ar', 'en'];
@@ -62,7 +63,7 @@ export const ui = {
     description: 'سجاد ناظم، مهندس تقنيات حاسوب ومطوّر برمجيات لتطبيقات سطح المكتب والهواتف الذكية، ببرامج منشورة على Microsoft Store.',
     brandSub: 'مهندس تقنيات حاسوب',
     skip: 'تخطَّ إلى المحتوى',
-    nav: { about: 'نبذة', services: 'الخدمات', projects: 'المشاريع', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
+    nav: { about: 'نبذة', services: 'الخدمات', projects: 'المشاريع', videos: 'الفيديوهات', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
     cv: 'السيرة',
     cvHref: '/ar/cv/',
     switchLabel: 'English',
@@ -129,6 +130,7 @@ export const ui = {
       techFilter: 'مشاريع تستخدم',
       clear: 'إلغاء التصفية',
     },
+    videos: videoText.ar,
     project: {
       back: 'كل المشاريع',
       role: 'دوري',
@@ -208,7 +210,7 @@ export const ui = {
     description: 'Sajjad Nadhim, computer techniques engineer and software developer building desktop and mobile apps, with apps published on the Microsoft Store.',
     brandSub: 'Computer Techniques Engineer',
     skip: 'Skip to content',
-    nav: { about: 'About', services: 'Services', projects: 'Projects', skills: 'Skills', journey: 'Journey', contact: 'Contact' },
+    nav: { about: 'About', services: 'Services', projects: 'Projects', videos: 'Videos', skills: 'Skills', journey: 'Journey', contact: 'Contact' },
     cv: 'CV',
     cvHref: '/en/cv/',
     switchLabel: 'العربية',
@@ -275,6 +277,7 @@ export const ui = {
       techFilter: 'Projects using',
       clear: 'Clear filter',
     },
+    videos: videoText.en,
     project: {
       back: 'All projects',
       role: 'My role',
@@ -404,6 +407,7 @@ export const softSkills: TL = {
 export const marquee = ['Electron', 'Flutter', 'Dart', 'JavaScript', 'TypeScript', 'Python', 'React', 'NestJS', 'SQLite', 'PostgreSQL', 'Riverpod', 'Node.js', 'MSIX', 'PWA', 'Fluent UI', 'Excel', 'Claude'];
 
 export const tx = (v: string | T, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
+export const isPhone = (p: Project) => p.platform === 'Android' || p.platform === 'Mobile';
 export const projectTitle = (p: Project, lang: Lang) => (lang === 'ar' ? p.nameAr : p.name);
 export const projectSub = (p: Project, lang: Lang) => (lang === 'ar' ? p.name : p.nameAr);
 export const projectCover = (p: Project) => (p.screens[0] ? `/assets/img/${p.screens[0]}.webp` : null);
