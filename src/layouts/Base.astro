@@ -3,8 +3,8 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { ui, contact, projects, projectTitle, SITE, type Lang } from '../data/site';
 
-interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string; noindex?: boolean }
-const { lang, title, description, path, altPath, home = false, image, noindex = false } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string; noindex?: boolean; schema?: object }
+const { lang, title, description, path, altPath, home = false, image, noindex = false, schema } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
 const arPath = lang === 'ar' ? path : altPath; // Arabic is the default (x-default) version of every page
@@ -25,12 +25,8 @@ const palette: PaletteItem[] = [
   { g: 'actions', label: t.actions.email, href: `mailto:${contact.email}`, icon: '@' },
   { g: 'actions', label: t.actions.cv, href: t.cvHref, icon: '¶' },
 ];
-const ld = {
-  '@context': 'https://schema.org', '@type': 'Person', name: t.name, alternateName: t.altName,
-  url: `${SITE}/${lang}/`, image: `${SITE}/assets/img/portrait.webp`, jobTitle: lang === 'ar' ? 'مطوّر برمجيات' : 'Software Developer',
-  address: { '@type': 'PostalAddress', addressLocality: 'Baghdad', addressCountry: 'IQ' },
-  sameAs: [contact.linkedin, contact.github, contact.facebook, contact.instagram, contact.tiktok],
-};
+// JSON-LD: "<" is escaped so text can never close the script tag
+const ld = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang} dir={t.dir} data-theme="dark">
@@ -67,7 +63,7 @@ const ld = {
       try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') d.dataset.theme = s; } catch (e) {}
     })();
   </script>
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  {ld && <script is:inline type="application/ld+json" set:html={ld} />}
 </head>
 <body>
   <a class="skip" href="#main">{t.skip}</a>

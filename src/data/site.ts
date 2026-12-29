@@ -16,6 +16,7 @@ export interface Project {
   nameAr: string;
   status: 'store' | 'limited' | 'development';
   platform: string;
+  category: string; // schema.org applicationCategory
   store: string | null;
   repo: string | null;
   download?: string | null;

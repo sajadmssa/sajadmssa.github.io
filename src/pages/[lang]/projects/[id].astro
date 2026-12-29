@@ -5,6 +5,7 @@ import ProjectMedia from '../../../components/ProjectMedia.astro';
 import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, isPhone, type Lang, type Project } from '../../../data/site';
 
 import reels from '../../../data/reels.json';
+import { projectSchema } from '../../../data/schema';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, id: p.id }, props: { lang, p } })));
@@ -29,6 +30,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
   title={`${p.seo.title[lang]} — ${t.name}`}
   description={p.seo.description[lang]}
   image={cover ? `${SITE}${cover}` : undefined}
+  schema={projectSchema(p, lang)}
 >
   <article class="pp">
     <div class="wrap">
