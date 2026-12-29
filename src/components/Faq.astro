@@ -1,0 +1,36 @@
+---
+import { ui, faq, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].faq;
+---
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">{t.kicker}</span>
+      <h2 class="h2" id="h-faq">{t.title}</h2>
+    </div>
+    <div class="card faq" data-reveal>
+      {faq.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3>{f.q[lang]}</h3><i class="plus" aria-hidden="true"></i></summary>
+          <p>{f.a[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { padding: clamp(10px, 2vw, 24px) clamp(20px, 3vw, 38px); }
+  details + details { border-top: 1px solid var(--line); }
+  summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-size: clamp(16px, 1.4vw, 18.5px); font-weight: 600; color: var(--soft); transition: color .25s; }
+  summary:hover h3, details[open] h3 { color: var(--text); }
+  p { max-width: 75ch; padding: 0 4px 20px; color: var(--muted); }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ""; position: absolute; inset: 6px 0; background: var(--muted); border-radius: 2px; transition: transform .3s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0); }
+</style>

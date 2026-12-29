@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import ProjectMedia from '../../../components/ProjectMedia.astro';
-import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, isPhone, type Lang, type Project } from '../../../data/site';
+import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, isPhone, screenAlt, type Lang, type Project } from '../../../data/site';
 
 import reels from '../../../data/reels.json';
 import { projectSchema } from '../../../data/schema';
@@ -66,7 +66,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
       </header>
 
       <div class="pp-cover" data-reveal>
-        <ProjectMedia p={p} large eager />
+        <ProjectMedia p={p} lang={lang} large eager />
       </div>
 
       <section class="pp-sec" aria-labelledby="h-feat">
@@ -84,8 +84,8 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
           <ul class:list={['shots', { phone }]}>
             {shots.map((s, i) => (
               <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
-                <button type="button" class="shot" data-lightbox={`/assets/img/${s}.webp`} aria-label={`${T.screens} ${i + 1}`}>
-                  <img src={`/assets/img/${s}-t.webp`} alt="" loading="lazy" decoding="async" />
+                <button type="button" class="shot" data-lightbox={`/assets/img/${s}.webp`}>
+                  <img src={`/assets/img/${s}-t.webp`} alt={screenAlt(p, s, lang)} loading="lazy" decoding="async" />
                 </button>
               </li>
             ))}

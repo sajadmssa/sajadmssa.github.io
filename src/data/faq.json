@@ -1,0 +1,102 @@
+[
+  {
+    "q": {
+      "ar": "من هو سجاد ناظم؟",
+      "en": "Who is Sajjad Nadhim?"
+    },
+    "a": {
+      "ar": "سجاد ناظم مهندس تقنيات حاسوب ومطوّر برمجيات مستقل من بغداد، العراق. يبني أنظمة حاسوب وتطبيقات سطح مكتب وهواتف ذكية، ويحمل بكالوريوس هندسة تقنيات الحاسوب من جامعة الإمام جعفر الصادق (ع).",
+      "en": "Sajjad Nadhim is a computer techniques engineer and freelance software developer in Baghdad, Iraq. He builds computer systems and desktop and mobile apps, and holds a bachelor’s degree in Computer Techniques Engineering from Imam Ja'afar Al-Sadiq University."
+    }
+  },
+  {
+    "q": {
+      "ar": "ما الخدمات التي يقدمها؟",
+      "en": "What services does he offer?"
+    },
+    "a": {
+      "ar": "تطوير أنظمة الحاسوب وتطبيقات سطح المكتب والهواتف، وتصميم واجهات المستخدم والهويات البصرية، والتسويق الرقمي والمونتاج، ودورات البرمجة والتصميم والإعلان، إضافة إلى خدمات أخرى مذكورة في قسم الخدمات.",
+      "en": "Building computer systems and desktop and mobile apps, designing user interfaces and visual identities, digital marketing and video editing, and courses in programming, design and advertising. The Services section lists the rest."
+    }
+  },
+  {
+    "q": {
+      "ar": "ما البرامج المنشورة على Microsoft Store؟",
+      "en": "Which apps are on the Microsoft Store?"
+    },
+    "a": {
+      "ar": "خمسة برامج لنظام Windows: نظام الإجازات (Holidays)، وتدفق الطاقة (EnergyFlow)، وأحمال (Loads)، وسجل الإطفاء (FireLog)، وسجل الحوادث (Incident Log).",
+      "en": "Five Windows apps: Holidays, EnergyFlow, Loads, FireLog and Incident Log."
+    }
+  },
+  {
+    "q": {
+      "ar": "هل تعمل برامج Microsoft Store دون إنترنت؟",
+      "en": "Do the Microsoft Store apps work offline?"
+    },
+    "a": {
+      "ar": "نعم. تعمل دون إنترنت وتبقى بياناتك على جهازك، فيستمر البرنامج في العمل حتى عند انقطاع الشبكة.",
+      "en": "Yes. They work offline and your data stays on your machine, so the app keeps working even without a network."
+    }
+  },
+  {
+    "q": {
+      "ar": "هل واجهات البرامج عربية؟",
+      "en": "Are the app interfaces in Arabic?"
+    },
+    "a": {
+      "ar": "نعم، الواجهات عربية من اليمين إلى اليسار ومصممة لمستخدميها.",
+      "en": "Yes. The interfaces are Arabic-first and right-to-left, designed for the people who use them."
+    }
+  },
+  {
+    "q": {
+      "ar": "كيف تُحمى البيانات داخل البرامج؟",
+      "en": "How do the apps protect data?"
+    },
+    "a": {
+      "ar": "توفر برامج المتجر الخمسة نسخاً احتياطياً. ويسجّل نظام الإجازات كل عملية في سجل تدقيق، ويشفّر تدفق الطاقة قاعدة بياناته.",
+      "en": "All five Store apps include backup. Holidays records every operation in an audit log, and EnergyFlow encrypts its database."
+    }
+  },
+  {
+    "q": {
+      "ar": "هل يطوّر تطبيقات للهواتف؟",
+      "en": "Does he build mobile apps?"
+    },
+    "a": {
+      "ar": "نعم. تطبيق النار الداخلية (InnerFire) متاح لأندرويد بتنزيل مباشر بصيغة APK من صفحة المشروع، وتطبيق دفتر ضماناتي (Warranty Ledger) قيد التطوير.",
+      "en": "Yes. InnerFire is available for Android as a direct APK download from its project page, and Warranty Ledger is in development."
+    }
+  },
+  {
+    "q": {
+      "ar": "ما التقنيات التي يستخدمها؟",
+      "en": "Which technologies does he use?"
+    },
+    "a": {
+      "ar": "Electron وFlutter لتطبيقات سطح المكتب، وFlutter لأندرويد، وReact وNestJS للويب، وSQLite وPostgreSQL لقواعد البيانات. ويعرض قسم المهارات المشاريع المرتبطة بكل تقنية.",
+      "en": "Electron and Flutter for desktop apps, Flutter for Android, React and NestJS for the web, and SQLite and PostgreSQL for databases. The Skills section links each technology to its projects."
+    }
+  },
+  {
+    "q": {
+      "ar": "هل يقدّم دورات أو دعماً لمشاريع التخرج؟",
+      "en": "Does he teach or support graduation projects?"
+    },
+    "a": {
+      "ar": "نعم. يقدّم دورات لتعلّم البرمجة من الصفر ودورات في الهوية البصرية والإعلانات، وإرشاداً ودعماً لمشاريع التخرج من اختيار الفكرة حتى العرض.",
+      "en": "Yes. He offers courses in programming from scratch, visual identity and advertising, plus guidance on graduation projects from choosing the idea to presenting it."
+    }
+  },
+  {
+    "q": {
+      "ar": "كيف أبدأ مشروعاً معه؟",
+      "en": "How do I start a project with him?"
+    },
+    "a": {
+      "ar": "راسله على واتساب أو بالبريد الإلكتروني من قسم التواصل واشرح فكرتك، وسيقترح عليك الحل الأنسب. وهو متاح للعمل الحر والفرص الدولية عن بُعد ومع الشركات المحلية والجهات الحكومية.",
+      "en": "Message him on WhatsApp or by email from the Contact section and describe your idea, and he will suggest the best solution. He is open to freelance work, international remote roles, local companies and government entities."
+    }
+  }
+]

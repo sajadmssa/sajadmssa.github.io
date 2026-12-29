@@ -36,7 +36,7 @@ const featured = new Set(['leave', 'studio']);
       {projects.map((p, i) => (
         <li class:list={['cell', { feat: featured.has(p.id) }]} data-status={p.status} data-skills={JSON.stringify(skillsOf(p.id))} data-reveal style={`--d:${(i % 3) * 0.07}s`}>
           <article class="card pcard" data-spot>
-            <ProjectMedia p={p} />
+            <ProjectMedia p={p} lang={lang} />
             <span class={`badge pc-badge ${p.status}`}><i></i>{t.status[p.status]}</span>
             <div class="pc-body">
               <div class="pc-top">
