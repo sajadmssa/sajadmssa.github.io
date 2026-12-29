@@ -26,8 +26,8 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
   lang={lang}
   path={`/${lang}/projects/${p.id}/`}
   altPath={`/${other}/projects/${p.id}/`}
-  title={`${projectTitle(p, lang)} — ${t.name}`}
-  description={p.summary[lang]}
+  title={`${p.seo.title[lang]} — ${t.name}`}
+  description={p.seo.description[lang]}
   image={cover ? `${SITE}${cover}` : undefined}
 >
   <article class="pp">

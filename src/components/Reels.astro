@@ -3,7 +3,7 @@
 // Items are normalised here at build time; src/scripts/reels.ts draws the cards.
 import reels from '../data/reels.json';
 import { normalizeItem, sortItems } from '../lib/youtube.js';
-import { ui, projects, projectTitle, type Lang } from '../data/site';
+import { ui, contact, projects, projectTitle, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].videos;
@@ -21,7 +21,7 @@ const items = sortItems(reels.items.map((raw: any) => normalizeItem(raw, catIds,
 const cats = reels.categories.filter((c) => items.some((i: any) => i.category === c.id));
 const projs = linked.filter((p) => items.some((i: any) => i.project?.id === p.id));
 const data = JSON.stringify({ items, t }).replace(/</g, '\\u003c');
-const channel = reels.channel.url as string | null;
+const channel = contact.youtube;
 ---
 <section class="sec reels" id="videos" aria-labelledby="h-videos" data-reels>
   <div class="wrap">
@@ -31,7 +31,7 @@ const channel = reels.channel.url as string | null;
         <h2 class="h2" id="h-videos">{t.title}</h2>
         <p class="lead">{t.text}</p>
       </div>
-      {channel && <a class="btn" href={channel} target="_blank" rel="noopener">{t.channel}</a>}
+      <a class="btn" href={channel} target="_blank" rel="noopener">{t.channel}</a>
     </div>
 
     <div class="rl-cine" data-rl-cine>
@@ -76,7 +76,8 @@ const channel = reels.channel.url as string | null;
         <h3 id="rl-title" data-rl-title></h3>
         <p class="rl-pn" data-rl-pn></p>
         <p class="rl-desc" data-rl-desc></p>
-        <a class="btn btn-sm" data-rl-link target="_blank" rel="noopener">{t.youtube} ↗</a>
+        {/* the script swaps in the open video's URL; the channel is the crawlable default */}
+        <a class="btn btn-sm" href={channel} data-rl-link target="_blank" rel="noopener">{t.youtube} ↗</a>
         <div class="rl-pnav">
           <button class="rl-ctl" type="button" data-rl-pprev aria-label={t.prev}>{rtl ? '›' : '‹'}</button>
           <button class="rl-ctl" type="button" data-rl-pnext aria-label={t.next}>{rtl ? '‹' : '›'}</button>

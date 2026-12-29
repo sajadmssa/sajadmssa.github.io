@@ -52,6 +52,16 @@
         "Document and attendance-card archiving",
         "Light and dark modes with an Arabic RTL interface"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "نظام الإجازات Holidays: إدارة إجازات الموظفين",
+        "en": "Holidays: Employee Leave Management for Windows"
+      },
+      "description": {
+        "ar": "برنامج Windows عربي لإدارة إجازات الموظفين دون إنترنت: احتساب تلقائي للأرصدة، منع تداخل الإجازات، سجل تدقيق، نسخ احتياطي وتقارير Excel.",
+        "en": "Arabic offline Windows app for employee leave: automatic balances, overlap prevention, a full audit log, backup and restore, and print-ready Excel reports."
+      }
     }
   },
   {
@@ -102,6 +112,16 @@
         "Manual and automatic backup with database encryption",
         "Main dashboard with charts and Excel export"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "تدفق الطاقة EnergyFlow: بيانات شبكات نقل الطاقة",
+        "en": "EnergyFlow: Power Transmission Network Data"
+      },
+      "description": {
+        "ar": "برنامج Windows عربي دون إنترنت لأرشفة بيانات شبكات نقل الطاقة: محطات وخطوط ومحولات ومغذيات وقراءات شهرية، مع تقارير Excel وتشفير.",
+        "en": "Arabic offline Windows app for power transmission data: stations, lines, transformers, feeders and monthly readings, with Excel reports and encryption."
+      }
     }
   },
   {
@@ -159,6 +179,16 @@
         "Backup and restore, with an automatic backup path (NAS/external)",
         "Global record search, with light and dark modes"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "أحمال Loads: تسجيل أحمال المحطات الثانوية",
+        "en": "Loads: Hourly Substation Load and Fault Log"
+      },
+      "description": {
+        "ar": "برنامج Windows لتسجيل أحمال المحطات الثانوية وأعطال المحولات والمغذيات ساعةً بساعة، مع تصدير Excel وCSV ونسخ احتياطي واستعادة.",
+        "en": "Windows app for logging secondary-substation loads and transformer and feeder faults hour by hour, with Excel and CSV export, backup and restore."
+      }
     }
   },
   {
@@ -203,6 +233,16 @@
         "System event log",
         "Night mode and single-instance protection"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "سجل الإطفاء FireLog: إطفاءات خطوط نقل الطاقة",
+        "en": "FireLog: Transmission Line Trip Log for Windows"
+      },
+      "description": {
+        "ar": "برنامج Windows يعمل دون إنترنت لتسجيل الإطفاءات والإعادة على خطوط نقل الطاقة، مع تقارير Excel وPDF ونسخ احتياطي بفحوص سلامة.",
+        "en": "Offline Windows app that logs trips and re-energizations on power transmission lines, with Excel and PDF reports and backups with integrity checks."
+      }
     }
   },
   {
@@ -253,6 +293,16 @@
         "Automatic yearly archiving and backup on close",
         "Light and dark modes, with renderer isolation"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "سجل الحوادث Incident Log: أعطال شبكة الطاقة",
+        "en": "Incident Log: Power Network Fault Archive"
+      },
+      "description": {
+        "ar": "برنامج Windows دون إنترنت لأرشفة حوادث وأعطال شبكة الطاقة، مع مركز تحليلات وساعات ذروة الأعطال وتصدير Excel وCSV ونسخ احتياطي.",
+        "en": "Offline Windows app for archiving power network incidents and faults, with an analytics center, peak fault hours, Excel and CSV export, and backup."
+      }
     }
   },
   {
@@ -298,6 +348,16 @@
         "Local dashboard to follow the work as it runs",
         "Live runs gated by human approval and a strict security policy"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "فريق الوكلاء الذكيين: Sajad AI Development Studio",
+        "en": "Sajad AI Development Studio: 33 AI Agents"
+      },
+      "description": {
+        "ar": "استوديو تطوير محلي بفريق من 33 وكيلاً ذكياً لإدارة مشاريع البرمجة والتصميم والفيديو والتسويق، بتشغيل محكوم بموافقة بشرية. قيد التطوير.",
+        "en": "A local development studio with 33 AI agents for software, design, video and marketing projects, with live runs gated by human approval. In development."
+      }
     }
   },
   {
@@ -344,6 +404,16 @@
         "Each company's data is isolated and protected",
         "Fully Arabic interface"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "نظام المخازن السحابي: يعمل من المتصفح",
+        "en": "Cloud Inventory System: Multi-Branch Warehouses"
+      },
+      "description": {
+        "ar": "نظام مخازن يعمل من المتصفح على الحاسوب والهاتف: استلام وصرف وتحويل وجرد بين عدة فروع ومخازن، مع صلاحيات لكل موظف. قيد التطوير.",
+        "en": "Browser-based inventory system for desktop and mobile: receiving, issuing, transfers and stocktaking across branches and warehouses. In development."
+      }
     }
   },
   {
@@ -393,6 +463,16 @@
         "Subscription system for shops with digitally signed licenses, with a warning, then a grace period, then a soft suspension that does not interrupt existing orders",
         "Scalable foundation: logic shared between the interface and the server, and a design ready to move later to a cloud service and a developer dashboard"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "منبّه Monabbih: استدعاء زبائن المقاهي والمطاعم",
+        "en": "Monabbih: Customer Paging for Cafés and Restaurants"
+      },
+      "description": {
+        "ar": "نظام استدعاء لحظي للمقاهي والمطاعم: يمسح الزبون رمز QR فيصله تنبيه بالصوت والاهتزاز على هاتفه عند جاهزية الطلب. قيد التطوير.",
+        "en": "Real-time paging for cafés and restaurants: customers scan a QR code and their phone alerts them when the order is ready. Currently in development."
+      }
     }
   },
   {
@@ -437,6 +517,16 @@
         "Subscription states: active, grace period, and suspended, with a date simulator to test them",
         "Venue preview from the developer account, with a clear banner to exit impersonation mode"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "المنيو الإلكتروني MenuQix للمقاهي والمطاعم",
+        "en": "MenuQix: Interactive Menus for Cafés and Restaurants"
+      },
+      "description": {
+        "ar": "منصة ويب للمنيو التفاعلي للمقاهي والمطاعم في العراق: رابط ورمز QR ولوحة تحكم عربية لكل محل لإدارة الأقسام والأصناف. قيد التطوير.",
+        "en": "Web platform for interactive café and restaurant menus in Iraq, with a link, QR code and Arabic dashboard for each venue. Currently in development."
+      }
     }
   },
   {
@@ -499,6 +589,16 @@
         "Home-screen widget and daily reminders",
         "No account, no ads, no tracking"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "النار الداخلية InnerFire: مقولات وعجلة الحياة",
+        "en": "InnerFire: Quotes and Wheel of Life for Android"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد يعمل دون إنترنت للمقولات التحفيزية والتأمل الذاتي، مع عجلة الحياة لتقييم تسعة مجالات، بلا حساب ولا إعلانات ولا تتبع.",
+        "en": "Offline Android app for motivational quotes and self-reflection, with a Wheel of Life that rates nine areas. No account, no ads and no tracking."
+      }
     }
   },
   {
@@ -541,6 +641,16 @@
         "Works offline",
         "Arabic and English, light and dark modes"
       ]
+    },
+    "seo": {
+      "title": {
+        "ar": "دفتر ضماناتي Warranty Ledger: ضمانات الأجهزة",
+        "en": "Warranty Ledger: Device Warranties and Invoices"
+      },
+      "description": {
+        "ar": "تطبيق هاتف لحفظ ضمانات الأجهزة وفواتيرها: حساب تلقائي لتاريخ الانتهاء، شهادة ضمان رقمية، ونقل الضمان بمسح رمز QR. قيد التطوير.",
+        "en": "Mobile app for device warranties and invoices: automatic expiry dates, a digital warranty certificate, and warranty transfer by QR scan. In development."
+      }
     }
   }
 ]

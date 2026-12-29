@@ -25,6 +25,7 @@ export interface Project {
   summary: T;
   role: T;
   features: TL;
+  seo: { title: T; description: T }; // <title> and meta description of the project page
 }
 export interface Service {
   id: string;
@@ -51,6 +52,7 @@ export const contact = {
   facebook: 'https://www.facebook.com/share/1Mjcj93DjJ/',
   instagram: 'https://www.instagram.com/f__s.199/',
   tiktok: 'https://www.tiktok.com/@rfsd_',
+  youtube: 'https://youtube.com/@msajadn9749',
   storePublisher: 'https://apps.microsoft.com/search/publisher?name=Eng+Sajjad+Nadhim',
 };
 
@@ -59,8 +61,8 @@ export const ui = {
     dir: 'rtl',
     name: 'سجاد ناظم',
     altName: 'Sajjad Nadhim',
-    title: 'سجاد ناظم — مطوّر برمجيات',
-    description: 'سجاد ناظم، مهندس تقنيات حاسوب ومطوّر برمجيات لتطبيقات سطح المكتب والهواتف الذكية، ببرامج منشورة على Microsoft Store.',
+    title: 'سجاد ناظم — مطوّر برمجيات وتطبيقات في بغداد',
+    description: 'سجاد ناظم، مطوّر برمجيات من بغداد يبني أنظمة وتطبيقات سطح مكتب وهواتف بواجهات عربية، وله خمسة برامج منشورة على Microsoft Store.',
     brandSub: 'مهندس تقنيات حاسوب',
     skip: 'تخطَّ إلى المحتوى',
     nav: { about: 'نبذة', services: 'الخدمات', projects: 'المشاريع', videos: 'الفيديوهات', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
@@ -206,8 +208,8 @@ export const ui = {
     dir: 'ltr',
     name: 'Sajjad Nadhim',
     altName: 'سجاد ناظم',
-    title: 'Sajjad Nadhim — Software Developer',
-    description: 'Sajjad Nadhim, computer techniques engineer and software developer building desktop and mobile apps, with apps published on the Microsoft Store.',
+    title: 'Sajjad Nadhim — Software Developer in Baghdad, Iraq',
+    description: 'Sajjad Nadhim, a software developer in Baghdad, builds Arabic-first desktop and mobile apps, with five apps published on the Microsoft Store.',
     brandSub: 'Computer Techniques Engineer',
     skip: 'Skip to content',
     nav: { about: 'About', services: 'Services', projects: 'Projects', videos: 'Videos', skills: 'Skills', journey: 'Journey', contact: 'Contact' },

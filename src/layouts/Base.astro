@@ -3,10 +3,11 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { ui, contact, projects, projectTitle, SITE, type Lang } from '../data/site';
 
-interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string }
-const { lang, title, description, path, altPath, home = false, image } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string; noindex?: boolean }
+const { lang, title, description, path, altPath, home = false, image, noindex = false } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const arPath = lang === 'ar' ? path : altPath; // Arabic is the default (x-default) version of every page
 const pageTitle = title ?? t.title;
 const desc = description ?? t.description;
 const og = image ?? `${SITE}/assets/og-${lang}.png`;
@@ -14,7 +15,8 @@ const base = home ? '' : `/${lang}/`;
 const navItems = Object.entries(t.nav) as [string, string][];
 const year = new Date().getFullYear();
 
-const palette = [
+interface PaletteItem { g: string; label: string; icon: string; href?: string; action?: string; ext?: boolean }
+const palette: PaletteItem[] = [
   ...navItems.map(([id, label]) => ({ g: 'sections', label, href: `${base}#${id}`, icon: '#' })),
   ...projects.map((p) => ({ g: 'projects', label: `${projectTitle(p, lang)} — ${lang === 'ar' ? p.name : p.nameAr}`, href: `/${lang}/projects/${p.id}/`, icon: '◆' })),
   { g: 'actions', label: t.actions.theme, action: 'theme', icon: '◐' },
@@ -37,10 +39,14 @@ const ld = {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{pageTitle}</title>
   <meta name="description" content={desc} />
-  <link rel="canonical" href={`${SITE}${path}`} />
-  <link rel="alternate" hreflang={lang} href={`${SITE}${path}`} />
-  <link rel="alternate" hreflang={other} href={`${SITE}${altPath}`} />
-  <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+  {noindex ? <meta name="robots" content="noindex" /> : (
+    <>
+      <link rel="canonical" href={`${SITE}${path}`} />
+      <link rel="alternate" hreflang={lang} href={`${SITE}${path}`} />
+      <link rel="alternate" hreflang={other} href={`${SITE}${altPath}`} />
+      <link rel="alternate" hreflang="x-default" href={`${SITE}${arPath}`} />
+    </>
+  )}
   <meta name="theme-color" content="#060b14" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={pageTitle} />
@@ -114,6 +120,7 @@ const ld = {
         <a href={contact.facebook} aria-label="Facebook" rel="noopener" target="_blank"><Icon name="facebook" /></a>
         <a href={contact.instagram} aria-label="Instagram" rel="noopener" target="_blank"><Icon name="instagram" /></a>
         <a href={contact.tiktok} aria-label="TikTok" rel="noopener" target="_blank"><Icon name="tiktok" /></a>
+        <a href={contact.youtube} aria-label="YouTube" rel="noopener" target="_blank"><Icon name="youtube" /></a>
       </div>
       <div class="foot-links">
         <a href="/privacy_policy.html">{t.footer.privacy}</a>
