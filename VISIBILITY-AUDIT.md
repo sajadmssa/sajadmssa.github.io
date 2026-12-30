@@ -59,6 +59,8 @@ Lighthouse 13 على نسخة مبنية محلياً بالإعدادات نف�
 | خلفية زر واتساب (الأزرار والزر العائم، في الوضعين) | `#1fae5b` | `#15803d` | 2.89 ← 5.02 |
 | النص الذهبي، الوضع الفاتح | `#a97c22` | `#8a661c` | 3.53 ← 4.95 على خلفية الصفحة، و4.54 على أغمق خلفية مقيسة |
 | أرقام عدّاد المهارات، الوضع الفاتح | `#a97c22` | `#7e5c19` | 2.81 ← 4.57 (خلفيتها مظللة بالذهبي) |
+| الرقم داخل أزرار تصفية المشاريع غير المحددة، الوضع الفاتح | `#5d6c7a` | `#52606c` | 4.3 ← 5.15 بحساب axe، و3.76 ← 4.51 على أغمق خلفية مقيسة |
+| الرقم نفسه، الوضع الداكن | `#93a3b5` | `#93a3b5` (بلا تغيير) | 6.19 بحساب axe، و5.13 على أسوأ خلفية مقيسة. القيمة 4.41 المذكورة سابقاً قيست أثناء حركة الانتقال |
 | نص أزرار تصفية الفيديو، الوضع الفاتح | `#5d6c7a` | `#586674` | 4.3 ← 4.7، و4.54 على أغمق خلفية مقيسة |
 
 - لم تتغير الأيقونات والحدود والخلفيات الذهبية، ولا نص زر واتساب الأبيض، ولا هالته الخضراء.
@@ -92,7 +94,8 @@ Lighthouse 13 على نسخة مبنية محلياً بالإعدادات نف�
 | البند | الحالة |
 |---|---|
 | تعديلات المالك الأخيرة على الأجوبة | **pending owner review** (لم تصل بعد) |
-| تباين الرقم داخل أزرار تصفية المشاريع غير المحددة | لون سابق لهذه المرحلة، بنسبة 4.3 في الوضع الفاتح و4.41 في الداكن (المطلوب 4.5). يحتاج موافقة المالك على تغيير اللون |
+| تسمية زر البحث والشعار في شريط الحاسوب | ملاحظة axe سابقة (`label-content-name-mismatch`): الاسم المقروء آلياً لا يطابق النص الظاهر. تُركت دون تغيير بقرار المالك |
+| موضع زر واتساب العائم | ملاحظة axe سابقة (`region`، من أفضل الممارسات): الزر خارج أقسام الصفحة. تُركت دون تغيير بقرار المالك |
 | معرض الفيديو 3D (`.rl-rig`) | **owner to confirm on mobile** (يؤكده المالك على الهاتف) |
 | CodeRabbit | **لم يُشغَّل** (مؤجل بقرار المالك) |
 | الدمج في `main` | بانتظار المالك |
@@ -140,3 +143,32 @@ Lighthouse 13 على نسخة مبنية محلياً بالإعدادات نف�
 | EnergyFlow | [9NX725D4DJ6V](https://apps.microsoft.com/detail/9NX725D4DJ6V) |
 | FireLog | [9NWZL5XW2W87](https://apps.microsoft.com/detail/9NWZL5XW2W87) |
 | Loads | [9PHP1ZB829VT](https://apps.microsoft.com/detail/9PHP1ZB829VT) |
+
+## 7. صور المعاينة (2026-12-30)
+
+التُقطت من معاينة محلية (`astro preview`) بـPlaywright (Chromium)، بمقاسي 390x844 و1440x900 وdeviceScaleFactor 2. محفوظة محلياً في مجلد `preview/` وأُرسلت إلى المالك، وليست ضمن المستودع. لا تظهر فيها صور فيديوهات YouTube المصغّرة لأن بيئة الالتقاط تحجبها.
+
+- `preview/faq-q7-ar-desktop-dark.png`
+- `preview/faq-q7-ar-desktop-light.png`
+- `preview/faq-q7-ar-mobile-dark.png`
+- `preview/faq-q7-ar-mobile-light.png`
+- `preview/faq-q7-en-desktop-dark.png`
+- `preview/faq-q7-en-desktop-light.png`
+- `preview/faq-q7-en-mobile-dark.png`
+- `preview/faq-q7-en-mobile-light.png`
+- `preview/home-ar-desktop-dark.png`
+- `preview/home-ar-desktop-light.png`
+- `preview/home-ar-mobile-dark.png`
+- `preview/home-ar-mobile-light.png`
+- `preview/home-en-desktop-dark.png`
+- `preview/home-en-desktop-light.png`
+- `preview/home-en-mobile-dark.png`
+- `preview/home-en-mobile-light.png`
+- `preview/projects-ar-all-desktop-dark.png`
+- `preview/projects-ar-all-mobile-dark.png`
+- `preview/projects-ar-completed-desktop-dark.png`
+- `preview/projects-ar-completed-mobile-dark.png`
+- `preview/warranty-ar-desktop-dark.png`
+- `preview/warranty-ar-desktop-light.png`
+- `preview/warranty-ar-mobile-dark.png`
+- `preview/warranty-ar-mobile-light.png`
