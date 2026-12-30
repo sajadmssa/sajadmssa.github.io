@@ -9,14 +9,18 @@
 | C. إتاحة الوصول وAEO | مكتملة | `a11y and aeo: alt text, contrast, visible FAQ` |
 | تباين الألوان (قرار المالك) | مكتملة | `a11y: raise text contrast to 4.5:1` |
 | الأسئلة الشائعة ودفتر ضماناتي | مكتملة، بانتظار تعديلات المالك الأخيرة | `content: finalize FAQ answers` |
+| اسم تطبيق الضمانات ونوعه | مكتملة | `content: rename warranty app to My Warranties` |
+| زر فتح التطبيق ومرشح «مكتمل» | مكتملة | `feat: add open-app button and completed filter` |
 | مستوى الإنجليزية | مكتملة | `content: set English level to Intermediate` |
 | التوثيق | مكتمل | `docs: update visibility audit and plan` |
 
 ## بانتظار المالك
 - [x] قرار لون زر واتساب، وتباين الوضع الفاتح
 - [ ] تعديلات المالك الأخيرة على الأجوبة (pending owner review)
-- [ ] اسم الشهادة بالإنجليزية
-- [ ] اسم Warranty Ledger ونوعه (تطبيق هاتف أو متصفح)
+- [x] اسم الشهادة بالإنجليزية: Computer Techniques Engineering
+- [x] دفتر ضماناتي: الاسم الإنجليزي My Warranties، ونوعه تطبيق ويب يعمل من المتصفح ويمكن تثبيته على الهاتف
+- [x] زر «افتح التطبيق» ومرشح «مكتمل»
+- [ ] تباين الرقم داخل أزرار تصفية المشاريع (يحتاج تغيير لون)
 - [x] حقائق الأسئلة: أكدها المالك أو وُجدت في الموقع، ولم يُحذف شيء
 - [x] فحص رابط دفتر ضماناتي: يفتح دون تسجيل دخول
 - [ ] تأكيد معرض الفيديو 3D على الهاتف (owner to confirm on mobile)
