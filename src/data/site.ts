@@ -183,7 +183,7 @@ export const ui = {
       langs: 'اللغات',
       languages: [
         { t: 'العربية', d: 'لغة أم' },
-        { t: 'الإنجليزية', d: 'متقدم (محادثة ومقابلات بطلاقة)' },
+        { t: 'الإنجليزية', d: 'متوسط' },
       ],
     },
     design: {
@@ -331,7 +331,7 @@ export const ui = {
       langs: 'Languages',
       languages: [
         { t: 'Arabic', d: 'Native' },
-        { t: 'English', d: 'Advanced (fluent in conversation and interviews)' },
+        { t: 'English', d: 'Intermediate' },
       ],
     },
     design: {
