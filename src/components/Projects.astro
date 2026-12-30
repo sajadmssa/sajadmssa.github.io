@@ -73,6 +73,7 @@ const featured = new Set(['leave', 'studio']);
   .f-btn:hover { color: var(--text); }
   .f-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); }
   .n { font-size: 11.5px; min-width: 22px; height: 20px; display: grid; place-items: center; border-radius: 999px; background: var(--surface-2); }
+  :root[data-theme="light"] .f-btn:not(:hover, [aria-pressed="true"]) .n { color: #52606c; }
   .f-btn[aria-pressed="true"] .n { background: color-mix(in srgb, var(--bg) 20%, transparent); }
   .tech-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 12px 12px 20px; margin-bottom: 20px; border-radius: 16px; border: 1px solid var(--accent); background: var(--surface); }
   [dir="rtl"] .tech-banner { padding: 12px 20px 12px 12px; }
