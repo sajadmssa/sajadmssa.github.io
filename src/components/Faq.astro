@@ -1,5 +1,5 @@
 ---
-import { ui, faq, type Lang } from '../data/site';
+import { ui, faq, faqParts, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].faq;
@@ -14,7 +14,7 @@ const t = ui[lang].faq;
       {faq.map((f, i) => (
         <details open={i === 0}>
           <summary><h3>{f.q[lang]}</h3><i class="plus" aria-hidden="true"></i></summary>
-          <p>{f.a[lang]}</p>
+          <p>{faqParts(f.a[lang], lang).map((x) => x.href ? <a href={x.href} target={x.href.startsWith('http') ? '_blank' : undefined} rel={x.href.startsWith('http') ? 'noopener' : undefined}>{x.text}</a> : x.text)}</p>
         </details>
       ))}
     </div>
@@ -29,6 +29,7 @@ const t = ui[lang].faq;
   h3 { font-size: clamp(16px, 1.4vw, 18.5px); font-weight: 600; color: var(--soft); transition: color .25s; }
   summary:hover h3, details[open] h3 { color: var(--text); }
   p { max-width: 75ch; padding: 0 4px 20px; color: var(--muted); }
+  a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .plus { position: relative; width: 14px; height: 14px; flex: none; }
   .plus::before, .plus::after { content: ""; position: absolute; inset: 6px 0; background: var(--muted); border-radius: 2px; transition: transform .3s var(--ease); }
   .plus::after { transform: rotate(90deg); }

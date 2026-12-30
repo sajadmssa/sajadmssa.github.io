@@ -16,7 +16,7 @@ export interface Project {
   id: string;
   name: string;
   nameAr: string;
-  status: 'store' | 'limited' | 'development';
+  status: 'store' | 'limited' | 'development' | 'completed';
   platform: string;
   category: string; // schema.org applicationCategory
   store: string | null;
@@ -43,7 +43,16 @@ export interface Service {
 export const projects = projectsData as Project[];
 export const services = servicesData as Service[];
 
+// Answers may contain [text](target): "#section", "project:<id>" or a full https URL.
 export const faq = faqData as { q: T; a: T }[];
+export const faqParts = (text: string, lang: Lang) =>
+  text.split(/(\[[^\]]+\]\([^)]+\))/).map((s) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(s);
+    if (!m) return { text: s };
+    const id = m[2].startsWith('project:') ? m[2].slice(8) : null;
+    if (id && !projects.some((p) => p.id === id)) throw new Error(`faq.json links to unknown project "${id}"`);
+    return { text: m[1], href: id ? `/${lang}/projects/${id}/` : m[2] };
+  });
 const screens = screensData as Record<string, T>;
 
 export const SITE = 'https://sajadmssa.github.io';
@@ -133,7 +142,7 @@ export const ui = {
       text: 'أنظمة وتطبيقات صممتها وطورتها بنفسي، بتركيز على الموثوقية وحماية البيانات.',
       filters: { all: 'الكل', store: 'على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود' },
       filterLabel: 'تصفية المشاريع',
-      status: { store: 'منشور على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود' },
+      status: { store: 'منشور على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود', completed: 'مكتمل' },
       open: 'تفاصيل المشروع',
       techFilter: 'مشاريع تستخدم',
       clear: 'إلغاء التصفية',
@@ -281,7 +290,7 @@ export const ui = {
       text: 'Systems and apps I designed and built myself, with a focus on reliability and data protection.',
       filters: { all: 'All', store: 'On Microsoft Store', development: 'In development', limited: 'Limited release' },
       filterLabel: 'Filter projects',
-      status: { store: 'On Microsoft Store', development: 'In development', limited: 'Limited release' },
+      status: { store: 'On Microsoft Store', development: 'In development', limited: 'Limited release', completed: 'Completed' },
       open: 'Project details',
       techFilter: 'Projects using',
       clear: 'Clear filter',

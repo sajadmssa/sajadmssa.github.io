@@ -15,8 +15,8 @@
       "en": "What services does he offer?"
     },
     "a": {
-      "ar": "تطوير أنظمة الحاسوب وتطبيقات سطح المكتب والهواتف، وتصميم واجهات المستخدم والهويات البصرية، والتسويق الرقمي والمونتاج، ودورات البرمجة والتصميم والإعلان، إضافة إلى خدمات أخرى مذكورة في قسم الخدمات.",
-      "en": "Building computer systems and desktop and mobile apps, designing user interfaces and visual identities, digital marketing and video editing, and courses in programming, design and advertising. The Services section lists the rest."
+      "ar": "تطوير أنظمة الحاسوب وتطبيقات سطح المكتب والهواتف، وتصميم واجهات المستخدم والهويات البصرية، والتسويق الرقمي والمونتاج، ودورات البرمجة والتصميم والإعلان، إضافة إلى خدمات أخرى مذكورة في [قسم الخدمات](#services).",
+      "en": "Building computer systems and desktop and mobile apps, designing user interfaces and visual identities, digital marketing and video editing, and courses in programming, design and advertising. The [Services section](#services) lists the rest."
     }
   },
   {
@@ -25,8 +25,8 @@
       "en": "Which apps are on the Microsoft Store?"
     },
     "a": {
-      "ar": "خمسة برامج لنظام Windows: نظام الإجازات (Holidays)، وتدفق الطاقة (EnergyFlow)، وأحمال (Loads)، وسجل الإطفاء (FireLog)، وسجل الحوادث (Incident Log).",
-      "en": "Five Windows apps: Holidays, EnergyFlow, Loads, FireLog and Incident Log."
+      "ar": "خمسة برامج لنظام Windows: نظام الإجازات ([Holidays](project:leave))، وتدفق الطاقة ([EnergyFlow](project:energyflow))، وأحمال ([Loads](project:loadlog))، وسجل الإطفاء ([FireLog](project:archive))، وسجل الحوادث ([Incident Log](project:incidents)).",
+      "en": "Five Windows apps: [Holidays](project:leave), [EnergyFlow](project:energyflow), [Loads](project:loadlog), [FireLog](project:archive) and [Incident Log](project:incidents)."
     }
   },
   {
@@ -55,8 +55,8 @@
       "en": "How do the apps protect data?"
     },
     "a": {
-      "ar": "توفر برامج المتجر الخمسة نسخاً احتياطياً. ويسجّل نظام الإجازات كل عملية في سجل تدقيق، ويشفّر تدفق الطاقة قاعدة بياناته.",
-      "en": "All five Store apps include backup. Holidays records every operation in an audit log, and EnergyFlow encrypts its database."
+      "ar": "توفر برامج المتجر الخمسة نسخاً احتياطياً. ويسجّل [نظام الإجازات](project:leave) كل عملية في سجل تدقيق، ويشفّر [تدفق الطاقة](project:energyflow) قاعدة بياناته.",
+      "en": "All five Store apps include backup. [Holidays](project:leave) records every operation in an audit log, and [EnergyFlow](project:energyflow) encrypts its database."
     }
   },
   {
@@ -65,8 +65,8 @@
       "en": "Does he build mobile apps?"
     },
     "a": {
-      "ar": "نعم. تطبيق النار الداخلية (InnerFire) متاح لأندرويد بتنزيل مباشر بصيغة APK من صفحة المشروع، وتطبيق دفتر ضماناتي (Warranty Ledger) قيد التطوير.",
-      "en": "Yes. InnerFire is available for Android as a direct APK download from its project page, and Warranty Ledger is in development."
+      "ar": "نعم. تطبيق النار الداخلية ([InnerFire](project:innerfire)) متاح لأندرويد بتنزيل مباشر بصيغة APK من صفحة المشروع. وتطبيق [دفتر ضماناتي](project:warranty) (My Warranties) مكتمل، وهو سجل ضمانات رقمي للمقتنيات والمتاجر، و[يُفتح من المتصفح](https://my-warranties.engsajjad.workers.dev).",
+      "en": "Yes. [InnerFire](project:innerfire) is available for Android as a direct APK download from its project page. [Warranty Ledger](project:warranty) (My Warranties), a digital warranty record for belongings and stores, is completed and [opens in the browser](https://my-warranties.engsajjad.workers.dev)."
     }
   },
   {
@@ -75,8 +75,8 @@
       "en": "Which technologies does he use?"
     },
     "a": {
-      "ar": "Electron وFlutter لتطبيقات سطح المكتب، وFlutter لأندرويد، وReact وNestJS للويب، وSQLite وPostgreSQL لقواعد البيانات. ويعرض قسم المهارات المشاريع المرتبطة بكل تقنية.",
-      "en": "Electron and Flutter for desktop apps, Flutter for Android, React and NestJS for the web, and SQLite and PostgreSQL for databases. The Skills section links each technology to its projects."
+      "ar": "Electron وFlutter لتطبيقات سطح المكتب، وFlutter لأندرويد، وReact وNestJS للويب، وSQLite وPostgreSQL لقواعد البيانات. ويعرض [قسم المهارات](#skills) المشاريع المرتبطة بكل تقنية.",
+      "en": "Electron and Flutter for desktop apps, Flutter for Android, React and NestJS for the web, and SQLite and PostgreSQL for databases. The [Skills section](#skills) links each technology to its projects."
     }
   },
   {
@@ -85,8 +85,8 @@
       "en": "Does he teach or support graduation projects?"
     },
     "a": {
-      "ar": "نعم. يقدّم دورات لتعلّم البرمجة من الصفر ودورات في الهوية البصرية والإعلانات، وإرشاداً ودعماً لمشاريع التخرج من اختيار الفكرة حتى العرض.",
-      "en": "Yes. He offers courses in programming from scratch, visual identity and advertising, plus guidance on graduation projects from choosing the idea to presenting it."
+      "ar": "نعم. يقدّم دورات لتعلّم البرمجة من الصفر ودورات في الهوية البصرية والإعلانات، وإرشاداً ودعماً [لمشاريع التخرج](#services) من اختيار الفكرة حتى العرض.",
+      "en": "Yes. He offers courses in programming from scratch, visual identity and advertising, plus guidance on [graduation projects](#services) from choosing the idea to presenting it."
     }
   },
   {
@@ -95,8 +95,8 @@
       "en": "How do I start a project with him?"
     },
     "a": {
-      "ar": "راسله على واتساب أو بالبريد الإلكتروني من قسم التواصل واشرح فكرتك، وسيقترح عليك الحل الأنسب. وهو متاح للعمل الحر والفرص الدولية عن بُعد ومع الشركات المحلية والجهات الحكومية.",
-      "en": "Message him on WhatsApp or by email from the Contact section and describe your idea, and he will suggest the best solution. He is open to freelance work, international remote roles, local companies and government entities."
+      "ar": "راسله على واتساب أو بالبريد الإلكتروني من [قسم التواصل](#contact) واشرح فكرتك، وسيقترح عليك الحل الأنسب. وهو متاح للعمل الحر والفرص الدولية عن بُعد ومع الشركات المحلية والجهات الحكومية.",
+      "en": "Message him on WhatsApp or by email from the [Contact section](#contact) and describe your idea, and he will suggest the best solution. He is open to freelance work, international remote roles, local companies and government entities."
     }
   }
 ]

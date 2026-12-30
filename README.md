@@ -31,7 +31,7 @@ npm run preview
 | `src/data/projects.json` | المشاريع: الاسم، الحالة، رابط Microsoft Store، الوصف، المميزات، التقنيات، لقطات الشاشة |
 | `src/data/services.json` | تفاصيل الخدمات وتوزيعها على المحاور الأربعة |
 | `src/data/screens.json` | النص البديل لكل لقطة شاشة |
-| `src/data/faq.json` | الأسئلة الشائعة وأجوبتها |
+| `src/data/faq.json` | الأسئلة الشائعة وأجوبتها. الروابط بصيغة `[نص](project:<id>)` أو `[نص](#contact)` |
 
 ### إضافة مشروع جديد
 1. ضع لقطات الشاشة في `public/assets/img/` بصيغة WebP: نسخة كاملة `name.webp` ونسخة مصغّرة `name-t.webp`.
@@ -40,6 +40,7 @@ npm run preview
    - `store`: منشور على Microsoft Store (ضع الرابط في `store`).
    - `development`: قيد التطوير.
    - `limited`: إصدار محدود.
+   - `completed`: مكتمل.
 4. تُنشأ صفحة المشروع تلقائياً في `/ar/projects/<id>/` و`/en/projects/<id>/`.
 
 ## البنية

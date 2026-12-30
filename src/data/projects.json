@@ -615,7 +615,7 @@
     "id": "warranty",
     "name": "Warranty Ledger",
     "nameAr": "دفتر ضماناتي",
-    "status": "development",
+    "status": "completed",
     "platform": "Mobile",
     "category": "UtilitiesApplication",
     "store": null,
@@ -659,8 +659,8 @@
         "en": "Warranty Ledger: Device Warranties and Invoices"
       },
       "description": {
-        "ar": "تطبيق هاتف لحفظ ضمانات الأجهزة وفواتيرها: حساب تلقائي لتاريخ الانتهاء، شهادة ضمان رقمية، ونقل الضمان بمسح رمز QR. قيد التطوير.",
-        "en": "Mobile app for device warranties and invoices: automatic expiry dates, a digital warranty certificate, and warranty transfer by QR scan. In development."
+        "ar": "تطبيق هاتف لحفظ ضمانات الأجهزة وفواتيرها: حساب تلقائي لتاريخ الانتهاء، شهادة ضمان رقمية، ونقل الضمان بمسح رمز QR. مكتمل.",
+        "en": "Mobile app for device warranties and invoices: automatic expiry dates, a digital warranty certificate, and warranty transfer by QR scan. Completed."
       }
     }
   }

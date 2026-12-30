@@ -152,10 +152,10 @@ ul { list-style: none; padding: 0; }
 .badge.store { color: #4cc2ff; border-color: rgba(76, 194, 255, .35); background: rgba(76, 194, 255, .08); }
 .badge.development { color: var(--gold-2); border-color: rgba(217, 173, 79, .35); background: rgba(217, 173, 79, .08); }
 .badge.development i { animation: blink 1.6s ease-in-out infinite; }
-.badge.limited { color: #9be3b4; border-color: rgba(155, 227, 180, .35); background: rgba(155, 227, 180, .08); }
+.badge.limited, .badge.completed { color: #9be3b4; border-color: rgba(155, 227, 180, .35); background: rgba(155, 227, 180, .08); }
 :root[data-theme="light"] .badge.store { color: #0067b8; }
 :root[data-theme="light"] .badge.development { color: #8a6516; }
-:root[data-theme="light"] .badge.limited { color: #1c7a43; }
+:root[data-theme="light"] :is(.badge.limited, .badge.completed) { color: #1c7a43; }
 @keyframes blink { 50% { opacity: .35; } }
 
 /* ---------- Microsoft Store button ---------- */
