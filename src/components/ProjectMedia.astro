@@ -1,19 +1,20 @@
 ---
 // Project cover inside a device frame: a desktop window or a phone.
 import StudioArt from './StudioArt.astro';
-import { type Project, projectThumb, projectCover, isPhone } from '../data/site';
-interface Props { p: Project; large?: boolean; eager?: boolean }
-const { p, large = false, eager = false } = Astro.props;
+import { type Project, projectThumb, projectCover, isPhone, screenAlt, type Lang } from '../data/site';
+interface Props { p: Project; lang: Lang; large?: boolean; eager?: boolean }
+const { p, lang, large = false, eager = false } = Astro.props;
 const src = large ? projectCover(p) : projectThumb(p);
 const phone = isPhone(p);
+const alt = p.screens[0] ? screenAlt(p, p.screens[0], lang) : '';
 ---
 <div class:list={['media', { phone, large }]} style={`view-transition-name: shot-${p.id}`}>
   {p.id === 'studio' || !src ? (
     <div class="frame win"><div class="bar"><i></i><i></i><i></i></div><div class="screen art"><StudioArt /></div></div>
   ) : phone ? (
-    <div class="frame ph"><span class="notch"></span><img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+    <div class="frame ph"><span class="notch"></span><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
   ) : (
-    <div class="frame win"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div></div>
+    <div class="frame win"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div></div>
   )}
 </div>
 

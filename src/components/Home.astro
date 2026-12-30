@@ -9,13 +9,15 @@ import Reels from './Reels.astro';
 import Skills from './Skills.astro';
 import Journey from './Journey.astro';
 import Design from './Design.astro';
+import Faq from './Faq.astro';
 import Contact from './Contact.astro';
 import type { Lang } from '../data/site';
+import { homeSchema } from '../data/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other = lang === 'ar' ? 'en' : 'ar';
 ---
-<Base lang={lang} path={`/${lang}/`} altPath={`/${other}/`} home>
+<Base lang={lang} path={`/${lang}/`} altPath={`/${other}/`} home schema={homeSchema(lang)}>
   <Hero lang={lang} />
   <StoreBand lang={lang} />
   <About lang={lang} />
@@ -25,5 +27,6 @@ const other = lang === 'ar' ? 'en' : 'ar';
   <Skills lang={lang} />
   <Journey lang={lang} />
   <Design lang={lang} />
+  <Faq lang={lang} />
   <Contact lang={lang} />
 </Base>

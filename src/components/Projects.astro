@@ -5,7 +5,7 @@ import { ui, projects, skillGroups, projectTitle, projectSub, projectIcon, tx, t
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].projects;
-const filters = ['all', 'store', 'development', 'limited'] as const;
+const filters = ['all', 'store', 'completed', 'development', 'limited'] as const;
 const count = (f: string) => (f === 'all' ? projects.length : projects.filter((p) => p.status === f).length);
 // Skill names each project appears under (used by the skills → projects filter).
 const skillsOf = (id: string) => skillGroups.flatMap((g) => g.items.filter((s) => s.p.includes(id)).map((s) => tx(s.name, 'en')));
@@ -36,7 +36,7 @@ const featured = new Set(['leave', 'studio']);
       {projects.map((p, i) => (
         <li class:list={['cell', { feat: featured.has(p.id) }]} data-status={p.status} data-skills={JSON.stringify(skillsOf(p.id))} data-reveal style={`--d:${(i % 3) * 0.07}s`}>
           <article class="card pcard" data-spot>
-            <ProjectMedia p={p} />
+            <ProjectMedia p={p} lang={lang} />
             <span class={`badge pc-badge ${p.status}`}><i></i>{t.status[p.status]}</span>
             <div class="pc-body">
               <div class="pc-top">
@@ -73,10 +73,11 @@ const featured = new Set(['leave', 'studio']);
   .f-btn:hover { color: var(--text); }
   .f-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); }
   .n { font-size: 11.5px; min-width: 22px; height: 20px; display: grid; place-items: center; border-radius: 999px; background: var(--surface-2); }
+  :root[data-theme="light"] .f-btn:not(:hover, [aria-pressed="true"]) .n { color: #52606c; }
   .f-btn[aria-pressed="true"] .n { background: color-mix(in srgb, var(--bg) 20%, transparent); }
   .tech-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 12px 12px 20px; margin-bottom: 20px; border-radius: 16px; border: 1px solid var(--accent); background: var(--surface); }
   [dir="rtl"] .tech-banner { padding: 12px 20px 12px 12px; }
-  .tech-banner b { color: var(--accent); font-family: var(--font-en); }
+  .tech-banner b { color: var(--accent-text); font-family: var(--font-en); }
 
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; grid-auto-flow: dense; }
   .cell.feat { grid-column: span 2; }

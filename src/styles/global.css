@@ -31,6 +31,7 @@
   --muted: #93a3b5;
   --soft: #c4d0dc;
   --accent: var(--gold);
+  --accent-text: var(--accent); /* gold used for text */
   --accent-ink: #1a1406;
   --glow: rgba(217, 173, 79, .22);
   --blue-glow: rgba(46, 108, 168, .35);
@@ -49,6 +50,7 @@
   --muted: #5d6c7a;
   --soft: #2f4a63;
   --accent: #a97c22;
+  --accent-text: #8a661c; /* darker than --accent: 4.5:1 on every light background */
   --accent-ink: #fff;
   --glow: rgba(201, 152, 47, .2);
   --blue-glow: rgba(18, 59, 93, .14);
@@ -102,8 +104,8 @@ ul { list-style: none; padding: 0; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* ---------- typography ---------- */
-.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: var(--accent); text-transform: uppercase; }
-.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: var(--accent-text); text-transform: uppercase; }
+.kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
 .h2 { font-size: clamp(34px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; margin-top: 14px; }
 .lead { color: var(--muted); font-size: clamp(16px, 1.4vw, 18.5px); max-width: 62ch; margin-top: 16px; }
 .grad-text { background: linear-gradient(100deg, var(--text) 10%, var(--gold-2) 45%, var(--gold) 60%, var(--text) 95%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
@@ -122,7 +124,7 @@ ul { list-style: none; padding: 0; }
 .btn-primary { background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, var(--gold-deep)); color: #1a1406; border-color: transparent; box-shadow: 0 12px 36px -12px var(--glow), inset 0 1px 0 rgba(255,255,255,.5); }
 .btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s var(--ease); }
 .btn-primary:hover::after { transform: translateX(120%); }
-.btn-wa { background: #1fae5b; border-color: transparent; color: #fff; box-shadow: 0 12px 32px -14px rgba(31, 174, 91, .8); }
+.btn-wa { background: #15803d; border-color: transparent; color: #fff; box-shadow: 0 12px 32px -14px rgba(31, 174, 91, .8); }
 .btn-sm { height: 40px; padding-inline: 16px; font-size: 14px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--line); color: var(--soft); font-family: var(--font-en); }
 
@@ -150,10 +152,10 @@ ul { list-style: none; padding: 0; }
 .badge.store { color: #4cc2ff; border-color: rgba(76, 194, 255, .35); background: rgba(76, 194, 255, .08); }
 .badge.development { color: var(--gold-2); border-color: rgba(217, 173, 79, .35); background: rgba(217, 173, 79, .08); }
 .badge.development i { animation: blink 1.6s ease-in-out infinite; }
-.badge.limited { color: #9be3b4; border-color: rgba(155, 227, 180, .35); background: rgba(155, 227, 180, .08); }
+.badge.limited, .badge.completed { color: #9be3b4; border-color: rgba(155, 227, 180, .35); background: rgba(155, 227, 180, .08); }
 :root[data-theme="light"] .badge.store { color: #0067b8; }
 :root[data-theme="light"] .badge.development { color: #8a6516; }
-:root[data-theme="light"] .badge.limited { color: #1c7a43; }
+:root[data-theme="light"] :is(.badge.limited, .badge.completed) { color: #1c7a43; }
 @keyframes blink { 50% { opacity: .35; } }
 
 /* ---------- Microsoft Store button ---------- */

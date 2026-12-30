@@ -1,0 +1,234 @@
+{
+  "leave-register": {
+    "ar": "شاشة تسجيل إجازة موظف: بيانات الموظف ونوع الإجازة وتواريخها",
+    "en": "Leave registration form with the employee, leave type and dates"
+  },
+  "leave-current": {
+    "ar": "جدول الإجازات الحالية مع أزرار التصدير إلى Excel",
+    "en": "Table of current leaves with Excel export buttons"
+  },
+  "leave-employees": {
+    "ar": "سجل كافة الموظفين ومعلومات إجازاتهم في جدول",
+    "en": "Table of all employees with their leave details"
+  },
+  "leave-add-employee": {
+    "ar": "نموذج إضافة موظف جديد",
+    "en": "Form for adding a new employee"
+  },
+  "leave-manage": {
+    "ar": "شاشة إدارة وتعديل بيانات الموظف وأرصدة إجازاته",
+    "en": "Screen for editing an employee’s data and leave balances"
+  },
+  "leave-balances": {
+    "ar": "تقرير الأرصدة الحرجة وتراكم الإجازات",
+    "en": "Report of critical leave balances and accumulated leave"
+  },
+  "leave-audit": {
+    "ar": "سجل التدقيق ومراقبة حركات النظام في الوضع الداكن",
+    "en": "Audit log of system activity in dark mode"
+  },
+  "leave-settings": {
+    "ar": "إعدادات النظام: إدارة الأقسام وأنواع الإجازات",
+    "en": "System settings for managing departments and leave types"
+  },
+  "leave-settings-backup": {
+    "ar": "إعدادات مجلد النسخ الاحتياطي ومجلد حفظ المستندات",
+    "en": "Settings for the backup folder and the document folder"
+  },
+  "energyflow-transformers": {
+    "ar": "شاشة إدارة المحولات الكهربائية في الوضع الداكن",
+    "en": "Transformer management screen in dark mode"
+  },
+  "energyflow-dashboard": {
+    "ar": "لوحة رئيسية بمؤشرات ورسوم بيانية للمحطات والسعة",
+    "en": "Main dashboard with indicators and charts of stations and capacity"
+  },
+  "energyflow-stations": {
+    "ar": "شاشة إدارة المحطات الكهربائية بالنوع والموقع والجهد",
+    "en": "Station management screen listing type, location and voltage"
+  },
+  "energyflow-lines": {
+    "ar": "شاشة خطوط النقل مع قائمة تصدير التقارير",
+    "en": "Transmission lines screen with the report export menu"
+  },
+  "energyflow-settings": {
+    "ar": "إعدادات النظام وقسم النسخ الاحتياطي للبيانات",
+    "en": "System settings with the data backup section"
+  },
+  "loadlog-11kv": {
+    "ar": "سجل الأحمال اليومي لمغذيات 11KV ساعةً بساعة",
+    "en": "Daily hour-by-hour load log for 11KV feeders"
+  },
+  "loadlog-shutdown": {
+    "ar": "استمارة القطع لتسجيل الإطفاء والتشغيل بالوقت والمغذي",
+    "en": "Shutdown form recording trips and start-ups by time and feeder"
+  },
+  "loadlog-shutdown-dark": {
+    "ar": "استمارة القطع في الوضع الداكن",
+    "en": "Shutdown form in dark mode"
+  },
+  "loadlog-transformers": {
+    "ar": "سجل المحولات اليومي بالقراءات لكل ساعة",
+    "en": "Daily transformer log with hourly readings"
+  },
+  "loadlog-lines": {
+    "ar": "سجل الخطوط والبطاريات اليومي",
+    "en": "Daily lines and batteries log"
+  },
+  "loadlog-summary-132": {
+    "ar": "خلاصة أحمال 132kV اليومية مع زر تصدير CSV",
+    "en": "Daily 132kV load summary with a CSV export button"
+  },
+  "loadlog-feeders-11kv": {
+    "ar": "نافذة إدارة مغذيات 11KV: إضافة وتعديل وإخفاء",
+    "en": "11KV feeder management window: add, edit and hide"
+  },
+  "loadlog-export-types": {
+    "ar": "قائمة أنواع التصدير إلى Excel",
+    "en": "List of Excel export types"
+  },
+  "loadlog-settings": {
+    "ar": "إعدادات النسخ الاحتياطي والاستعادة وتصدير CSV",
+    "en": "Settings for backup, restore and CSV export"
+  },
+  "archive-light": {
+    "ar": "الشاشة الرئيسية بالوضع الفاتح: تسجيل إطفاء ورسوم بيانية وسجل البيانات",
+    "en": "Main screen in light mode: trip entry form, charts and data log"
+  },
+  "archive-dark": {
+    "ar": "الشاشة الرئيسية بالوضع الداكن مع نافذة دليل التشغيل القياسي",
+    "en": "Main screen in dark mode with the standard operating procedure window"
+  },
+  "incidents-dashboard-light": {
+    "ar": "لوحة الحوادث بالوضع الفاتح: نموذج تسجيل حادث ومؤشرات ورسوم بيانية",
+    "en": "Incident dashboard in light mode: entry form, indicators and charts"
+  },
+  "incidents-dashboard-dark": {
+    "ar": "لوحة الحوادث بالوضع الداكن",
+    "en": "Incident dashboard in dark mode"
+  },
+  "incidents-decisions": {
+    "ar": "مركز اتخاذ القرار والتحليلات: مؤشر الاستقرار وساعات ذروة الأعطال",
+    "en": "Decision and analytics center: stability index and peak fault hours"
+  },
+  "incidents-records": {
+    "ar": "جدول سجلات الحوادث مع البحث والتصدير إلى Excel وCSV",
+    "en": "Incident records table with search and Excel and CSV export"
+  },
+  "incidents-settings": {
+    "ar": "إعدادات النظام: تصدير CSV ونسخة احتياطية واستعادة",
+    "en": "System settings: CSV export, backup and restore"
+  },
+  "incidents-export": {
+    "ar": "خيارات التصدير إلى Excel حسب الجهد والتاريخ",
+    "en": "Excel export options by voltage level and date"
+  },
+  "incidents-logs": {
+    "ar": "نافذة سجلات النظام",
+    "en": "System logs window"
+  },
+  "inventory-dashboard": {
+    "ar": "لوحة مؤشرات المخزون والعمليات مع التنبيهات وآخر الحركات",
+    "en": "Inventory dashboard with alerts and recent movements"
+  },
+  "inventory-reports": {
+    "ar": "شاشة تقارير المخزون والتقييم المحاسبي",
+    "en": "Inventory and valuation reports screen"
+  },
+  "monabbih-queue": {
+    "ar": "شاشة الموظف: أرقام الطلبات ورمز QR وحالة «قيد التحضير»",
+    "en": "Staff screen with order numbers, a QR code and the “preparing” status"
+  },
+  "monabbih-qr": {
+    "ar": "رمز QR للزبون وأزرار تغيير حالة الطلب",
+    "en": "Customer QR code with buttons that change the order status"
+  },
+  "monabbih-customer": {
+    "ar": "شاشة الزبون على الهاتف: الطلب S10 قيد التحضير مع زر تفعيل التنبيهات",
+    "en": "Customer phone screen: order S10 being prepared, with an enable-alerts button"
+  },
+  "menuqix-home": {
+    "ar": "لوحة تحكم المحل: حالة الاشتراك ومشاهدات المنيو والرابط المباشر",
+    "en": "Venue dashboard: subscription status, menu views and direct link"
+  },
+  "menuqix-manage": {
+    "ar": "شاشة إدارة المنيو بالأقسام والأصناف وحالة التوفر",
+    "en": "Menu management screen with sections, items and availability"
+  },
+  "menuqix-admin": {
+    "ar": "لوحة إدارة المنصة: قائمة المحلات وحالات الاشتراك",
+    "en": "Platform admin panel: venue list and subscription states"
+  },
+  "innerfire-01": {
+    "ar": "شاشة مقولة اليوم",
+    "en": "Quote of the day screen"
+  },
+  "innerfire-02": {
+    "ar": "وضع التأمل Zen مع أزرار التشغيل وسرعة العرض",
+    "en": "Zen mode with playback and speed controls"
+  },
+  "innerfire-03": {
+    "ar": "شاشة تصفح المقولات والبحث فيها",
+    "en": "Screen for browsing and searching quotes"
+  },
+  "innerfire-04": {
+    "ar": "شاشة المقولات المفضلة",
+    "en": "Favorite quotes screen"
+  },
+  "innerfire-05": {
+    "ar": "عجلة الحياة: مخطط التوازن لتسعة مجالات",
+    "en": "Wheel of Life: balance chart of nine areas"
+  },
+  "innerfire-06": {
+    "ar": "تفاصيل المجالات التسعة ودرجاتها",
+    "en": "Details and scores of the nine areas"
+  },
+  "innerfire-07": {
+    "ar": "أزرار مشاركة التقييم وبدء تقييم جديد",
+    "en": "Buttons for sharing an assessment and starting a new one"
+  },
+  "innerfire-08": {
+    "ar": "سجل التقييمات مع اختيار تقييمين للمقارنة",
+    "en": "Assessment history with two entries selected for comparison"
+  },
+  "innerfire-09": {
+    "ar": "مقارنة تقييمين على مخطط راداري",
+    "en": "Two assessments compared on a radar chart"
+  },
+  "innerfire-10": {
+    "ar": "فروق الدرجات بين تقييمين لكل مجال",
+    "en": "Score changes between two assessments for each area"
+  },
+  "innerfire-11": {
+    "ar": "خيارات تصدير تقرير عجلة الحياة بصيغة PDF",
+    "en": "Options for exporting the Wheel of Life report as PDF"
+  },
+  "innerfire-12": {
+    "ar": "معاينة التقرير: صفحة الغلاف",
+    "en": "Report preview: cover page"
+  },
+  "innerfire-13": {
+    "ar": "معاينة التقرير: التشخيص التحليلي للمجالات",
+    "en": "Report preview: analysis of each area"
+  },
+  "innerfire-14": {
+    "ar": "معاينة التقرير: المقارنة الشهرية والأسبوعية",
+    "en": "Report preview: monthly and weekly comparison"
+  },
+  "innerfire-15": {
+    "ar": "معاينة التقرير: خط الاتجاه الزمني وسجل التقييمات",
+    "en": "Report preview: trend line and assessment history"
+  },
+  "innerfire-16": {
+    "ar": "الإعدادات: النسخ الاحتياطي والاستعادة والتنبيه اليومي",
+    "en": "Settings: backup, restore and the daily reminder"
+  },
+  "innerfire-17": {
+    "ar": "الإعدادات: مظهر التطبيق والخصوصية",
+    "en": "Settings: app appearance and privacy"
+  },
+  "warranty-list": {
+    "ar": "قائمة المقتنيات والضمانات مع الأيام المتبقية لكل ضمان",
+    "en": "List of purchases and warranties with the days left on each"
+  }
+}

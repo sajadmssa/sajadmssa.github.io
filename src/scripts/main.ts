@@ -246,7 +246,7 @@ if (lb) {
   const img = $<HTMLImageElement>('[data-lightbox-img]', lb)!;
   const shots = $$<HTMLButtonElement>('[data-lightbox]');
   let i = 0;
-  const show = (k: number) => { i = (k + shots.length) % shots.length; img.src = shots[i].dataset.lightbox!; };
+  const show = (k: number) => { i = (k + shots.length) % shots.length; img.src = shots[i].dataset.lightbox!; img.alt = shots[i].querySelector('img')?.alt ?? ''; };
   shots.forEach((s, k) => s.addEventListener('click', () => { show(k); lb.showModal(); lenis?.stop(); }));
   lb.addEventListener('close', resumeScroll);
   $('[data-lightbox-close]', lb)!.addEventListener('click', () => lb.close());

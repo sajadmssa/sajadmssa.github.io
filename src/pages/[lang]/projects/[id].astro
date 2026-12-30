@@ -2,9 +2,10 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import ProjectMedia from '../../../components/ProjectMedia.astro';
-import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, isPhone, type Lang, type Project } from '../../../data/site';
+import { ui, projects, contact, LANGS, SITE, projectTitle, projectSub, projectIcon, projectCover, isPhone, screenAlt, type Lang, type Project } from '../../../data/site';
 
 import reels from '../../../data/reels.json';
+import { projectSchema } from '../../../data/schema';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, id: p.id }, props: { lang, p } })));
@@ -26,9 +27,10 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
   lang={lang}
   path={`/${lang}/projects/${p.id}/`}
   altPath={`/${other}/projects/${p.id}/`}
-  title={`${projectTitle(p, lang)} — ${t.name}`}
-  description={p.summary[lang]}
+  title={`${p.seo.title[lang]} — ${t.name}`}
+  description={p.seo.description[lang]}
   image={cover ? `${SITE}${cover}` : undefined}
+  schema={projectSchema(p, lang)}
 >
   <article class="pp">
     <div class="wrap">
@@ -49,6 +51,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
                 <Icon name="ms" /><span><small>{lang === 'ar' ? 'تنزيل من' : 'Get it from'}</small><b>Microsoft Store</b></span>
               </a>
             )}
+            {p.app && <a class="btn btn-primary" href={p.app} target="_blank" rel="noopener"><Icon name="external" />{T.openApp}</a>}
             {p.download && <a class="btn btn-primary" href={p.download} download><Icon name="download" />{T.download}</a>}
             {p.repo && <a class="btn" href={p.repo} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>}
             {hasVideo && <a class="btn" href={`/${lang}/?video=${p.id}#videos`}>▶ {t.videos.watch}</a>}
@@ -64,7 +67,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
       </header>
 
       <div class="pp-cover" data-reveal>
-        <ProjectMedia p={p} large eager />
+        <ProjectMedia p={p} lang={lang} large eager />
       </div>
 
       <section class="pp-sec" aria-labelledby="h-feat">
@@ -82,8 +85,8 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
           <ul class:list={['shots', { phone }]}>
             {shots.map((s, i) => (
               <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
-                <button type="button" class="shot" data-lightbox={`/assets/img/${s}.webp`} aria-label={`${T.screens} ${i + 1}`}>
-                  <img src={`/assets/img/${s}-t.webp`} alt="" loading="lazy" decoding="async" />
+                <button type="button" class="shot" data-lightbox={`/assets/img/${s}.webp`}>
+                  <img src={`/assets/img/${s}-t.webp`} alt={screenAlt(p, s, lang)} loading="lazy" decoding="async" />
                 </button>
               </li>
             ))}
@@ -117,7 +120,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
 <style>
   .pp { padding-top: calc(var(--nav-h) + 50px); padding-bottom: 40px; }
   .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; font-size: 14.5px; transition: color .25s; }
-  .back:hover { color: var(--accent); }
+  .back:hover { color: var(--accent-text); }
   .back-ic { width: 18px; height: 18px; transform: scaleX(-1); }
   [dir="rtl"] .back-ic { transform: none; }
   .pp-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 70px); align-items: end; margin-top: 30px; }
@@ -125,7 +128,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
   .pp-id img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 18px 36px -16px rgba(0,0,0,.7); }
   h1 { font-size: clamp(40px, 6.5vw, 84px); line-height: 1.05; letter-spacing: -.03em; }
   :root[lang="ar"] h1 { letter-spacing: 0; line-height: 1.2; }
-  .pp-sub { color: var(--accent); font-size: 17px; margin-top: 6px; }
+  .pp-sub { color: var(--accent-text); font-size: 17px; margin-top: 6px; }
   .pp-sum { color: var(--soft); font-size: clamp(16px, 1.4vw, 18.5px); margin-top: 18px; max-width: 60ch; }
   .pp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
   .pp-facts { padding: 8px 24px; display: grid; grid-template-columns: 1fr 1fr; }
@@ -140,7 +143,7 @@ const hasVideo = reels.items.some((v) => v.project === p.id);
   .pp-sec h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 26px; }
   .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .feats li { padding: 22px; display: flex; flex-direction: column; gap: 12px; color: var(--soft); font-size: 15.5px; }
-  .fnum { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .fnum { font-size: 13px; font-weight: 700; color: var(--accent-text); }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .shots.phone { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .shot { display: block; width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); cursor: zoom-in; transition: transform .4s var(--ease), border-color .3s; }

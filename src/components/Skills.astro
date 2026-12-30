@@ -44,11 +44,12 @@ const t = ui[lang].skills;
   .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .extra { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 16px; margin-top: 16px; }
   .grp { padding: 22px; }
-  h3 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+  h3 { font-size: 15px; font-weight: 700; color: var(--accent-text); margin-bottom: 14px; }
   .sk { display: flex; flex-wrap: wrap; gap: 8px; }
   .sk-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 11px; font-size: 13.5px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--line); color: var(--soft); transition: border-color .25s, color .25s, transform .25s var(--ease), background .25s; }
   button.sk-chip:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
   .sk-chip span { font-size: 11px; min-width: 19px; height: 19px; display: grid; place-items: center; border-radius: 6px; background: var(--glow); color: var(--accent); font-weight: 700; }
+  :root[data-theme="light"] .sk-chip span { color: #7e5c19; } /* sits on a gold tint, so it needs a darker gold */
   .soft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
   .soft li { position: relative; padding-inline-start: 16px; font-size: 14px; color: var(--soft); }
   .soft li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); rotate: 45deg; }

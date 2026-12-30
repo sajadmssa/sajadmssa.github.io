@@ -1,5 +1,6 @@
 import { SITE, projects } from '../data/site';
 
+// Indexable pages only: "/" is a language redirect and 404 is noindex, so neither is listed.
 export function GET() {
   const pages: [string, string][] = [
     ['/ar/', '/en/'],
@@ -7,8 +8,8 @@ export function GET() {
     ...projects.map((p) => [`/ar/projects/${p.id}/`, `/en/projects/${p.id}/`] as [string, string]),
   ];
   const alt = (ar: string, en: string) =>
-    `<xhtml:link rel="alternate" hreflang="ar" href="${SITE}${ar}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/>`;
-  const urls = [`<url><loc>${SITE}/</loc></url>`];
+    `<xhtml:link rel="alternate" hreflang="ar" href="${SITE}${ar}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${ar}"/>`;
+  const urls: string[] = [];
   for (const [ar, en] of pages) {
     urls.push(`<url><loc>${SITE}${ar}</loc>${alt(ar, en)}</url>`);
     urls.push(`<url><loc>${SITE}${en}</loc>${alt(ar, en)}</url>`);

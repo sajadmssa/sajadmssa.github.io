@@ -3,7 +3,7 @@
 // Items are normalised here at build time; src/scripts/reels.ts draws the cards.
 import reels from '../data/reels.json';
 import { normalizeItem, sortItems } from '../lib/youtube.js';
-import { ui, projects, projectTitle, type Lang } from '../data/site';
+import { ui, contact, projects, projectTitle, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].videos;
@@ -21,7 +21,7 @@ const items = sortItems(reels.items.map((raw: any) => normalizeItem(raw, catIds,
 const cats = reels.categories.filter((c) => items.some((i: any) => i.category === c.id));
 const projs = linked.filter((p) => items.some((i: any) => i.project?.id === p.id));
 const data = JSON.stringify({ items, t }).replace(/</g, '\\u003c');
-const channel = reels.channel.url as string | null;
+const channel = contact.youtube;
 ---
 <section class="sec reels" id="videos" aria-labelledby="h-videos" data-reels>
   <div class="wrap">
@@ -31,7 +31,7 @@ const channel = reels.channel.url as string | null;
         <h2 class="h2" id="h-videos">{t.title}</h2>
         <p class="lead">{t.text}</p>
       </div>
-      {channel && <a class="btn" href={channel} target="_blank" rel="noopener">{t.channel}</a>}
+      <a class="btn" href={channel} target="_blank" rel="noopener">{t.channel}</a>
     </div>
 
     <div class="rl-cine" data-rl-cine>
@@ -76,7 +76,8 @@ const channel = reels.channel.url as string | null;
         <h3 id="rl-title" data-rl-title></h3>
         <p class="rl-pn" data-rl-pn></p>
         <p class="rl-desc" data-rl-desc></p>
-        <a class="btn btn-sm" data-rl-link target="_blank" rel="noopener">{t.youtube} ↗</a>
+        {/* the script swaps in the open video's URL; the channel is the crawlable default */}
+        <a class="btn btn-sm" href={channel} data-rl-link target="_blank" rel="noopener">{t.youtube} ↗</a>
         <div class="rl-pnav">
           <button class="rl-ctl" type="button" data-rl-pprev aria-label={t.prev}>{rtl ? '›' : '‹'}</button>
           <button class="rl-ctl" type="button" data-rl-pnext aria-label={t.next}>{rtl ? '‹' : '›'}</button>
@@ -99,12 +100,15 @@ const channel = reels.channel.url as string | null;
   :root[data-theme="light"] .reels { --rl-poster: color-mix(in srgb, var(--navy) 16%, var(--bg)); }
   .rl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
   .rl-head .sec-head { margin: 0; }
-  .rl-cine { opacity: calc(.25 + .75 * var(--rp, 1)); transform: translate3d(0, calc((1 - var(--rp, 1)) * 48px), 0); }
+  /* only the cards fade in: the filter and counter text must stay readable at any scroll position */
+  .rl-stage { opacity: calc(.25 + .75 * var(--rp, 1)); }
+  .rl-cine { transform: translate3d(0, calc((1 - var(--rp, 1)) * 48px), 0); }
   .rl-filters { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
   .rl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .rl-group + .rl-group { border-top: 1px solid var(--line); padding-top: 10px; }
   .rl-label { font-size: 12.5px; color: var(--muted); font-weight: 600; min-width: 86px; }
   .rl-chip { border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 5px 15px; font-weight: 600; font-size: 13.5px; transition: background .4s var(--ease), color .4s, border-color .4s; }
+  :root[data-theme="light"] .rl-chip:not(:hover, [aria-pressed="true"]) { color: #586674; }
   .rl-chip:hover { color: var(--text); border-color: var(--accent); }
   .rl-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 
@@ -129,18 +133,20 @@ const channel = reels.channel.url as string | null;
   .rl-item:not(.active) .rl-play { transform: scale(.8); opacity: .7; }
   .rl-meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 12px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 90%, transparent)); }
   .rl-meta h3 { font-size: 17px; line-height: 1.4; }
-  .rl-meta small { display: block; font-size: 12px; color: var(--accent); margin-top: 2px; }
+  .rl-meta small { display: block; font-size: 12px; color: var(--accent-text); margin-top: 2px; }
 
   .rl-empty { margin-top: 18px; color: var(--muted); text-align: center; padding: 30px 10px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
   .rl-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 6px; }
   .rl-arrows { display: flex; gap: 10px; }
   .rl-ctl { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); font-size: 20px; transition: border-color .3s, color .3s; }
-  .rl-ctl:hover { border-color: var(--accent); color: var(--accent); }
-  .rl-dots { display: flex; flex-wrap: wrap; gap: 7px; }
-  .rl-dot { width: 8px; height: 8px; padding: 0; border-radius: 99px; background: var(--line-2); transition: width .5s var(--ease), background .4s; }
-  .rl-dot[aria-current="true"] { width: 26px; background: var(--accent); }
+  .rl-ctl:hover { border-color: var(--accent-text); color: var(--accent); }
+  .rl-dots { display: flex; flex-wrap: wrap; }
+  /* 24px tap area around an 8px dot */
+  .rl-dot { min-width: 24px; height: 24px; padding: 0 8px; }
+  .rl-dot::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 99px; background: var(--line-2); transition: width .5s var(--ease), background .4s; }
+  .rl-dot[aria-current="true"]::before { width: 26px; background: var(--accent); }
   .rl-count { color: var(--muted); font-size: 14px; min-width: 70px; }
-  .rl-count b { color: var(--accent); }
+  .rl-count b { color: var(--accent-text); }
 
   .rl-player { margin: auto; width: min(960px, calc(100% - 24px)); max-height: 94vh; padding: 0; overflow: auto; border: 1px solid var(--line-2); border-radius: 28px; background: var(--bg-2); color: var(--text); box-shadow: var(--shadow); }
   .rl-player::backdrop { background: color-mix(in srgb, var(--bg) 92%, transparent); }
@@ -155,7 +161,7 @@ const channel = reels.channel.url as string | null;
   .rl-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
   .rl-note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--soft); }
   .rl-info h3 { font-size: 22px; line-height: 1.4; }
-  .rl-pn { color: var(--accent); font-size: 13.5px; }
+  .rl-pn { color: var(--accent-text); font-size: 13.5px; }
   .rl-desc { color: var(--soft); margin-block: 8px 14px; font-size: 15px; }
   .rl-pnav { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
 

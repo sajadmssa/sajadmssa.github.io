@@ -4,6 +4,8 @@
 import projectsData from './projects.json';
 import servicesData from './services.json';
 import videoText from './videos-text.json';
+import screensData from './screens.json';
+import faqData from './faq.json';
 
 export type Lang = 'ar' | 'en';
 export const LANGS: Lang[] = ['ar', 'en'];
@@ -14,17 +16,20 @@ export interface Project {
   id: string;
   name: string;
   nameAr: string;
-  status: 'store' | 'limited' | 'development';
+  status: 'store' | 'limited' | 'development' | 'completed';
   platform: string;
+  category: string; // schema.org applicationCategory
   store: string | null;
   repo: string | null;
   download?: string | null;
+  app?: string; // live web app, shown as an "Open the app" button
   icon: string | null;
   screens: string[];
   tech: string[];
   summary: T;
   role: T;
   features: TL;
+  seo: { title: T; description: T }; // <title> and meta description of the project page
 }
 export interface Service {
   id: string;
@@ -39,6 +44,18 @@ export interface Service {
 export const projects = projectsData as Project[];
 export const services = servicesData as Service[];
 
+// Answers may contain [text](target): "#section", "project:<id>" or a full https URL.
+export const faq = faqData as { q: T; a: T }[];
+export const faqParts = (text: string, lang: Lang) =>
+  text.split(/(\[[^\]]+\]\([^)]+\))/).map((s) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(s);
+    if (!m) return { text: s };
+    const id = m[2].startsWith('project:') ? m[2].slice(8) : null;
+    if (id && !projects.some((p) => p.id === id)) throw new Error(`faq.json links to unknown project "${id}"`);
+    return { text: m[1], href: id ? `/${lang}/projects/${id}/` : m[2] };
+  });
+const screens = screensData as Record<string, T>;
+
 export const SITE = 'https://sajadmssa.github.io';
 
 export const contact = {
@@ -51,6 +68,7 @@ export const contact = {
   facebook: 'https://www.facebook.com/share/1Mjcj93DjJ/',
   instagram: 'https://www.instagram.com/f__s.199/',
   tiktok: 'https://www.tiktok.com/@rfsd_',
+  youtube: 'https://youtube.com/@msajadn9749',
   storePublisher: 'https://apps.microsoft.com/search/publisher?name=Eng+Sajjad+Nadhim',
 };
 
@@ -59,8 +77,8 @@ export const ui = {
     dir: 'rtl',
     name: 'سجاد ناظم',
     altName: 'Sajjad Nadhim',
-    title: 'سجاد ناظم — مطوّر برمجيات',
-    description: 'سجاد ناظم، مهندس تقنيات حاسوب ومطوّر برمجيات لتطبيقات سطح المكتب والهواتف الذكية، ببرامج منشورة على Microsoft Store.',
+    title: 'سجاد ناظم — مطوّر برمجيات وتطبيقات في بغداد',
+    description: 'سجاد ناظم، مطوّر برمجيات من بغداد يبني أنظمة وتطبيقات سطح مكتب وهواتف بواجهات عربية، وله خمسة برامج منشورة على Microsoft Store.',
     brandSub: 'مهندس تقنيات حاسوب',
     skip: 'تخطَّ إلى المحتوى',
     nav: { about: 'نبذة', services: 'الخدمات', projects: 'المشاريع', videos: 'الفيديوهات', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
@@ -123,9 +141,9 @@ export const ui = {
       kicker: 'أعمالي',
       title: 'المشاريع',
       text: 'أنظمة وتطبيقات صممتها وطورتها بنفسي، بتركيز على الموثوقية وحماية البيانات.',
-      filters: { all: 'الكل', store: 'على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود' },
+      filters: { all: 'الكل', store: 'على Microsoft Store', completed: 'مكتمل', development: 'قيد التطوير', limited: 'إصدار محدود' },
       filterLabel: 'تصفية المشاريع',
-      status: { store: 'منشور على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود' },
+      status: { store: 'منشور على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود', completed: 'مكتمل' },
       open: 'تفاصيل المشروع',
       techFilter: 'مشاريع تستخدم',
       clear: 'إلغاء التصفية',
@@ -141,6 +159,7 @@ export const ui = {
       screens: 'لقطات الشاشة',
       noScreens: 'اللقطات قريباً، المشروع قيد التطوير.',
       download: 'تنزيل مباشر (APK)',
+      openApp: 'افتح التطبيق',
       github: 'صفحة المشروع على GitHub',
       prev: 'السابق',
       next: 'التالي',
@@ -175,7 +194,7 @@ export const ui = {
       langs: 'اللغات',
       languages: [
         { t: 'العربية', d: 'لغة أم' },
-        { t: 'الإنجليزية', d: 'متقدم (محادثة ومقابلات بطلاقة)' },
+        { t: 'الإنجليزية', d: 'متوسط' },
       ],
     },
     design: {
@@ -188,6 +207,7 @@ export const ui = {
         { id: 'bahthak', t: 'بحثك', tag: 'Bahthak', d: 'صفحة مخصصة لخدمات بحوث تخرج الطلاب، وخدمات التقديم، والتقارير، والمشاريع البرمجية، إلى جانب خدمات ثانوية أخرى.', href: 'https://instagram.com/_bahthak' },
       ],
     },
+    faq: { kicker: 'أسئلة شائعة', title: 'أسئلة يطرحها الزوّار' },
     contact: {
       kicker: 'تواصل',
       title: 'لنبنِ مشروعك القادم معاً',
@@ -206,8 +226,8 @@ export const ui = {
     dir: 'ltr',
     name: 'Sajjad Nadhim',
     altName: 'سجاد ناظم',
-    title: 'Sajjad Nadhim — Software Developer',
-    description: 'Sajjad Nadhim, computer techniques engineer and software developer building desktop and mobile apps, with apps published on the Microsoft Store.',
+    title: 'Sajjad Nadhim — Software Developer in Baghdad, Iraq',
+    description: 'Sajjad Nadhim, a software developer in Baghdad, builds Arabic-first desktop and mobile apps, with five apps published on the Microsoft Store.',
     brandSub: 'Computer Techniques Engineer',
     skip: 'Skip to content',
     nav: { about: 'About', services: 'Services', projects: 'Projects', videos: 'Videos', skills: 'Skills', journey: 'Journey', contact: 'Contact' },
@@ -270,9 +290,9 @@ export const ui = {
       kicker: 'My work',
       title: 'Projects',
       text: 'Systems and apps I designed and built myself, with a focus on reliability and data protection.',
-      filters: { all: 'All', store: 'On Microsoft Store', development: 'In development', limited: 'Limited release' },
+      filters: { all: 'All', store: 'On Microsoft Store', completed: 'Completed', development: 'In development', limited: 'Limited release' },
       filterLabel: 'Filter projects',
-      status: { store: 'On Microsoft Store', development: 'In development', limited: 'Limited release' },
+      status: { store: 'On Microsoft Store', development: 'In development', limited: 'Limited release', completed: 'Completed' },
       open: 'Project details',
       techFilter: 'Projects using',
       clear: 'Clear filter',
@@ -288,6 +308,7 @@ export const ui = {
       screens: 'Screenshots',
       noScreens: 'Screenshots coming soon. This project is in development.',
       download: 'Direct download (APK)',
+      openApp: 'Open the app',
       github: 'Project page on GitHub',
       prev: 'Previous',
       next: 'Next',
@@ -322,7 +343,7 @@ export const ui = {
       langs: 'Languages',
       languages: [
         { t: 'Arabic', d: 'Native' },
-        { t: 'English', d: 'Advanced (fluent in conversation and interviews)' },
+        { t: 'English', d: 'Intermediate' },
       ],
     },
     design: {
@@ -335,6 +356,7 @@ export const ui = {
         { id: 'bahthak', t: 'Bahthak', tag: 'بحثك', d: 'A page dedicated to graduation research services for students, application services, reports, and software projects, along with other secondary services.', href: 'https://instagram.com/_bahthak' },
       ],
     },
+    faq: { kicker: 'FAQ', title: 'Common questions' },
     contact: {
       kicker: 'Contact',
       title: "Let's build your next project",
@@ -413,3 +435,9 @@ export const projectSub = (p: Project, lang: Lang) => (lang === 'ar' ? p.name : 
 export const projectCover = (p: Project) => (p.screens[0] ? `/assets/img/${p.screens[0]}.webp` : null);
 export const projectThumb = (p: Project) => (p.screens[0] ? `/assets/img/${p.screens[0]}-t.webp` : null);
 export const projectIcon = (p: Project) => (p.icon ? `/assets/img/${p.icon}.webp` : null);
+// Image description, e.g. "Holidays: Audit log of system activity in dark mode"
+export const screenAlt = (p: Project, screen: string, lang: Lang) => {
+  const text = screens[screen]?.[lang];
+  if (!text) throw new Error(`screens.json has no description for "${screen}"`);
+  return `${projectTitle(p, lang)}: ${text}`;
+};

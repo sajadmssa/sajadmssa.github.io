@@ -3,10 +3,11 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { ui, contact, projects, projectTitle, SITE, type Lang } from '../data/site';
 
-interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string }
-const { lang, title, description, path, altPath, home = false, image } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; path: string; altPath: string; home?: boolean; image?: string; noindex?: boolean; schema?: object }
+const { lang, title, description, path, altPath, home = false, image, noindex = false, schema } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const arPath = lang === 'ar' ? path : altPath; // Arabic is the default (x-default) version of every page
 const pageTitle = title ?? t.title;
 const desc = description ?? t.description;
 const og = image ?? `${SITE}/assets/og-${lang}.png`;
@@ -14,7 +15,8 @@ const base = home ? '' : `/${lang}/`;
 const navItems = Object.entries(t.nav) as [string, string][];
 const year = new Date().getFullYear();
 
-const palette = [
+interface PaletteItem { g: string; label: string; icon: string; href?: string; action?: string; ext?: boolean }
+const palette: PaletteItem[] = [
   ...navItems.map(([id, label]) => ({ g: 'sections', label, href: `${base}#${id}`, icon: '#' })),
   ...projects.map((p) => ({ g: 'projects', label: `${projectTitle(p, lang)} — ${lang === 'ar' ? p.name : p.nameAr}`, href: `/${lang}/projects/${p.id}/`, icon: '◆' })),
   { g: 'actions', label: t.actions.theme, action: 'theme', icon: '◐' },
@@ -23,12 +25,8 @@ const palette = [
   { g: 'actions', label: t.actions.email, href: `mailto:${contact.email}`, icon: '@' },
   { g: 'actions', label: t.actions.cv, href: t.cvHref, icon: '¶' },
 ];
-const ld = {
-  '@context': 'https://schema.org', '@type': 'Person', name: t.name, alternateName: t.altName,
-  url: `${SITE}/${lang}/`, image: `${SITE}/assets/img/portrait.webp`, jobTitle: lang === 'ar' ? 'مطوّر برمجيات' : 'Software Developer',
-  address: { '@type': 'PostalAddress', addressLocality: 'Baghdad', addressCountry: 'IQ' },
-  sameAs: [contact.linkedin, contact.github, contact.facebook, contact.instagram, contact.tiktok],
-};
+// JSON-LD: "<" is escaped so text can never close the script tag
+const ld = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang} dir={t.dir} data-theme="dark">
@@ -37,10 +35,14 @@ const ld = {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{pageTitle}</title>
   <meta name="description" content={desc} />
-  <link rel="canonical" href={`${SITE}${path}`} />
-  <link rel="alternate" hreflang={lang} href={`${SITE}${path}`} />
-  <link rel="alternate" hreflang={other} href={`${SITE}${altPath}`} />
-  <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+  {noindex ? <meta name="robots" content="noindex" /> : (
+    <>
+      <link rel="canonical" href={`${SITE}${path}`} />
+      <link rel="alternate" hreflang={lang} href={`${SITE}${path}`} />
+      <link rel="alternate" hreflang={other} href={`${SITE}${altPath}`} />
+      <link rel="alternate" hreflang="x-default" href={`${SITE}${arPath}`} />
+    </>
+  )}
   <meta name="theme-color" content="#060b14" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={pageTitle} />
@@ -61,7 +63,7 @@ const ld = {
       try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') d.dataset.theme = s; } catch (e) {}
     })();
   </script>
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  {ld && <script is:inline type="application/ld+json" set:html={ld} />}
 </head>
 <body>
   <a class="skip" href="#main">{t.skip}</a>
@@ -114,6 +116,7 @@ const ld = {
         <a href={contact.facebook} aria-label="Facebook" rel="noopener" target="_blank"><Icon name="facebook" /></a>
         <a href={contact.instagram} aria-label="Instagram" rel="noopener" target="_blank"><Icon name="instagram" /></a>
         <a href={contact.tiktok} aria-label="TikTok" rel="noopener" target="_blank"><Icon name="tiktok" /></a>
+        <a href={contact.youtube} aria-label="YouTube" rel="noopener" target="_blank"><Icon name="youtube" /></a>
       </div>
       <div class="foot-links">
         <a href="/privacy_policy.html">{t.footer.privacy}</a>
@@ -210,7 +213,7 @@ const ld = {
   .foot-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
   .foot-social svg { width: 18px; height: 18px; }
 
-  .wa-fab { position: fixed; inset-inline-end: 22px; bottom: 22px; z-index: 150; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #1fae5b; color: #fff; box-shadow: 0 16px 34px -10px rgba(31,174,91,.75); transition: transform .35s var(--ease); }
+  .wa-fab { position: fixed; inset-inline-end: 22px; bottom: 22px; z-index: 150; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #15803d; color: #fff; box-shadow: 0 16px 34px -10px rgba(31,174,91,.75); transition: transform .35s var(--ease); }
   .wa-fab::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #1fae5b; animation: ring 2.4s ease-out infinite; }
   .wa-fab svg { width: 30px; height: 30px; }
   .wa-fab:hover { transform: scale(1.08); }

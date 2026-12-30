@@ -30,14 +30,18 @@ npm run preview
 | `src/data/site.ts` | النبذة، الخدمات (العناوين العامة)، المهارات، الخبرة، التعليم، التواصل، وكل نصوص الواجهة |
 | `src/data/projects.json` | المشاريع: الاسم، الحالة، رابط Microsoft Store، الوصف، المميزات، التقنيات، لقطات الشاشة |
 | `src/data/services.json` | تفاصيل الخدمات وتوزيعها على المحاور الأربعة |
+| `src/data/screens.json` | النص البديل لكل لقطة شاشة |
+| `src/data/faq.json` | الأسئلة الشائعة وأجوبتها. الروابط بصيغة `[نص](project:<id>)` أو `[نص](#contact)` |
 
 ### إضافة مشروع جديد
 1. ضع لقطات الشاشة في `public/assets/img/` بصيغة WebP: نسخة كاملة `name.webp` ونسخة مصغّرة `name-t.webp`.
-2. أضف المشروع إلى `src/data/projects.json`. قيم الحالة `status`:
+2. أضف وصف كل لقطة بالعربية والإنجليزية إلى `src/data/screens.json` (يتوقف البناء إن نقص وصف).
+3. أضف المشروع إلى `src/data/projects.json`، مع `seo` (عنوان ووصف لمحركات البحث) و`category`. قيم الحالة `status`:
    - `store`: منشور على Microsoft Store (ضع الرابط في `store`).
    - `development`: قيد التطوير.
    - `limited`: إصدار محدود.
-3. تُنشأ صفحة المشروع تلقائياً في `/ar/projects/<id>/` و`/en/projects/<id>/`.
+   - `completed`: مكتمل.
+4. تُنشأ صفحة المشروع تلقائياً في `/ar/projects/<id>/` و`/en/projects/<id>/`.
 
 ## البنية
 

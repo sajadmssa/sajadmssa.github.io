@@ -8,10 +8,8 @@ import { SITE } from '../data/site';
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>سجاد ناظم — Sajjad Nadhim</title>
   <meta name="description" content="سجاد ناظم، مطوّر برمجيات لتطبيقات سطح المكتب والهواتف الذكية. Sajjad Nadhim, software developer." />
-  <link rel="canonical" href={`${SITE}/`} />
-  <link rel="alternate" hreflang="ar" href={`${SITE}/ar/`} />
-  <link rel="alternate" hreflang="en" href={`${SITE}/en/`} />
-  <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+  {/* This page only redirects, so it points search engines at the default (Arabic) home page. */}
+  <link rel="canonical" href={`${SITE}/ar/`} />
   <meta property="og:title" content="سجاد ناظم — Sajjad Nadhim" />
   <meta property="og:image" content={`${SITE}/assets/og-ar.png`} />
   <meta name="twitter:card" content="summary_large_image" />
