@@ -1,6 +1,6 @@
 # الخطة: ظهور الموقع (SEO / AEO)
 
-الفرع: `docs-and-seo-phase2` · آخر تحديث: 2026-12-30
+الفرع: `docs-and-seo-phase2` · الحالة: مدموج في `main` ومنشور · آخر تحديث: 2026-12-30
 
 | الدفعة | الحالة | Commit |
 |---|---|---|
@@ -27,5 +27,5 @@
 - [x] فحص رابط دفتر ضماناتي: يفتح دون تسجيل دخول
 - [ ] تأكيد معرض الفيديو 3D على الهاتف (owner to confirm on mobile)
 - [ ] مراجعة CodeRabbit: لم تُشغَّل، مؤجلة بقرار المالك
-- [ ] دمج الفرع في `main`
+- [x] دمج الفرع في `main` ونشر الموقع (2026-12-30، commit الدمج `58de929`)
 - [ ] التحقق في Search Console وRich Results Test وPageSpeed Insights (الخطوات في `VISIBILITY-AUDIT.md`)
