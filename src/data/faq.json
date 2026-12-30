@@ -65,8 +65,8 @@
       "en": "Does he build mobile apps?"
     },
     "a": {
-      "ar": "نعم. تطبيق النار الداخلية ([InnerFire](project:innerfire)) متاح لأندرويد بتنزيل مباشر بصيغة APK من صفحة المشروع. وتطبيق [دفتر ضماناتي](project:warranty) (My Warranties) مكتمل، وهو سجل ضمانات رقمي للمقتنيات والمتاجر، و[يُفتح من المتصفح](https://my-warranties.engsajjad.workers.dev).",
-      "en": "Yes. [InnerFire](project:innerfire) is available for Android as a direct APK download from its project page. [Warranty Ledger](project:warranty) (My Warranties), a digital warranty record for belongings and stores, is completed and [opens in the browser](https://my-warranties.engsajjad.workers.dev)."
+      "ar": "نعم. تطبيق النار الداخلية ([InnerFire](project:innerfire)) متاح لأندرويد بتنزيل مباشر بصيغة APK من صفحة المشروع. و[دفتر ضماناتي](project:warranty) مكتمل، وهو سجل ضمانات رقمي للمقتنيات والمتاجر: تطبيق ويب يعمل من المتصفح ويمكن تثبيته على الهاتف. [افتح التطبيق](https://my-warranties.engsajjad.workers.dev).",
+      "en": "Yes. [InnerFire](project:innerfire) is available for Android as a direct APK download from its project page. [My Warranties](project:warranty), a digital warranty record for belongings and stores, is completed. It is a web app that works from the browser and can be installed on a phone. [Open the app](https://my-warranties.engsajjad.workers.dev)."
     }
   },
   {

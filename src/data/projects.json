@@ -613,12 +613,13 @@
   },
   {
     "id": "warranty",
-    "name": "Warranty Ledger",
+    "name": "My Warranties",
     "nameAr": "دفتر ضماناتي",
     "status": "completed",
-    "platform": "Mobile",
+    "platform": "Web (PWA)",
     "category": "UtilitiesApplication",
     "store": null,
+    "app": "https://my-warranties.engsajjad.workers.dev",
     "repo": null,
     "icon": null,
     "screens": [
@@ -626,8 +627,8 @@
     ],
     "tech": [],
     "summary": {
-      "ar": "تطبيق هاتف لحفظ ضمانات الأجهزة وفواتيرها دون أوراق: يحسب تاريخ انتهاء الضمان تلقائيًا ويصنّفه بالألوان، مع شهادة ضمان رقمية ونقل الضمان بين التاجر والمشتري بمسح رمز QR.",
-      "en": "A mobile app that keeps device warranties and invoices without paper: it calculates expiry dates automatically and color-codes them, with a digital warranty certificate and QR transfer between merchant and buyer."
+      "ar": "تطبيق ويب يعمل من المتصفح ويمكن تثبيته على الهاتف، لحفظ ضمانات الأجهزة وفواتيرها دون أوراق: يحسب تاريخ انتهاء الضمان تلقائيًا ويصنّفه بالألوان، مع شهادة ضمان رقمية ونقل الضمان بين التاجر والمشتري بمسح رمز QR.",
+      "en": "A web app that works from the browser and can be installed on a phone. It keeps device warranties and invoices without paper: it calculates expiry dates automatically and color-codes them, with a digital warranty certificate and QR transfer between merchant and buyer."
     },
     "role": {
       "ar": "تصميم وتطوير.",
@@ -655,12 +656,12 @@
     },
     "seo": {
       "title": {
-        "ar": "دفتر ضماناتي Warranty Ledger: ضمانات الأجهزة",
-        "en": "Warranty Ledger: Device Warranties and Invoices"
+        "ar": "دفتر ضماناتي: ضمانات الأجهزة وفواتيرها",
+        "en": "My Warranties: Device Warranties and Invoices"
       },
       "description": {
-        "ar": "تطبيق هاتف لحفظ ضمانات الأجهزة وفواتيرها: حساب تلقائي لتاريخ الانتهاء، شهادة ضمان رقمية، ونقل الضمان بمسح رمز QR. مكتمل.",
-        "en": "Mobile app for device warranties and invoices: automatic expiry dates, a digital warranty certificate, and warranty transfer by QR scan. Completed."
+        "ar": "تطبيق ويب يعمل من المتصفح ويمكن تثبيته على الهاتف، لحفظ ضمانات الأجهزة وفواتيرها: حساب تلقائي لتاريخ الانتهاء، شهادة ضمان رقمية، ونقل الضمان بمسح رمز QR. مكتمل.",
+        "en": "Web app for device warranties and invoices that works from the browser and can be installed on a phone, with automatic expiry dates and QR transfer. Completed."
       }
     }
   }
