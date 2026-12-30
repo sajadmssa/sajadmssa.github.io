@@ -22,6 +22,7 @@ export interface Project {
   store: string | null;
   repo: string | null;
   download?: string | null;
+  app?: string; // live web app, shown as an "Open the app" button
   icon: string | null;
   screens: string[];
   tech: string[];
@@ -140,7 +141,7 @@ export const ui = {
       kicker: 'أعمالي',
       title: 'المشاريع',
       text: 'أنظمة وتطبيقات صممتها وطورتها بنفسي، بتركيز على الموثوقية وحماية البيانات.',
-      filters: { all: 'الكل', store: 'على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود' },
+      filters: { all: 'الكل', store: 'على Microsoft Store', completed: 'مكتمل', development: 'قيد التطوير', limited: 'إصدار محدود' },
       filterLabel: 'تصفية المشاريع',
       status: { store: 'منشور على Microsoft Store', development: 'قيد التطوير', limited: 'إصدار محدود', completed: 'مكتمل' },
       open: 'تفاصيل المشروع',
@@ -158,6 +159,7 @@ export const ui = {
       screens: 'لقطات الشاشة',
       noScreens: 'اللقطات قريباً، المشروع قيد التطوير.',
       download: 'تنزيل مباشر (APK)',
+      openApp: 'افتح التطبيق',
       github: 'صفحة المشروع على GitHub',
       prev: 'السابق',
       next: 'التالي',
@@ -288,7 +290,7 @@ export const ui = {
       kicker: 'My work',
       title: 'Projects',
       text: 'Systems and apps I designed and built myself, with a focus on reliability and data protection.',
-      filters: { all: 'All', store: 'On Microsoft Store', development: 'In development', limited: 'Limited release' },
+      filters: { all: 'All', store: 'On Microsoft Store', completed: 'Completed', development: 'In development', limited: 'Limited release' },
       filterLabel: 'Filter projects',
       status: { store: 'On Microsoft Store', development: 'In development', limited: 'Limited release', completed: 'Completed' },
       open: 'Project details',
@@ -306,6 +308,7 @@ export const ui = {
       screens: 'Screenshots',
       noScreens: 'Screenshots coming soon. This project is in development.',
       download: 'Direct download (APK)',
+      openApp: 'Open the app',
       github: 'Project page on GitHub',
       prev: 'Previous',
       next: 'Next',

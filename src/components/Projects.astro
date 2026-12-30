@@ -5,7 +5,7 @@ import { ui, projects, skillGroups, projectTitle, projectSub, projectIcon, tx, t
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].projects;
-const filters = ['all', 'store', 'development', 'limited'] as const;
+const filters = ['all', 'store', 'completed', 'development', 'limited'] as const;
 const count = (f: string) => (f === 'all' ? projects.length : projects.filter((p) => p.status === f).length);
 // Skill names each project appears under (used by the skills → projects filter).
 const skillsOf = (id: string) => skillGroups.flatMap((g) => g.items.filter((s) => s.p.includes(id)).map((s) => tx(s.name, 'en')));
