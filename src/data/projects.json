@@ -321,7 +321,11 @@
     "repo": null,
     "icon": null,
     "screens": [
-      "entitleflow-dashboard"
+      "entitleflow-home",
+      "entitleflow-employees",
+      "entitleflow-alerts",
+      "entitleflow-penalties",
+      "entitleflow-backup"
     ],
     "tech": [],
     "summary": {
@@ -335,6 +339,7 @@
     "features": {
       "ar": [
         "حساب تلقائي لمواعيد العلاوة والترفيع القادمة، مع شرح مكتوب لكيفية حساب كل موعد",
+        "تنبيه قبل الاستحقاق بـ 30 و60 و90 يومًا، مع حدود قابلة للتعديل",
         "كتب الشكر: إضافة كتاب واحد لعدة موظفين دفعة واحدة مع معاينة قبل الحفظ",
         "توثيق العقوبات الإدارية وعرض أثرها المباشر على المواعيد",
         "صفحة رئيسية للمتأخرين والمستحقين ومخطط حسب الدرجة وأقرب خمسة مواعيد",
@@ -345,6 +350,7 @@
       ],
       "en": [
         "Automatic calculation of upcoming raise and promotion dates, with a written explanation of each one",
+        "Alerts 30, 60 and 90 days before a due date, with adjustable limits",
         "Appreciation letters: add one letter to several employees at once, with a preview before saving",
         "Administrative penalties recorded with their direct effect on dates",
         "Home page with overdue and upcoming employees, a chart by grade, and the five nearest dates",

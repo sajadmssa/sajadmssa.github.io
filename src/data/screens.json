@@ -231,8 +231,24 @@
     "ar": "قائمة المقتنيات والضمانات مع الأيام المتبقية لكل ضمان",
     "en": "List of purchases and warranties with the days left on each"
   },
-  "entitleflow-dashboard": {
-    "ar": "الصفحة الرئيسية بالوضع الداكن: المتأخرون والمستحقون والموظفون الفعّالون ومخطط المستحقين خلال الأشهر القادمة",
-    "en": "Dark mode home page with overdue, upcoming and active employees and a chart of entitlements over the coming months"
+  "entitleflow-home": {
+    "ar": "الصفحة الرئيسية: عدد المتأخرين والمستحقين خلال 90 يومًا وتوزيع الموظفين حسب الدرجة",
+    "en": "Home page with overdue employees, those due within 90 days, and staff by grade"
+  },
+  "entitleflow-employees": {
+    "ar": "سجل الموظفين مع البحث وتصدير Excel والطباعة ومواعيد العلاوة والترفيع القادمة",
+    "en": "Employee register with search, Excel export, printing, and next raise and promotion dates"
+  },
+  "entitleflow-alerts": {
+    "ar": "شاشة التنبيهات: قائمة المتأخرين مع المدة بالأيام وحدود تنبيه قابلة للتعديل",
+    "en": "Alerts screen listing overdue employees with days late and adjustable alert limits"
+  },
+  "entitleflow-penalties": {
+    "ar": "شاشة العقوبات: إضافة عقوبة وجدول العقوبات المسجلة ومدة التأخير",
+    "en": "Penalties screen with an entry form and a table of recorded penalties and delays"
+  },
+  "entitleflow-backup": {
+    "ar": "إعدادات النسخ الاحتياطي والاستعادة وعدد النسخ الأسبوعية المحفوظة",
+    "en": "Backup and restore settings with the number of weekly copies kept"
   }
 }
