@@ -311,6 +311,61 @@
     }
   },
   {
+    "id": "entitleflow",
+    "name": "EntitleFlow",
+    "nameAr": "تدفق الاستحقاقات",
+    "status": "completed",
+    "platform": "Windows",
+    "category": "BusinessApplication",
+    "store": null,
+    "repo": null,
+    "icon": null,
+    "screens": [
+      "entitleflow-dashboard"
+    ],
+    "tech": [],
+    "summary": {
+      "ar": "نظام الترقيات والعلاوات: برنامج مكتبي عربي يعمل دون إنترنت، يحسب مواعيد علاوات الموظفين وترفيعاتهم تلقائيًا، ويدير كتب الشكر والعقوبات وأثرها على المواعيد، ومصمّم لاستيعاب أكثر من 10,000 موظف.",
+      "en": "A promotions and raises system: an Arabic offline desktop app that calculates employees’ raise and promotion dates automatically and manages appreciation letters, penalties, and their effect on those dates. Designed to handle more than 10,000 employees."
+    },
+    "role": {
+      "ar": "تصميم وتطوير.",
+      "en": "Design and development."
+    },
+    "features": {
+      "ar": [
+        "حساب تلقائي لمواعيد العلاوة والترفيع القادمة، مع شرح مكتوب لكيفية حساب كل موعد",
+        "كتب الشكر: إضافة كتاب واحد لعدة موظفين دفعة واحدة مع معاينة قبل الحفظ",
+        "توثيق العقوبات الإدارية وعرض أثرها المباشر على المواعيد",
+        "صفحة رئيسية للمتأخرين والمستحقين ومخطط حسب الدرجة وأقرب خمسة مواعيد",
+        "تقارير جاهزة للطباعة وتصدير إلى Excel واستيراد بيانات الموظفين منه",
+        "سجل تاريخي لكل موظف وسجل نشاط يبيّن من نفّذ كل إجراء ومتى",
+        "دخول لكل مستخدم برمز PIN، ونسخ احتياطي أسبوعي تلقائي مع الاسترجاع",
+        "وضع فاتح وداكن ودليل تفاعلي خطوة بخطوة"
+      ],
+      "en": [
+        "Automatic calculation of upcoming raise and promotion dates, with a written explanation of each one",
+        "Appreciation letters: add one letter to several employees at once, with a preview before saving",
+        "Administrative penalties recorded with their direct effect on dates",
+        "Home page with overdue and upcoming employees, a chart by grade, and the five nearest dates",
+        "Print-ready reports, Excel export, and employee import from Excel",
+        "A history for each employee and an activity log of who did what and when",
+        "PIN sign-in for each user, and automatic weekly backup with restore",
+        "Light and dark modes with an interactive step-by-step guide"
+      ]
+    },
+    "seo": {
+      "title": {
+        "ar": "تدفق الاستحقاقات EntitleFlow: الترقيات والعلاوات",
+        "en": "EntitleFlow: Employee Promotions and Raises"
+      },
+      "description": {
+        "ar": "برنامج Windows عربي دون إنترنت لحساب مواعيد علاوات الموظفين وترفيعاتهم تلقائيًا، مع كتب الشكر والعقوبات وتقارير Excel ونسخ احتياطي أسبوعي.",
+        "en": "Arabic offline Windows app that calculates employee raise and promotion dates automatically, with appreciation letters, penalties, Excel reports, and weekly backup."
+      }
+    }
+  },
+  {
     "id": "studio",
     "name": "Sajad AI Development Studio",
     "nameAr": "فريق الوكلاء الذكيين",

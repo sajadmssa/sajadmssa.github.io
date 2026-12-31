@@ -13,7 +13,8 @@
       "leave",
       "incidents",
       "loadlog",
-      "inventory"
+      "inventory",
+      "entitleflow"
     ],
     "title": {
       "ar": "أنظمة الحاسوب",
@@ -39,7 +40,8 @@
       "energyflow",
       "incidents",
       "loadlog",
-      "archive"
+      "archive",
+      "entitleflow"
     ],
     "title": {
       "ar": "تطبيقات سطح المكتب",
@@ -132,7 +134,8 @@
       "leave",
       "loadlog",
       "archive",
-      "incidents"
+      "incidents",
+      "entitleflow"
     ],
     "title": {
       "ar": "الحلول الرقمية وتحسين كفاءة العمل",

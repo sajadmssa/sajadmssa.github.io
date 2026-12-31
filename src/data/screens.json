@@ -230,5 +230,9 @@
   "warranty-list": {
     "ar": "قائمة المقتنيات والضمانات مع الأيام المتبقية لكل ضمان",
     "en": "List of purchases and warranties with the days left on each"
+  },
+  "entitleflow-dashboard": {
+    "ar": "الصفحة الرئيسية بالوضع الداكن: المتأخرون والمستحقون والموظفون الفعّالون ومخطط المستحقين خلال الأشهر القادمة",
+    "en": "Dark mode home page with overdue, upcoming and active employees and a chart of entitlements over the coming months"
   }
 }

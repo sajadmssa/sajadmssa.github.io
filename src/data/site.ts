@@ -410,9 +410,9 @@ export const skillGroups: { t: T; items: { name: string | T; p: string[] }[] }[]
     { name: 'pytest / Ruff', p: ['studio'] },
   ] },
   { t: { ar: 'التقارير', en: 'Reporting' }, items: [
-    { name: 'Excel', p: ['leave', 'energyflow', 'incidents', 'archive', 'loadlog'] },
+    { name: 'Excel', p: ['leave', 'energyflow', 'incidents', 'archive', 'loadlog', 'entitleflow'] },
     { name: 'PDF', p: ['archive', 'innerfire'] },
-    { name: { ar: 'الرسوم البيانية', en: 'Charts' }, p: ['energyflow', 'incidents', 'archive', 'innerfire', 'loadlog'] },
+    { name: { ar: 'الرسوم البيانية', en: 'Charts' }, p: ['energyflow', 'incidents', 'archive', 'innerfire', 'loadlog', 'entitleflow'] },
   ] },
   { t: { ar: 'التغليف والنشر', en: 'Packaging & Release' }, items: [
     { name: 'Microsoft Store (MSIX)', p: ['leave', 'energyflow', 'loadlog', 'archive', 'incidents'] },
