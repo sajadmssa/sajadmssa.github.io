@@ -123,6 +123,16 @@
       "format": "auto"
     },
     {
+      "id": "yt-ZeVhkWexHlY",
+      "title": "EntitleFlow: نظام الترقيات والعلاوات",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZeVhkWexHlY",
+      "category": "showcase",
+      "project": null,
+      "description": "متابعة مواعيد العلاوة والترفيع وكتب الشكر، برنامج ويندوز يعمل بدون إنترنت.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
       "id": "yt-CvYbqKQgunA",
       "title": "من الفكرة إلى نظام حقيقي وإعلان يشتغل",
       "youtubeUrl": "https://www.youtube.com/watch?v=CvYbqKQgunA",
@@ -159,6 +169,26 @@
       "category": "editing",
       "project": null,
       "description": "دورات برمجة وحلول أنظمة مع Trendnium، من قائمة «خدماتي».",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-E-KjQCQdrdE",
+      "title": "مونتاج يشدّ العين وصوت يبيع!",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E-KjQCQdrdE",
+      "category": "editing",
+      "project": null,
+      "description": "حوّل إعلانك إلى واجهة تثبت بالبال مع ترندنيوم Trendnium.",
+      "featured": false,
+      "format": "auto"
+    },
+    {
+      "id": "yt-_7LCCPNoa2I",
+      "title": "لا تنتظر الفرصة.. اصنعها بإيدك!",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_7LCCPNoa2I",
+      "category": "editing",
+      "project": null,
+      "description": "تعلّم البرمجة وبناء المشاريع عملياً مع ترندنيوم Trendnium.",
       "featured": false,
       "format": "auto"
     }
